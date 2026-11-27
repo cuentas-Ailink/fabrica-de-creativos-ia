@@ -11,3 +11,4 @@ clientes/*/fotos/.ligeras/
 clientes/*/fotos/recortes/.ligeras/
 # fuentes de Google Fonts que se bajan solas la primera vez (cada kit las pide)
 plantillas/fuentes/*-*.woff2
+clientes/*/fotos/banco/.vistas/

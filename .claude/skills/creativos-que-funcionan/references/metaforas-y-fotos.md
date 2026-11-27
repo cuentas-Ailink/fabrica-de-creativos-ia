@@ -24,10 +24,16 @@ Una metáfora visual cuenta una idea abstracta con un objeto o un indicador que 
 ## Fotos de banco libre
 Solo si el cliente no tiene fotos y la pieza gana con una (sobre todo E: un objeto recortado sobre color).
 
-**Dónde buscar** (gratis, sin claves de pago):
-- Openverse (https://openverse.org, API en https://api.openverse.org): filtra por licencia CC0, dominio público (PDM) o licencias que permitan uso comercial.
-- Wikimedia Commons (https://commons.wikimedia.org): CC0, dominio público o CC BY / CC BY-SA con atribución.
-- Unsplash o Pexels, si se pueden abrir: su licencia permite uso comercial sin atribución, pero se apunta igual.
+**Dónde buscar** (gratis, sin claves de pago), con `herramientas/banco.py`:
+```
+python3 herramientas/banco.py clientes/<cliente> buscar "brake disc"        # Openverse; si no responde, Wikimedia Commons
+python3 herramientas/banco.py clientes/<cliente> bajar wc:184872469 --nombre disco-freno
+```
+`buscar` solo enseña fotos que se pueden usar en un anuncio y deja una hoja de miniaturas en `fotos/banco/.vistas/` para mirarlas antes de elegir. `bajar` comprueba otra vez la licencia, baja el original (JPG de unos 2000 px, sin metadatos) a `fotos/banco/` y apunta su línea en `CREDITOS.md`. Busca en inglés: hay muchas más fotos.
+- **Licencias que sí:** CC0, dominio público (PDM) y CC BY (con atribución: se cita al autor en el texto del anuncio o en la web).
+- **Que no:** NC (no comercial), ND (sin obras derivadas: un anuncio recorta y pone texto), SA (obligaría a compartir el anuncio con la misma licencia), GFDL, «todos los derechos reservados» y las que llevan avisos de marca registrada o de derechos de imagen.
+- Si el banco responde «demasiadas peticiones», el programa espera y vuelve a probar; si sigue cerrado, lo dice.
+- Unsplash o Pexels, a mano, si se pueden abrir: su licencia permite uso comercial sin atribución, pero se apunta igual.
 
 **Qué foto sí:** un objeto, una herramienta, unas manos, un detalle, un material, un ambiente. Un disco de freno, una bujía, una llave inglesa; unas tijeras, un peine; una carpeta, una calculadora, un sello.
 **Qué foto no:** caras que se reconozcan (no hay permiso de la persona), logos o marcas de otros a la vista, fotos de catálogo de una tienda o un fabricante, nada que parezca el local, el equipo, el trabajo o los clientes del negocio.

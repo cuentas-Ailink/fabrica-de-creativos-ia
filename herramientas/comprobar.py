@@ -23,7 +23,7 @@ def error(msg, que_hacer):
 # 1. Archivos de la fábrica
 for ruta in ["CLAUDE.md", "README.md", "INSTALAR.md", "contrato-de-tarea.md", "DEMO.html", ".claude/settings.json", "perfiles/generico.md", "plantillas/fuentes/LICENCIAS.txt", "plantillas/plantillas.js", "plantillas/piezas.css", "plantillas/galeria.html",
              "plantillas/galeria.js", "plantillas/galeria.css", "plantillas/temas.json", "herramientas/generar_lote.py", "herramientas/render.cjs",
-             "herramientas/revisar_lote.py", "herramientas/kit.py", "herramientas/estado.py", "herramientas/recortar.py",
+             "herramientas/revisar_lote.py", "herramientas/kit.py", "herramientas/estado.py", "herramientas/recortar.py", "herramientas/banco.py",
              ".claude/skills/creativos-que-funcionan/references/fuentes.md", ".claude/skills/creativos-que-funcionan/references/metaforas-y-fotos.md"] + \
             [f".claude/skills/{s}/SKILL.md" for s in ("empezar", "angulos-y-textos", "generar-lote", "revisar-lote", "adaptar-negocio",
                                                        "diseno-grafico", "arquitectura-de-conversion", "ux-ui", "creativos-que-funcionan")] + \
@@ -137,6 +137,9 @@ try:
         ("recorte que no está", {"plantilla": "producto", "imagen": {"recorte": "nada", "palabra": "Hola"}}, "recorte"),
         ("foto de banco sin crédito", {"origen": "banco libre", "foto": "fotos/banco/llave.jpg"}, "banco"),
         ("foto de banco presentada como del cliente", {"origen": "banco libre", "imagen": {"titular": "Así es nuestro taller por dentro"}}, "banco"),
+        ("juego con el logo desconocido", {"juego": "bailar"}, "juego"),
+        ("juego con el símbolo y el kit sin símbolo", {"juego": "gigante"}, "juego"),
+        ("firma con el logotipo (no pide símbolo)", {"juego": "firma"}, None),
     ]
     # Lo que mide el render (arquitectura-de-conversion), con medidas de prueba
     buena = {"ctas": 1, "palabras": 12, "area": 0.12, "min_px": 30, "min_texto": "", "boton": {"texto": 5.1, "contra_fondo": 4.2, "alto": 104}}
@@ -165,11 +168,25 @@ try:
         else:
             (ok(f"Revisión: {nombre} → lo detecta") if any(x["campo"] == campo for x in errs)
              else error(f"Revisión: {nombre} no se detecta", "Revisa herramientas/revisar_lote.py."))
+    # El juego con el logo, solo en una parte del lote
+    json.dump({"cliente": "prueba", "fecha": "2099-01-01", "creativos": [dict(base, id=f"C0{i}", juego="firma") for i in range(1, 4)]},
+              open(os.path.join(cli, "lotes", "2099-01-01", "lote.json"), "w"))
+    r = revisar_lote.revisar(os.path.join(cli, "lotes", "2099-01-01"))
+    (ok("Revisión: juego con el logo en todo el lote → lo avisa") if any("juego con el logo" in g["mensaje"] for g in r["generales"])
+     else error("Revisión: el juego con el logo en todo el lote no se avisa", "Revisa JUEGO_MAX en herramientas/revisar_lote.py."))
     csv = generar_lote.hacer_csv({"fecha": "2099-01-01", "url": "https://ejemplo.es", "creativos": [base]}, None)
     (ok("CSV para Meta: columnas y botón BOOK_TRAVEL") if csv.startswith("Ad Name,Title,Body") and "BOOK_TRAVEL" in csv and "utm_content=C01-oferta" in csv
      else error("El CSV para Meta no sale bien", "Revisa hacer_csv en herramientas/generar_lote.py."))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
+
+# Fotos de banco: solo licencias que permiten un anuncio (sin conexión: solo la regla)
+import banco
+lic = {"CC0": True, "pdm": True, "Public domain": True, "CC BY 4.0": True, "by 2.0": True,
+       "CC BY-SA 4.0": False, "by-nc 2.0": False, "by-nd 4.0": False, "GFDL": False, "": False}
+malas = [k for k, v in lic.items() if bool(banco.licencia_valida(k)) != v]
+(ok("Banco libre: admite CC0, dominio público y CC BY; rechaza NC, ND, SA y GFDL") if not malas
+ else error(f"Banco libre: licencias mal clasificadas ({', '.join(malas) or 'vacía'})", "Revisa licencia_valida en herramientas/banco.py."))
 
 # 5. El lote de ejemplo pasa la revisión
 ej = os.path.join(RAIZ, "clientes", "nucleo-pilates", "lotes", "2026-11-30")

@@ -319,7 +319,7 @@
 .l-E .e-trama{position:absolute;inset:-2% -4%;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--f-disp);font-weight:var(--dw);font-variation-settings:var(--fv-disp);
   text-transform:uppercase;line-height:.82;letter-spacing:-.02em;font-size:230px;color:var(--ln);white-space:nowrap;overflow:hidden}
 .l-E .e-trama .tr:nth-child(even){transform:translateX(-18%)}
-.l-E .e-obj{position:absolute;left:12%;right:12%;top:19%;bottom:29%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.l-E .e-obj{position:absolute;left:12%;right:12%;top:17%;bottom:33%;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .l-E.f-vertical .e-obj{top:19%;bottom:31%}
 .l-E.f-historia .e-obj{top:22%;bottom:34%}
 .l-E .recorte{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 26px 30px rgba(0,0,0,.24))}
@@ -360,3 +360,31 @@
 .l-D .d-latido .viva path{stroke:var(--bx);stroke-width:12}
 .l-D .d-latido .pal{font-family:var(--f-disp);font-weight:var(--dw);font-size:96px;padding:0 .2em;line-height:1;white-space:nowrap}
 .l-D .d-latido .recorte{max-height:300px;max-width:42%;width:auto}
+
+/* ============ Juego con el logo (skill creativos-que-funcionan § 2) ============
+   j-gigante: el símbolo enorme, cortado por un borde · j-ventana: la foto o el objeto dentro o encima del símbolo ·
+   j-trama: el símbolo repetido con poco contraste · j-firma: el logotipo entero como ancla del titular.
+   Son dibujo (data-deco): el texto va encima y el color del símbolo se elige para que se siga leyendo. */
+.pz .j-gigante{position:absolute;right:-7%;top:-5%;width:74%;height:46%;pointer-events:none;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:right top;mask-position:right top}
+.pz.f-vertical .j-gigante{height:42%}
+.pz.f-historia .j-gigante{top:4%;height:34%;width:80%}
+.pz.jg-gigante:not(.l-C) .pad{padding-top:calc(var(--W, 1080px) * .40)}
+.pz.f-vertical.jg-gigante:not(.l-C) .pad{padding-top:calc(var(--W, 1080px) * .52)}
+.pz.f-historia.jg-gigante:not(.l-C) .pad{padding-top:calc(var(--W, 1080px) * .80)}
+.pz .c-forma.j-forma{border-radius:0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-position:right top;mask-position:right top;--s:50%;right:-7%;top:-7%;aspect-ratio:1}
+.pz .j-capa{position:absolute;inset:0;pointer-events:none}
+.pz .j-trama{position:absolute;inset:0;width:100%;height:100%}
+.pz .j-trama svg{overflow:visible}
+.pz .j-peana{position:absolute;left:6%;right:6%;top:15%;bottom:25%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-position:center;mask-position:center;pointer-events:none}
+.l-E.f-cuadrado .j-peana{top:12%;bottom:40%}
+.l-E.f-vertical .j-peana{top:14%;bottom:38%}
+.l-E.f-historia .j-peana{top:16%;bottom:47%}
+.pz .j-gigante.j-ventana{width:90%;right:-6%;height:44%}
+.pz.f-vertical .j-gigante.j-ventana{height:44%}
+.pz.f-historia .j-gigante.j-ventana{height:40%;width:94%}
+.pz.pz.pz .logo.j-firma{height:auto;width:78%;max-width:78%;margin:0 0 18px;flex:0 0 auto;display:block}
+.pz.pz.pz .logo.j-firma svg{width:100%;height:auto;max-width:100%;display:block}
+.pz.pz.pz.f-historia .logo.j-firma{width:84%;max-width:84%}

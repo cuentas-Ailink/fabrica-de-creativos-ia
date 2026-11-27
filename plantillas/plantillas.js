@@ -331,6 +331,8 @@
     var p = cre.plantilla === 'arco' ? 'foto-panel' : cre.plantilla;
     if (p === 'producto') return 'E';
     if (p === 'metafora') return 'D';
+    // Foto vista a través del símbolo de la marca: la pieza se monta como A, con la ventana arriba y el texto debajo.
+    if (cre.juego === 'ventana' && D.simbolo && hayFoto(cre, cre.imagen) && (p === 'tipografica' || p === 'foto-franja' || p === 'foto-panel')) return 'A';
     if (tieneFoto(cre)) return '';
     if (p === 'carrusel') {
       var x = ((cre.imagen || {}).laminas || [])[lam] || {};
@@ -538,6 +540,87 @@
       esc_(d, cre) + subL({ sub: d.subtitulo }) + pie({ cta: d.cta }) + '</div>';
   };
 
+  /* ---------- juego con el logo: el símbolo de la marca como recurso gráfico (como hacen las marcas grandes) ----------
+     "juego" en el concepto: gigante (el símbolo enorme, cortado por el borde), ventana (la foto o el objeto dentro del
+     símbolo), trama (el símbolo repetido, con poco contraste) o firma (el logotipo entero como ancla del titular).
+     Solo si el kit trae símbolo (firma vale con el logotipo). Se usa en una parte del lote, no en todas las piezas. */
+  var JUEGOS = { gigante: 1, ventana: 1, trama: 1, firma: 1 };
+  function mascara() {
+    if (!D.simbolo) return '';
+    if (!D.mascara) D.mascara = "url('data:image/svg+xml;utf8," + encodeURIComponent(D.simbolo.replace(/currentColor/g, '#000')).replace(/'/g, '%27') + "')";
+    return D.mascara;
+  }
+  // El color del símbolo. Gigante y peana no llevan texto encima (el texto baja a su sitio): el primer color de la
+  // marca que se distinga bien del fondo. Trama sí va bajo el texto: casi del color del fondo, sin quitarle contraste.
+  function colorJuego(tm, suave) {
+    var c = D.kit.colores;
+    if (!suave) {
+      var marca = ['acento', 'primario', 'secundario', 'claro', 'texto'].map(function (r) { return c[r]; })
+        .filter(function (h) { return h && h !== tm.bg && distancia(h, tm.bg) >= 90 && contraste(h, tm.bg) >= 1.4; })[0];
+      return marca || mezcla(tm.tx, tm.bg, 0.16);
+    }
+    var casi = function (h) { return [tm.tx, tm.sub, tm.mk].every(function (x) { return contraste(x, h) >= 0.88 * contraste(x, tm.bg); }); };
+    var ks = [0.07, 0.05, 0.035];
+    for (var i = 0; i < ks.length; i++) { var m = mezcla(tm.tx, tm.bg, ks[i]); if (casi(m)) return m; }
+    return '';
+  }
+  function tramaSimbolo(tam) {
+    var id = 'js' + (++UID), dentro = D.simbolo.replace(/<svg\b/, '<svg x="0" y="0" width="' + tam * 0.56 + '" height="' + tam * 0.56 + '"');
+    var otro = D.simbolo.replace(/<svg\b/, '<svg x="' + tam / 2 + '" y="' + tam / 2 + '" width="' + tam * 0.56 + '" height="' + tam * 0.56 + '"');
+    return '<svg class="j-trama" data-deco="1" aria-hidden="true"><defs><pattern id="' + id + '" width="' + tam + '" height="' + tam + '" patternUnits="userSpaceOnUse" patternTransform="translate(' + tam * 0.22 + ' ' + tam * 0.22 + ')">' +
+      dentro + otro + '</pattern></defs><rect width="100%" height="100%" fill="url(#' + id + ')"/></svg>';
+  }
+  function jugar(cre, el, tm, L, formato) {
+    var j = cre.juego;
+    if (!j || !JUEGOS[j]) return '';
+    var forma = el.querySelector('.c-forma:not(.pequena)');
+    if (j === 'firma') {
+      var lg = el.querySelector('.logo'), pad = el.querySelector('.pad');
+      if (!lg || !D.logo) return '';
+      if (forma) { forma.remove(); var cc = el.querySelector('.c-cab'); if (cc) cc.classList.add('sin-forma'); }
+      if (pad && lg.closest('.pie-l')) {
+        var vacio = document.createElement('span'); lg.parentNode.replaceChild(vacio, lg);
+        pad.insertBefore(lg, pad.firstChild);
+      }
+      lg.classList.add('j-firma');
+      return j;
+    }
+    if (!D.simbolo) return '';
+    var idf = (cre.imagen && cre.imagen.foto) || cre.foto, src = idf && D.fotos[idf];
+    if (j === 'ventana' && L === 'A' && src) {   // la foto, vista a través del símbolo (arriba, como el gigante)
+      var fo = cre.foco || D.focos[idf] || [0.5, 0.5];
+      el.insertAdjacentHTML('afterbegin', '<div class="j-gigante j-ventana" role="img" aria-label="' + esc(D.alts[idf] || '') + '" style="background:url(\'' + src + '\') ' +
+        Math.round(fo[0] * 100) + '% ' + Math.round(fo[1] * 100) + '%/cover;-webkit-mask-image:' + mascara() + ';mask-image:' + mascara() + '"></div>');
+      el.classList.add('jg-gigante');
+      return j;
+    }
+    if (j === 'ventana' && L === 'E') {   // el objeto, sobre el símbolo lleno (hace de peana) en lugar de la palabra gigante
+      var col = colorJuego(tm), obj = el.querySelector('.e-obj');
+      if (!col || !obj) return '';
+      el.querySelectorAll('.e-palabra, .e-trama').forEach(function (n) { n.remove(); });
+      obj.insertAdjacentHTML('beforebegin', '<div class="j-peana" data-deco="1" style="background:' + col + ';-webkit-mask-image:' + mascara() + ';mask-image:' + mascara() + '"></div>');
+      return j;
+    }
+    if (forma && (j === 'gigante' || j === 'ventana')) {   // C: la forma de la esquina pasa a ser el símbolo de la marca
+      forma.classList.add('j-forma');
+      forma.style.webkitMaskImage = forma.style.maskImage = mascara();
+      return 'gigante';
+    }
+    if (j === 'trama') {
+      var ct = colorJuego(tm, true);
+      if (!ct) return '';
+      el.insertAdjacentHTML('afterbegin', '<div class="j-capa" style="color:' + ct + '">' + tramaSimbolo({ cuadrado: 240, vertical: 250, historia: 270 }[formato] || 240) + '</div>');
+      return j;
+    }
+    // gigante (y ventana sin foto ni objeto) en A y B: el símbolo enorme arriba a la derecha, cortado por los bordes,
+    // y el texto debajo, en su sitio (como la forma de C). En D, E y con foto no hay sitio: se queda sin juego.
+    if (L !== 'A' && L !== 'B') return '';
+    var cg = colorJuego(tm);
+    if (!cg) return '';
+    el.insertAdjacentHTML('afterbegin', '<div class="j-gigante" data-deco="1" style="background:' + cg + ';-webkit-mask-image:' + mascara() + ';mask-image:' + mascara() + '"></div>');
+    return 'gigante';
+  }
+
   // Lo que dice cada lenguaje en la galería y la revisión.
   var LENGUAJES = { A: 'A · letra enorme', B: 'B · palabra en caja', C: 'C · retícula y cifra', D: 'D · metáfora visual', E: 'E · producto recortado' };
 
@@ -578,6 +661,9 @@
       else html = '<div class="pad"><h1 class="tit">Plantilla desconocida: ' + esc(cre.plantilla) + '</h1></div>';
     } finally { MODO.L = ''; }
     el.innerHTML = html;
+    MODO.i = L ? orden(cre, L) : 0;
+    var juego = jugar(cre, el, tm, L, formato);
+    if (juego) { el.classList.add('jg-' + juego); el.dataset.juego = juego; }
     // En las historias con foto, la franja de abajo (la tapan el botón y la barra de respuesta) no se deja vacía.
     // En los lenguajes sin foto se queda del color del fondo: es parte del cartel.
     if (formato === 'historia' && !L && !el.querySelector('.foto')) el.insertAdjacentHTML('beforeend', '<div class="pie-h">' + campo() + '</div>');
@@ -684,13 +770,13 @@
     // Jerarquía: la letra más grande contra la siguiente (con algo de texto); protagonista: lo que ocupa la más grande.
     var ts = Object.keys(tallas).map(Number).sort(function (a, b) { return b - a; });
     var seg = ts.filter(function (x) { return x < ts[0] * 0.92 && tallas[x] > W * H * 0.002; })[0];
-    var lg = el.querySelector('.logo svg'), logoM = null;
+    var lg = el.querySelector('.logo:not(.j-firma) svg') || el.querySelector('.logo svg'), logoM = null;
     if (lg) { var rl = lg.getBoundingClientRect(); logoM = { alto: Math.round(rl.height / k), ancho: Math.round(rl.width / k), ancho_pct: +(rl.width / k / W).toFixed(2) }; }
     var titC = null;
     if (grande) titC = +ratio(rgb(getComputedStyle(grande.nodo).color).c, fondoDe(grande.nodo, el)).toFixed(2);
     return { ctas: ctas.length, palabras: palabras, area: +(area / (W * H)).toFixed(3), min_px: minpx === 999 ? null : Math.round(minpx * 10) / 10, min_texto: minTexto, boton: boton,
       lenguaje: el.dataset.lenguaje || '', tema: el.dataset.tema || '', llena: !!el.querySelector('[data-llena]'), logo: logoM, max_px: ts.length ? ts[0] : null,
-      jerarquia: ts.length && seg ? +(ts[0] / seg).toFixed(2) : null, protagonista: ts.length ? +(tallas[ts[0]] / (W * H)).toFixed(3) : 0, titular_contraste: titC };
+      jerarquia: ts.length && seg ? +(ts[0] / seg).toFixed(2) : null, protagonista: ts.length ? +(tallas[ts[0]] / (W * H)).toFixed(3) : 0, titular_contraste: titC, juego: el.dataset.juego || '' };
   }
 
   function piezas(lote) {
@@ -709,9 +795,9 @@
     FORMATOS: FORMATOS, ANGULOS: ANGULOS, NOMBRES: NOMBRES, REGLAS: REGLAS, PLANTILLAS: Object.keys(P).filter(function (p) { return p !== 'arco'; }),
     preparar: function (datos) {
       D.kit = datos.kit; D.temas = datos.temas; D.fotos = datos.fotos || {}; D.focos = datos.focos || {}; D.alts = datos.alts || {};
-      D.logo = datos.logo || ''; D.simbolo = (datos.kit && datos.kit.simbolo) || ''; D.recortes = datos.recortes || {}; D.lote = datos.lote || null;
+      D.logo = datos.logo || ''; D.simbolo = (datos.kit && datos.kit.simbolo) || ''; D.recortes = datos.recortes || {}; D.lote = datos.lote || null; D.mascara = '';
     },
-    lenguaje: lenguaje, LENGUAJES: LENGUAJES,
+    lenguaje: lenguaje, LENGUAJES: LENGUAJES, JUEGOS: Object.keys(JUEGOS),
     crear: crear, ajustar: ajustar, zonasHistoria: zonasHistoria, medir: medir, piezas: piezas, archivo: archivo, tema: tema, esc: esc
   };
 })();

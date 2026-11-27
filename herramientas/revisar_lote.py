@@ -28,6 +28,9 @@ OBLIGATORIOS = {
 }
 LENGUAJES = {"A": "letra enorme", "B": "palabra en caja", "C": "retícula y cifra", "D": "metáfora visual", "E": "producto recortado"}
 ESCENAS = ["indicador", "ecuacion", "latido", "cinta"]
+# Juego con el logo (creativos-que-funcionan § 2): el símbolo de la marca como recurso gráfico, en una parte del lote.
+JUEGOS = ["gigante", "ventana", "trama", "firma"]
+JUEGO_MAX = 1 / 3
 # Fotos de banco libre: nunca se presentan como del cliente (su local, su equipo, su trabajo, sus clientes).
 PROPIAS = r"\b(nuestr[oa]s?|mi|mis)\s+(taller|local|equipo|tienda|peluquer\w*|sal[oó]n|estudio|oficina|clientes?|trabajos?|obra|cocina|sala)\b"
 # Botones de Meta Ads (texto en español → valor de la importación masiva).
@@ -173,6 +176,12 @@ def revisar(carpeta_lote):
             n += 1
             if not img.get(campo):
                 nota(cid, "error", campo, f"Falta «{campo}» en el texto de la imagen.")
+        if c.get("juego"):
+            n += 1
+            if c["juego"] not in JUEGOS:
+                nota(cid, "error", "juego", f"Juego con el logo «{c['juego']}» desconocido. Usa uno de: {', '.join(JUEGOS)}.")
+            elif c["juego"] != "firma" and not kit.get("simbolo"):
+                nota(cid, "error", "juego", f"«{c['juego']}» usa el símbolo de la marca y el kit no trae ninguno (logo → simbolo en el kit). Quítalo o usa «firma».")
         if c.get("plantilla") == "carrusel":
             nl = len(img.get("laminas", []))
             if not 2 <= nl <= 10:
@@ -317,7 +326,9 @@ def revisar(carpeta_lote):
             lg = md.get("logo")
             if L and lg and (lg["alto"] < 40 or lg["ancho"] < 140):
                 nota(cid, "aviso", "logo", f"{donde.capitalize()}, el logo mide {lg['ancho']} × {lg['alto']} px: casi no se ve (mínimo 140 × 40).")
-            if L and lg and lg.get("ancho_pct", 0) > 0.5:
+            if c.get("juego") in JUEGOS and (c["juego"] == "firma" or kit.get("simbolo")) and not md.get("juego"):
+                nota(cid, "aviso", "juego", f"{donde.capitalize()}, el juego «{c['juego']}» no ha salido (no cabe en esta plantilla o ningún color deja leer el texto encima).")
+            if L and lg and lg.get("ancho_pct", 0) > 0.5 and md.get("juego") != "firma":
                 nota(cid, "aviso", "logo", f"{donde.capitalize()}, el logo ocupa el {round(lg['ancho_pct'] * 100)} % del ancho: le quita sitio al mensaje.")
             if L in ("A", "B", "C") and md.get("llena") and md.get("jerarquia") and md["jerarquia"] < 2:
                 nota(cid, "aviso", "jerarquia", f"{donde.capitalize()}, la letra más grande es solo {md['jerarquia']:g} veces la siguiente: sin un protagonista claro (mejor 2 veces o más).")
@@ -358,6 +369,10 @@ def revisar(carpeta_lote):
     usados = set().union(*lenguajes_medidos.values()) if lenguajes_medidos else set()
     if len(lenguajes_medidos) >= 4 and len(usados & {"A", "B", "C", "D", "E"}) < 2:
         generales.append({"nivel": "aviso", "mensaje": f"Las piezas sin foto salen todas en el mismo lenguaje ({', '.join(sorted(usados))}): mezcla al menos dos (A, B, C, D, E) para que Meta tenga creativos distintos."})
+    con_juego = [c.get("id") for c in lote.get("creativos", []) if c.get("juego")]
+    total_c = len(lote.get("creativos", []))
+    if con_juego and len(con_juego) > max(1, round(total_c * JUEGO_MAX)):
+        generales.append({"nivel": "aviso", "mensaje": f"El juego con el logo va en {len(con_juego)} de {total_c} conceptos ({', '.join(con_juego)}): úsalo en una parte del lote (un tercio como mucho), si no deja de llamar la atención y el lote parece todo igual."})
     if metaforas and not any(m.get("elegida") for m in metaforas.values()):
         generales.append({"nivel": "aviso", "mensaje": "Hay " + str(len(metaforas)) + " metáforas propuestas y ninguna elegida: " + " · ".join(f"{i}: {m.get('idea', '')}" for i, m in metaforas.items()) + ". Una persona marca \"elegida\": true en una."})
     if "historia" not in formatos:
@@ -369,7 +384,7 @@ def revisar(carpeta_lote):
     res = {"lote": os.path.basename(os.path.abspath(carpeta_lote)), "revisado": datetime.datetime.now().isoformat(timespec="seconds"),
            "totales": {"comprobaciones": n, "errores": errores, "avisos": avisos, "creativos": len(lote.get("creativos", []))},
            "por_creativo": por, "contraste": contraste, "generales": generales,
-           "cobertura": {"angulos": angulos, "formatos": formatos, "lenguajes": sorted(usados)}, "medido": bool(medidas)}
+           "cobertura": {"angulos": angulos, "formatos": formatos, "lenguajes": sorted(usados), "juegos": {c.get("id"): c.get("juego") for c in lote.get("creativos", []) if c.get("juego")}}, "medido": bool(medidas)}
     json.dump(res, open(os.path.join(carpeta_lote, "revision.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return res
 

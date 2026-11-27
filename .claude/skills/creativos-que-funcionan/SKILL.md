@@ -42,6 +42,20 @@ Reglas para todos los lenguajes sin foto:
 - **¿ y ¡ en mayúsculas** se suben solos a la línea (no chocan con la de abajo). Las palabras con guion («pre-ITV») y los números con su unidad («28 €») no se parten.
 - **Sin franja vacía**: en las historias, el color llega hasta abajo (la franja tapada no lleva grafismo).
 
+### Juego con el logo
+Las marcas que se reconocen de lejos usan su símbolo como recurso gráfico, no solo como firma: enorme y cortado por el borde, como ventana para la foto, como trama o como ancla del titular. Si el kit trae `logo → simbolo` (un SVG de un color, una forma rotunda; nunca unas iniciales en un círculo), el concepto puede llevar `"juego"`:
+
+| `"juego"` | Qué hace | Dónde sale |
+| --- | --- | --- |
+| `gigante` | El símbolo enorme arriba a la derecha, cortado por los bordes, en un color de la marca que deja leer el texto (si no hay ninguno, un tinte del fondo); el texto baja a su sitio. En C, la forma de la esquina pasa a ser el símbolo. | A, B y C |
+| `ventana` | La foto se ve a través del símbolo; en E, el objeto recortado se apoya en el símbolo lleno (peana). Sin foto ni objeto, en C hace de forma de la esquina. | con foto, E y C |
+| `trama` | El símbolo repetido por todo el fondo, con muy poco contraste (un 5-7 % del texto). | todas |
+| `firma` | El logotipo entero, grande (unos 3/4 del ancho), arriba como ancla del titular; desaparece el logo pequeño del pie. Vale sin símbolo. | todas las que tienen pie |
+
+- **En una parte del lote, no en todas:** un tercio de los conceptos como mucho, y mejor variando el juego. Si todo lleva el símbolo gigante, deja de llamar la atención. La revisión avisa si se pasa.
+- Si no cabe o ningún color deja leer el texto encima, la pieza sale sin juego y la revisión lo avisa. Una pieza con juego cumple lo mismo que las demás: contraste, zonas seguras, una sola acción y logo que se vea.
+- Para hacer el símbolo, el sistema «Kit de marca IA» (`simbolos.py`, `letras.py`, `trazar.py`): una forma sacada del oficio (una biela, una «m» con la raya y el corte de tijera, un cuadrado con un cuarto mordido), maciza, sin degradados ni líneas finas, que funcione de 40 px a 2000 px. Nunca la forma de otra marca.
+
 ## 3. El reparto de un lote sin fotos (14-18 conceptos)
 Mezcla los cinco: unos 4 en A, 3 en B, 5 en C, 1 o 2 en D (de la metáfora elegida) y, si hay un objeto que recortar, 1 o 2 en E. Ningún lenguaje en más de la mitad del lote. La revisión avisa si todas las piezas sin foto salen en el mismo.
 
@@ -51,11 +65,12 @@ Escríbelos así en `lote.json`:
 - **C:** `{"plantilla": "dato", "imagen": {"antetitulo", "cifra": "24", "de": "h", "titular", "cta"}}`; el horario: `{"plantilla": "horarios", "imagen": {"titular", "grupos": [{"dias", "hora"}]}}` (las plazas, solo si das `quedan`).
 - **D:** `{"plantilla": "metafora", "metafora": "m1", "imagen": {"antetitulo", "frase", "escena": "indicador" | "ecuacion" | "latido" | "cinta", …, "cta"}}` y, en el lote, `"metaforas"` con las 3 propuestas (ver `references/metaforas-y-fotos.md`).
 - **E:** `{"plantilla": "producto", "imagen": {"recorte": "<id>", "palabra": "Control", "repetir": false, "titular", "precio"?, "cta"}}`. El recorte se hace con `herramientas/recortar.py` (§ 4).
+- **Juego con el logo** (en 1 de cada 3 conceptos como mucho): `"juego": "gigante" | "ventana" | "trama" | "firma"` en el concepto (§ 2).
 
 ## 4. Las fotos: de dónde salen y cómo se recortan
 **Orden:** 1) las del cliente, con permiso de quien sale; 2) un banco libre, si el cliente no tiene y la pieza la necesita; 3) solo grafismo (A, B, C, D).
 
-**Banco libre** (detalle en `references/metaforas-y-fotos.md`): Openverse (CC0, dominio público o licencia que permita uso comercial), Wikimedia Commons (CC0, dominio público o CC BY con atribución), Unsplash o Pexels si se pueden abrir. Nunca una API de pago ni una imagen generada.
+**Banco libre** (detalle en `references/metaforas-y-fotos.md`): `python3 herramientas/banco.py clientes/<cliente> buscar "brake disc"` busca en Openverse y, si no responde, en Wikimedia Commons; solo enseña fotos con CC0, dominio público o CC BY (nada de NC, ND ni SA) y deja una hoja de miniaturas para mirarlas. `… bajar <id> --nombre disco-freno` la baja a `fotos/banco/` y apunta su crédito. Unsplash o Pexels, a mano, si se pueden abrir. Nunca una API de pago ni una imagen generada.
 - **Sí:** objetos, herramientas, manos, detalles, materiales, ambiente (un disco de freno, una bujía, unas tijeras, una carpeta).
 - **No:** caras que se reconozcan (no hay permiso de quien sale), logos o marcas de otros a la vista, fotos de producto de una tienda o un fabricante.
 - **Nunca como si fuera del cliente:** nada de «nuestro taller», «nuestro equipo», «nuestros clientes» encima de una foto de banco. La revisión da error si lo encuentra.
