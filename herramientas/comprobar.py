@@ -23,22 +23,32 @@ def error(msg, que_hacer):
 # 1. Archivos de la fábrica
 for ruta in ["CLAUDE.md", "README.md", "INSTALAR.md", "contrato-de-tarea.md", "DEMO.html", ".claude/settings.json", "perfiles/generico.md", "plantillas/fuentes/LICENCIAS.txt", "plantillas/plantillas.js", "plantillas/piezas.css", "plantillas/galeria.html",
              "plantillas/galeria.js", "plantillas/galeria.css", "plantillas/temas.json", "herramientas/generar_lote.py", "herramientas/render.cjs",
-             "herramientas/revisar_lote.py", "herramientas/kit.py", "herramientas/estado.py"] + \
+             "herramientas/revisar_lote.py", "herramientas/kit.py", "herramientas/estado.py", "herramientas/recortar.py",
+             ".claude/skills/creativos-que-funcionan/references/fuentes.md", ".claude/skills/creativos-que-funcionan/references/metaforas-y-fotos.md"] + \
             [f".claude/skills/{s}/SKILL.md" for s in ("empezar", "angulos-y-textos", "generar-lote", "revisar-lote", "adaptar-negocio",
-                                                       "diseno-grafico", "arquitectura-de-conversion", "ux-ui")] + \
+                                                       "diseno-grafico", "arquitectura-de-conversion", "ux-ui", "creativos-que-funcionan")] + \
             [f"plantillas/fuentes/{f}" for f in ("dmsans.woff2", "instrumentsans.woff2", "geist.woff2", "geistmono.woff2")]:
     (ok(f"Existe {ruta}") if os.path.exists(os.path.join(RAIZ, ruta)) else error(f"Falta {ruta}", "Vuelve a descargar la fábrica."))
 
 # 1b. El criterio de diseño se aplica siempre: CLAUDE.md y las skills de trabajo cargan las skills de diseño
 claude = open(os.path.join(RAIZ, "CLAUDE.md"), encoding="utf-8").read()
-for sk in ("diseno-grafico", "arquitectura-de-conversion", "ux-ui"):
-    (ok(f"CLAUDE.md aplica la skill {sk}") if sk in claude else error(f"CLAUDE.md no nombra la skill {sk}", "Añádela en «Criterio de diseño»."))
+for sk in ("diseno-grafico", "arquitectura-de-conversion", "ux-ui", "creativos-que-funcionan"):
+    (ok(f"CLAUDE.md aplica la skill {sk}") if f"`{sk}`" in claude and os.path.exists(os.path.join(RAIZ, ".claude", "skills", sk, "SKILL.md"))
+     else error(f"CLAUDE.md no enlaza la skill {sk} (o la skill no existe)", "Añádela en «Criterio de diseño» con su nombre exacto entre comillas invertidas."))
 for sk in ("angulos-y-textos", "generar-lote", "revisar-lote"):
     t = open(os.path.join(RAIZ, ".claude", "skills", sk, "SKILL.md"), encoding="utf-8").read()
     (ok(f"La skill {sk} carga las de diseño") if "diseno-grafico" in t or "arquitectura-de-conversion" in t
      else error(f"La skill {sk} no carga las skills de diseño", "Añade al principio: «carga diseno-grafico y arquitectura-de-conversion»."))
+    (ok(f"La skill {sk} enlaza creativos-que-funcionan") if "`creativos-que-funcionan`" in t
+     else error(f"La skill {sk} no enlaza creativos-que-funcionan", "Añade al principio que cargue la skill `creativos-que-funcionan`."))
+cq = os.path.join(RAIZ, ".claude", "skills", "creativos-que-funcionan", "SKILL.md")
+if os.path.exists(cq):
+    t = open(cq, encoding="utf-8").read()
+    for ref in ("references/fuentes.md", "references/metaforas-y-fotos.md"):
+        (ok(f"creativos-que-funcionan enlaza {ref}") if ref in t and os.path.exists(os.path.join(os.path.dirname(cq), ref))
+         else error(f"creativos-que-funcionan no enlaza {ref} o no existe", "Vuelve a descargar la skill."))
 
-# 2. Las 14 plantillas están en el código
+# 2. Las plantillas están en el código
 js = open(os.path.join(RAIZ, "plantillas", "plantillas.js"), encoding="utf-8").read()
 faltan = [p for p in revisar_lote.OBLIGATORIOS if f"P['{p}']" not in js]
 (ok(f"Las {len(revisar_lote.OBLIGATORIOS)} plantillas están en plantillas.js") if not faltan
@@ -89,6 +99,17 @@ for c in clientes:
                 error("nucleo-pilates: faltan los créditos de las fotos de ejemplo", "Añade fotos/CREDITOS.md.")
     except Exception as e:
         error(f"{n}: el kit no se puede leer ({e})", "Copia la carpeta kit/ del Kit de marca IA o pide a Claude que cree kit.json.")
+    banco = [f for f in glob.glob(os.path.join(c, "fotos", "banco", "*")) if os.path.splitext(f)[1].lower() in (".jpg", ".jpeg", ".png", ".webp")]
+    if banco:
+        cred = os.path.join(c, "fotos", "banco", "CREDITOS.md")
+        texto = open(cred, encoding="utf-8").read() if os.path.exists(cred) else ""
+        sin = [os.path.basename(f) for f in banco if os.path.basename(f) not in texto]
+        (ok(f"{n}: {len(banco)} fotos de banco libre, todas con su crédito") if not sin
+         else error(f"{n}: fotos de banco sin crédito ({', '.join(sin)})", "Apunta licencia, autor y enlace en fotos/banco/CREDITOS.md o quítalas."))
+    cal = os.path.join(c, "fotos", "recortes", "calidad.json")
+    if os.path.exists(cal):
+        malos = [k_ for k_, v in json.load(open(cal, encoding="utf-8")).items() if v.get("nivel") == "repasar"]
+        (ok(f"{n}: recortes con el borde bien") if not malos else aviso(f"{n}: repasar en Photoroom los recortes {', '.join(malos)}"))
     for lj in sorted(glob.glob(os.path.join(c, "lotes", "*", "lote.json"))):
         try:
             json.load(open(lj, encoding="utf-8"))
@@ -113,6 +134,9 @@ try:
         ("palabra vetada por la marca", {"anuncio": dict(base["anuncio"], texto_principal="Quema calorías con nosotras.")}, "tono"),
         ("botón que no es de Meta", {"anuncio": dict(base["anuncio"], cta="Apúntate ya")}, "cta"),
         ("falta el titular", {"imagen": {"subtitulo": "Hola"}}, "titular"),
+        ("recorte que no está", {"plantilla": "producto", "imagen": {"recorte": "nada", "palabra": "Hola"}}, "recorte"),
+        ("foto de banco sin crédito", {"origen": "banco libre", "foto": "fotos/banco/llave.jpg"}, "banco"),
+        ("foto de banco presentada como del cliente", {"origen": "banco libre", "imagen": {"titular": "Así es nuestro taller por dentro"}}, "banco"),
     ]
     # Lo que mide el render (arquitectura-de-conversion), con medidas de prueba
     buena = {"ctas": 1, "palabras": 12, "area": 0.12, "min_px": 30, "min_texto": "", "boton": {"texto": 5.1, "contra_fondo": 4.2, "alto": 104}}
@@ -122,6 +146,7 @@ try:
         ("demasiado texto (60 palabras, 45 %)", dict(buena, palabras=60, area=0.45), "texto"),
         ("texto del botón sin contraste", dict(buena, boton={"texto": 2.9, "contra_fondo": 4.2, "alto": 104}), "cta"),
         ("botón que no se ve sobre el fondo", dict(buena, boton={"texto": 5.1, "contra_fondo": 1.6, "alto": 104}), "cta"),
+        ("titular sin contraste con su fondo", dict(buena, titular_contraste=2.1), "contraste"),
     ]
     casos += [(n_, {"_medida": m_}, c_) for n_, m_, c_ in medidos] + [("pieza medida correcta", {"_medida": buena}, None)]
     for nombre, cambio, campo in casos:

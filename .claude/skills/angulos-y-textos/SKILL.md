@@ -5,7 +5,7 @@ description: Escribe los ángulos y los textos de un lote de creativos (texto de
 
 # Ángulos y textos del lote
 
-Antes de escribir, carga las skills `arquitectura-de-conversion` (gancho, beneficio, prueba, oferta y una sola acción; ≤ 20 palabras en la imagen) y `diseno-grafico` (la lista anti-IA). Valen para cualquier negocio.
+Antes de escribir, carga las skills `arquitectura-de-conversion` (gancho, beneficio, prueba, oferta y una sola acción; ≤ 20 palabras en la imagen), `diseno-grafico` (la lista anti-IA) y `creativos-que-funcionan` (las 10 reglas y qué lenguaje visual toca a cada pieza: con foto, A, B, C, D o E). Valen para cualquier negocio.
 
 Escribes `clientes/<cliente>/lotes/AAAA-MM-DD/lote.json` (la fecha de hoy o la que te digan). No haces imágenes: eso lo hace `generar-lote`.
 
@@ -39,7 +39,7 @@ Formatos (`formatos`): `cuadrado`, `vertical`, `historia` y `carrusel` (solo con
 - **Texto del anuncio** (`anuncio`): `titular` (40 caracteres como mucho, mejor 27), `texto_principal` (125 como mucho: lo que se ve antes de «Ver más»), `descripcion` (30 como mucho) y `cta`, que tiene que ser un botón de Meta: Reservar, Más información, Obtener oferta, Registrarte, Enviar mensaje, Enviar mensaje de WhatsApp, Contactarnos, Comprar, Solicitar presupuesto, Llamar, Pedir ahora, Ver menú.
 - Con la voz del kit. Sin emojis, sin mayúsculas sostenidas, sin «¡¡!!». Signos de apertura «¿» y «¡» siempre.
 - Lo que sea de ejemplo o haya que comprobar: `"ejemplo": "por qué"`. Lo que tenga fecha: `"caduca": "AAAA-MM-DD"`.
-- **Fotos: la mayoría de los conceptos, con foto real del cliente.** Cítalas por su id del kit (`"foto": "grupo"`, ver `kit.json → fotos`) o por su ruta (`"foto": "fotos/archivo.jpg"`). Una foto con algo pasando es el mejor gancho. Si un recorte corta una cara, mueve el encuadre con `"foco": [x, y]` (0 a 1). En el carrusel, cada lámina puede llevar su `foto`. Si el cliente no tiene fotos, las plantillas ponen un campo de color con el grafismo de la marca (nunca dibujos de línea ni fotos de banco): dilo en el resumen y pide fotos.
+- **Fotos: la mayoría de los conceptos, con foto real del cliente.** Si no tiene, mira `creativos-que-funcionan` § 4 (banco libre con crédito y nunca como si fuera suya) y § 3 (cómo repartir A, B, C, D y E en un lote sin fotos). Cítalas por su id del kit (`"foto": "grupo"`, ver `kit.json → fotos`) o por su ruta (`"foto": "fotos/archivo.jpg"`). Una foto con algo pasando es el mejor gancho. Si un recorte corta una cara, mueve el encuadre con `"foco": [x, y]` (0 a 1). En el carrusel, cada lámina puede llevar su `foto`. Si el cliente no tiene fotos, cada plantilla sale en su lenguaje sin foto (A, B o C; se puede forzar con `"lenguaje"`): dilo en el resumen y pide fotos. Las metáforas (D): escribe 3 en `"metaforas"` y que elija una persona.
 
 ## Campos de cada plantilla (`imagen`)
 | Plantilla | Campos |
@@ -58,6 +58,10 @@ Formatos (`formatos`): `cuadrado`, `vertical`, `historia` y `carrusel` (solo con
 | horarios | antetitulo, titular, grupos [{dias, hora, tipo, quedan, total}], nota, cta (las plazas se dibujan con barras) |
 | dato | antetitulo, cifra, de, estrellas, titular, texto, cta (+ foto) |
 | carrusel | laminas: [{tipo: portada, titular, subtitulo, foto}, {tipo: punto, numero, titular, texto, foto?}…, {tipo: cierre, titular, texto, cta}] |
+| producto (E) | recorte (id en `fotos/recortes/`), palabra (la gigante de detrás), repetir (true: trama), antetitulo, titular, precio, unidad, cta |
+| metafora (D) | antetitulo, frase, escena (indicador, ecuacion, latido o cinta) y sus campos (izquierda, derecha, valor, medio, palabra, recorte), cta; en el concepto, `"metafora": "<id>"` |
+
+En cualquier texto: `*palabra*` va en color (en el lenguaje B, en caja) y `~palabra~`, tachada.
 
 Cómo se ven (pesos, alineación, esquinas, botón, grafismo, tratamiento de foto) no se decide aquí: sale del `estilo` del kit de cada negocio. El nombre antiguo `arco` sigue funcionando y sale como `foto-panel`.
 

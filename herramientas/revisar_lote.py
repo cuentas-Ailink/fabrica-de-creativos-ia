@@ -24,7 +24,12 @@ OBLIGATORIOS = {
     "precio": ["producto", "precio"], "beneficios": ["titular", "puntos"], "antes-despues": ["antes", "despues"],
     "pregunta": ["pregunta", "respuesta"], "comparativa": ["titular", "columnas", "filas"], "pasos": ["titular", "pasos"],
     "faq": ["titular", "preguntas"], "horarios": ["titular", "grupos"], "dato": ["cifra", "titular"], "carrusel": ["laminas"],
+    "producto": ["recorte"], "metafora": ["frase", "escena"],
 }
+LENGUAJES = {"A": "letra enorme", "B": "palabra en caja", "C": "retícula y cifra", "D": "metáfora visual", "E": "producto recortado"}
+ESCENAS = ["indicador", "ecuacion", "latido", "cinta"]
+# Fotos de banco libre: nunca se presentan como del cliente (su local, su equipo, su trabajo, sus clientes).
+PROPIAS = r"\b(nuestr[oa]s?|mi|mis)\s+(taller|local|equipo|tienda|peluquer\w*|sal[oó]n|estudio|oficina|clientes?|trabajos?|obra|cocina|sala)\b"
 # Botones de Meta Ads (texto en español → valor de la importación masiva).
 CTAS = {"Reservar": "BOOK_TRAVEL", "Más información": "LEARN_MORE", "Obtener oferta": "GET_OFFER", "Registrarte": "SIGN_UP",
         "Enviar mensaje": "MESSAGE_PAGE", "Enviar mensaje de WhatsApp": "WHATSAPP_MESSAGE", "Contactarnos": "CONTACT_US",
@@ -35,7 +40,7 @@ LARGOS = {"titular": 40, "texto_principal": 125, "descripcion": 30}
 TEXTO_MIN_PX, MAX_PALABRAS, MAX_AREA, AREA_ERROR = 30, 20, 0.20, 0.40
 FONDO_POR_DEFECTO = {"tipografica": "claro", "foto-franja": "claro", "foto-panel": "destacado", "arco": "destacado", "testimonio": "lino", "precio": "claro",
                      "beneficios": "lino", "antes-despues": "claro", "pregunta": "claro", "comparativa": "lino", "pasos": "claro", "faq": "destacado",
-                     "horarios": "claro", "dato": "destacado", "carrusel": "claro"}
+                     "horarios": "claro", "dato": "destacado", "carrusel": "claro", "producto": "primario", "metafora": "primario"}
 
 # Reglas de Meta para anuncios (salud, bienestar, atributos personales). Se revisan sobre el texto de la imagen y del anuncio.
 VETADAS = [
@@ -69,8 +74,13 @@ def limpio(s):
     return s.replace("*", "").replace("\n", " ")
 
 
-def temas_usados(lote):
-    return sorted({c.get("fondo") or FONDO_POR_DEFECTO.get(c.get("plantilla"), "claro") for c in lote.get("creativos", [])})
+def temas_usados(lote, medidas=None):
+    """Los fondos que se usan: los del lote y, si ya se ha generado, los que eligieron las plantillas (los lenguajes sin foto rotan el fondo)."""
+    medidos = {(m.get("medida") or {}).get("tema") for m in (medidas or {}).values()} - {None, ""}
+    if medidos:   # ya generado: los fondos que se han pintado de verdad
+        return sorted(medidos | {c["fondo"] for c in lote.get("creativos", []) if c.get("fondo")})
+    t = {c.get("fondo") or FONDO_POR_DEFECTO.get(c.get("plantilla"), "claro") for c in lote.get("creativos", [])}
+    return sorted(t)
 
 
 def color(regla, colores):
@@ -96,13 +106,13 @@ def pintar_tema(t, c):
     return o
 
 
-def revisar_contraste(lote, kit):
+def revisar_contraste(lote, kit, medidas=None):
     temas = json.load(open(os.path.join(RAIZ, "plantillas", "temas.json"), encoding="utf-8"))
     out = []
     pares = [("tx", "bg", "Texto sobre el fondo", 4.5), ("sub", "bg", "Texto secundario sobre el fondo", 4.5),
              ("sac", "ac", "Texto del botón sobre el botón", 4.5), ("ac", "bg", "Botón sobre el fondo", 3.0),
              ("mk", "bg", "Palabras marcadas sobre el fondo (letra grande)", 3.0)]
-    for nombre in temas_usados(lote):
+    for nombre in temas_usados(lote, medidas):
         t = temas.get(nombre)
         if not t:
             out.append({"tema": nombre, "par": "—", "ratio": 0, "nivel": "error", "mensaje": f"El fondo «{nombre}» no existe en plantillas/temas.json."})
@@ -130,7 +140,16 @@ def revisar(carpeta_lote):
     vetadas_cliente = [w.lower() for w in (kit.get("tono") or {}).get("palabras_no", [])]
 
     por, n = {}, 0
-    titulares = {}
+    titulares, lenguajes_medidos = {}, {}
+    recortes_dir = os.path.join(carpeta_cliente, "fotos", "recortes")
+    calidad = {}
+    if os.path.exists(os.path.join(recortes_dir, "calidad.json")):
+        calidad = json.load(open(os.path.join(recortes_dir, "calidad.json"), encoding="utf-8"))
+    creditos_banco = ""
+    pb = os.path.join(carpeta_cliente, "fotos", "banco", "CREDITOS.md")
+    if os.path.exists(pb):
+        creditos_banco = open(pb, encoding="utf-8").read()
+    metaforas = {m.get("id"): m for m in lote.get("metaforas", []) if isinstance(m, dict)}
 
     def nota(cid, nivel, campo, mensaje):
         por.setdefault(cid, []).append({"nivel": nivel, "campo": campo, "mensaje": mensaje})
@@ -158,6 +177,34 @@ def revisar(carpeta_lote):
             nl = len(img.get("laminas", []))
             if not 2 <= nl <= 10:
                 nota(cid, "error", "laminas", f"Un carrusel de Meta lleva de 2 a 10 láminas; este tiene {nl}.")
+
+        # Recortes (lenguajes D y E): que existan y que el borde esté limpio
+        for clave in {x.get("recorte") for x in [c, img] + list(img.get("laminas") or []) if isinstance(x, dict) and x.get("recorte")}:
+            n += 1
+            if not any(os.path.isfile(os.path.join(recortes_dir, clave + e)) for e in (".webp", ".png")):
+                nota(cid, "error", "recorte", f"Falta el recorte «{clave}» en fotos/recortes/: hazlo con herramientas/recortar.py o a mano (Photoroom web, Canva) y guárdalo como {clave}.png.")
+            elif (calidad.get(clave) or {}).get("nivel") == "repasar":
+                nota(cid, "aviso", "recorte", f"El recorte «{clave}» tiene el borde dudoso ({calidad[clave].get('motivo', '')}): repasar recorte en Photoroom (web gratis) y guardarlo como {clave}.png.")
+        if c.get("plantilla") == "metafora":
+            if img.get("escena") and img["escena"] not in ESCENAS:
+                nota(cid, "error", "escena", f"Escena «{img['escena']}» desconocida. Usa una de: {', '.join(ESCENAS)}.")
+            idea = c.get("metafora") or img.get("idea")
+            if not metaforas:
+                nota(cid, "aviso", "metafora", "La metáfora no viene de las 3 propuestas del lote («metaforas»): que una persona elija entre tres antes de publicar.")
+            elif idea not in metaforas:
+                nota(cid, "aviso", "metafora", f"La metáfora «{idea}» no está entre las propuestas del lote ({', '.join(map(str, metaforas))}).")
+            elif not metaforas[idea].get("elegida"):
+                nota(cid, "aviso", "metafora", f"La metáfora «{idea}» no la ha elegido nadie todavía: una persona marca \"elegida\": true en la que prefiera.")
+        # Fotos de banco libre: con su crédito y sin presentarlas como del cliente
+        if any(isinstance(x, dict) and str(x.get("origen", "")).lower().startswith("banco") for x in [c, img] + list(img.get("laminas") or [])):
+            n += 2
+            claves = [x.get("foto") or x.get("recorte") for x in [c, img] + list(img.get("laminas") or []) if isinstance(x, dict) and (x.get("foto") or x.get("recorte"))]
+            for clave in claves:
+                if clave and os.path.splitext(os.path.basename(clave))[0] not in creditos_banco:
+                    nota(cid, "error", "banco", f"La foto «{clave}» es de banco libre y no está en fotos/banco/CREDITOS.md (licencia, autor y enlace).")
+            m = re.search(PROPIAS, " ".join(limpio(x) for x in texto_de(img) + texto_de(an)), re.I)
+            if m:
+                nota(cid, "error", "banco", f"«{m.group(0)}» sobre una foto de banco libre: no es del cliente. Cambia el texto o usa una foto suya.")
 
         # Texto del anuncio
         for campo, maximo in LARGOS.items():
@@ -235,7 +282,7 @@ def revisar(carpeta_lote):
                 n += 1
                 if a.get("desborda"):
                     nota(cid, "error", a["campo"], f"En {f}, el texto «{a['campo']}» no cabe ni encogido: acórtalo.")
-                elif a.get("escala", 1) < 0.62:
+                elif a.get("escala", 1) < 0.62 and not a.get("llena"):
                     nota(cid, "aviso", a["campo"], f"En {f}, «{a['campo']}» se ha encogido al {round(a['escala'] * 100)} %: quedaría mejor más corto.")
             for campo in m.get("zona", []):
                 nota(cid, "aviso", campo, f"En la historia, «{campo}» cae en la zona que tapan el nombre o el botón.")
@@ -263,6 +310,21 @@ def revisar(carpeta_lote):
                     nota(cid, "error", "cta", f"{donde.capitalize()}, el botón contrasta {b['contra_fondo']} : 1 con lo que tiene detrás (mínimo 3 : 1): no se ve como botón.")
                 if b.get("alto") and b["alto"] < 96 and (kit.get("estilo") or {}).get("boton") != "subrayado":
                     nota(cid, "aviso", "cta", f"{donde.capitalize()}, el botón mide {b['alto']} px de alto (mejor 96 o más).")
+            # creativos-que-funcionan: logo que se vea, jerarquía clara y un protagonista grande en las piezas sin foto
+            L = md.get("lenguaje")
+            if L:
+                lenguajes_medidos.setdefault(cid, set()).add(L)
+            lg = md.get("logo")
+            if L and lg and (lg["alto"] < 40 or lg["ancho"] < 140):
+                nota(cid, "aviso", "logo", f"{donde.capitalize()}, el logo mide {lg['ancho']} × {lg['alto']} px: casi no se ve (mínimo 140 × 40).")
+            if L and lg and lg.get("ancho_pct", 0) > 0.5:
+                nota(cid, "aviso", "logo", f"{donde.capitalize()}, el logo ocupa el {round(lg['ancho_pct'] * 100)} % del ancho: le quita sitio al mensaje.")
+            if L in ("A", "B", "C") and md.get("llena") and md.get("jerarquia") and md["jerarquia"] < 2:
+                nota(cid, "aviso", "jerarquia", f"{donde.capitalize()}, la letra más grande es solo {md['jerarquia']:g} veces la siguiente: sin un protagonista claro (mejor 2 veces o más).")
+            if L in ("A", "B", "C") and md.get("llena") and md.get("max_px") and md["max_px"] < (110 if L != "C" else 140):
+                nota(cid, "aviso", "jerarquia", f"{donde.capitalize()}, el protagonista sale a {md['max_px']:g} px: sin foto, el texto es la imagen y tiene que verse desde lejos (acórtalo).")
+            if md.get("titular_contraste") and md["titular_contraste"] < 4.5:
+                nota(cid, "error" if md["titular_contraste"] < 3 else "aviso", "contraste", f"{donde.capitalize()}, el texto más grande contrasta {md['titular_contraste']} : 1 con su fondo (mínimo 4,5 : 1).")
         if ctas_carrusel:
             total = sum(ctas_carrusel.values())
             if total > 1:
@@ -278,7 +340,7 @@ def revisar(carpeta_lote):
             for cid in ids:
                 nota(cid, "aviso", "titular", f"Mismo titular del anuncio que {', '.join(i for i in ids if i != cid)}: Meta los tratará como casi iguales.")
 
-    contraste = revisar_contraste(lote, kit)
+    contraste = revisar_contraste(lote, kit, medidas)
     n += len(contraste)
     angulos = sorted({c.get("angulo") for c in lote.get("creativos", [])})
     formatos = {}
@@ -293,6 +355,11 @@ def revisar(carpeta_lote):
     sin_foto = [c.get("id") for c in lote.get("creativos", []) if not c.get("foto") and not (c.get("imagen") or {}).get("foto") and not any(isinstance(b, dict) and b.get("foto") for b in (c.get("imagen") or {}).get("laminas") or [])]
     if kit.get("fotos") and len(sin_foto) > len(lote.get("creativos", [])) / 2:
         generales.append({"nivel": "aviso", "mensaje": f"El cliente tiene fotos y {len(sin_foto)} de {len(lote.get('creativos', []))} conceptos van sin foto: una foto real para el dedo mejor que un fondo liso."})
+    usados = set().union(*lenguajes_medidos.values()) if lenguajes_medidos else set()
+    if len(lenguajes_medidos) >= 4 and len(usados & {"A", "B", "C", "D", "E"}) < 2:
+        generales.append({"nivel": "aviso", "mensaje": f"Las piezas sin foto salen todas en el mismo lenguaje ({', '.join(sorted(usados))}): mezcla al menos dos (A, B, C, D, E) para que Meta tenga creativos distintos."})
+    if metaforas and not any(m.get("elegida") for m in metaforas.values()):
+        generales.append({"nivel": "aviso", "mensaje": "Hay " + str(len(metaforas)) + " metáforas propuestas y ninguna elegida: " + " · ".join(f"{i}: {m.get('idea', '')}" for i, m in metaforas.items()) + ". Una persona marca \"elegida\": true en una."})
     if "historia" not in formatos:
         generales.append({"nivel": "aviso", "mensaje": "Ninguna pieza en formato historia (9:16): Meta la usa en historias y reels."})
 
@@ -302,7 +369,7 @@ def revisar(carpeta_lote):
     res = {"lote": os.path.basename(os.path.abspath(carpeta_lote)), "revisado": datetime.datetime.now().isoformat(timespec="seconds"),
            "totales": {"comprobaciones": n, "errores": errores, "avisos": avisos, "creativos": len(lote.get("creativos", []))},
            "por_creativo": por, "contraste": contraste, "generales": generales,
-           "cobertura": {"angulos": angulos, "formatos": formatos}, "medido": bool(medidas)}
+           "cobertura": {"angulos": angulos, "formatos": formatos, "lenguajes": sorted(usados)}, "medido": bool(medidas)}
     json.dump(res, open(os.path.join(carpeta_lote, "revision.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return res
 

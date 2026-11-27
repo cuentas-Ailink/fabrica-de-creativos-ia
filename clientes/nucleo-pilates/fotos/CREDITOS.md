@@ -18,3 +18,6 @@ Las 10 fotografías de esta carpeta son **imágenes generadas con IA** (Higgsfie
 | `recepcion.jpg` | La recepción | Primera visita, web |
 
 Formato: JPG de 2000 px por el lado largo, calidad 85, sin metadatos.
+
+## Recortes
+- `recortes/muelles.webp`: la foto `muelles.jpg` sin fondo, para la pieza de producto recortado (C17). Hecho con `herramientas/recortar.py` (rembg con BiRefNet, gratis y en el ordenador). Es la misma imagen generada: vale lo mismo que arriba.

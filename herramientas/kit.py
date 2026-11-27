@@ -192,6 +192,40 @@ def _fuente(cfg, tipo, carpeta):
     return f"'{familia}', {respaldo}", caras
 
 
+# Hermanas estrechas de familias de Google Fonts: los lenguajes sin foto (letra enorme a sangre) piden una letra
+# de cartel. Si el kit no trae «display», se usa la estrecha de su familia de titulares; si no hay, la misma.
+ESTRECHAS = {"barlow": "Barlow Condensed", "roboto": "Roboto Condensed", "ibm plex sans": "IBM Plex Sans Condensed",
+             "fira sans": "Fira Sans Condensed", "encode sans": "Encode Sans Condensed", "saira": "Saira Condensed",
+             "pt sans": "PT Sans Narrow", "asap": "Asap Condensed", "sofia sans": "Sofia Sans Condensed",
+             "open sans": "Open Sans Condensed"}
+CON_ANCHO = {"archivo", "roboto flex", "anybody", "big shoulders display", "encode sans", "familjen grotesk", "inter tight", "bricolage grotesque"}
+
+
+def _display(tipo, cfg_t, carpeta, tit, caras_t, peso_tit):
+    """Letra de cartel para los lenguajes A (letra enorme) y E (palabra gigante). Devuelve (pila, caras, ajustes, peso)."""
+    def peso_max(caras):   # el peso más alto que hay de verdad en los archivos (800 si la fuente es variable)
+        pesos = [int(m.group(2) or m.group(1)) for _, r in caras for m in [re.search(r"-(\d{3})(?:-(\d{3}))?\.woff2$", os.path.basename(r))] if m]
+        return max(pesos) if pesos else 900
+    def peso(caras):
+        return min(max(peso_tit, 800), peso_max(caras))
+    cfg = tipo.get("display") or tipo.get("cartel")
+    if isinstance(cfg, str):
+        cfg = {"familia": cfg}
+    base = ((cfg_t or {}).get("familia") if isinstance(cfg_t, dict) else cfg_t) or ""
+    if not cfg:
+        clave = base.lower().strip()
+        if clave in ESTRECHAS:
+            cfg = {"familia": ESTRECHAS[clave]}
+        elif clave in CON_ANCHO:
+            return tit, [], "'wdth' 70", peso(caras_t)
+        else:   # ya estrecha, o sin hermana estrecha: la misma de titulares, en su peso más alto
+            return tit, [], None, peso(caras_t)
+    pila, caras = _fuente(cfg, "display", carpeta)
+    if not caras or caras[0][0] != cfg.get("familia"):   # no se pudo bajar: la de titulares
+        return tit, [], None, peso(caras_t)
+    return pila, caras, cfg.get("ajustes") or "normal", int(cfg.get("peso") or peso(caras))
+
+
 def _svg_de(lg, carpeta, claves):
     archivos = lg.get("archivos") if isinstance(lg.get("archivos"), dict) else {}
     for clave in claves:
@@ -265,6 +299,8 @@ def cargar(carpeta_cliente):
     tit, caras_t = _fuente(cfg_t, "titulares", carpeta_kit)
     txt, caras_x = _fuente(tipo.get("texto") or tipo.get("cuerpo") or tipo.get("body"), "texto", carpeta_kit)
     ajustes = (cfg_t or {}).get("ajustes") if isinstance(cfg_t, dict) else None
+    estilo_previo = _estilo(kit.get("estilo"))
+    disp, caras_d, ajustes_d, peso_d = _display(tipo, cfg_t, carpeta_kit, tit, caras_t, int(estilo_previo["titulares"]["peso"]))
     colores_brutos = kit.get("colores") or kit.get("colors") or kit.get("paleta") or {}
     colores = _colores(colores_brutos, kit.get("roles") if isinstance(kit.get("roles"), dict) else None)
     nombres = {}
@@ -298,12 +334,13 @@ def cargar(carpeta_cliente):
         "web": marca.get("web") or contacto.get("web", ""),
         "colores": colores,
         "nombres_colores": nombres,
-        "fuentes": {"titulares": tit, "texto": txt, "ajustes_titulares": ajustes or "normal"},
+        "fuentes": {"titulares": tit, "texto": txt, "ajustes_titulares": ajustes or "normal",
+                    "display": disp, "ajustes_display": ajustes_d or ajustes or "normal", "peso_display": peso_d},
         "estilo": estilo,
         "estilo_del_kit": bool(kit.get("estilo")),
         "fotos": fotos,
         "simbolo": _monocromo(simbolo) if simbolo else "",
-        "caras": caras_t + [c for c in caras_x if c not in caras_t],
+        "caras": caras_t + [c for c in caras_x if c not in caras_t] + [c for c in caras_d if c not in caras_t and c not in caras_x],
         "logo": _logo(kit, carpeta_kit),
         "avatar": re.sub(r"<title>.*?</title>", "", avatar, flags=re.S) if avatar else "",
         "tono": voz,

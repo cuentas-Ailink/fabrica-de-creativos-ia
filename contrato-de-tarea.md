@@ -12,7 +12,7 @@ Antes de cada lote, la fábrica se compromete a esto. Si algo no se cumple, lo d
 - Un resumen en el chat, en 5 líneas como mucho.
 
 ## Prueba
-- Cada pieza pasa por las skills `diseno-grafico` (lista anti-IA) y `arquitectura-de-conversion`: una sola llamada a la acción, ≤ 20 palabras (o ≤ 20 % de la imagen), letra de 30 px como mínimo y botón con contraste. Lo medible lo mide `revisar_lote.py`.
+- Cada pieza pasa por las skills `diseno-grafico` (lista anti-IA), `creativos-que-funcionan` (lenguaje visual y tabla de puntuación, mínimo 16 de 20) y `arquitectura-de-conversion`: una sola llamada a la acción, ≤ 20 palabras (o ≤ 20 % de la imagen), letra de 30 px como mínimo y botón con contraste. Lo medible lo mide `revisar_lote.py`.
 - `revisar_lote.py` sale con 0 errores. Los avisos que quedan (contenido de ejemplo, datos con fecha) están en el resumen.
 - Cada corrección que hace Claude en la revisión queda apuntada en `revision_claude` (antes, después y motivo).
 - El número de PNG coincide con el de la galería y el del CSV.
@@ -21,11 +21,13 @@ Antes de cada lote, la fábrica se compromete a esto. Si algo no se cumple, lo d
 ## Límites
 - No inventa precios, cifras, reseñas ni testimonios: todo sale de `cliente.md` o del kit.
 - No promete resultados de salud, peso o cuerpo, ni habla de rasgos personales de quien lee.
-- No lanza generaciones de imagen o vídeo de pago.
+- No lanza generaciones de imagen o vídeo de pago, ni usa APIs de pago para recortar (Photoroom, solo su web gratis y a mano).
+- No presenta una foto de banco como del cliente (su local, su equipo, su trabajo o sus clientes).
 - No publica en Meta ni en ninguna cuenta: deja el lote listo para que lo suba una persona.
 
 ## Supuestos
-- Si el cliente tiene fotos, la mayoría de los conceptos las llevan. Si no tiene, las piezas salen con un campo de color y el grafismo de su kit (nunca dibujos de línea ni fotos de banco) y se dice.
+- Fotos, por este orden: las del cliente (la mayoría de los conceptos las llevan); si no tiene, de un banco libre con licencia que lo permita (objetos, manos, herramientas, detalles; sin caras ni logos de otros), con su crédito en `fotos/banco/CREDITOS.md` y `"origen": "banco libre"`; si no, las piezas salen en los lenguajes sin foto (A letra enorme, B palabra en caja, C retícula y cifra, D metáfora), nunca con dibujos de línea, y se dice.
+- La metáfora visual (D) sale de 3 propuestas: la elige una persona (`"elegida": true`).
 - Si un concepto encaja en dos ángulos, se usa el que más falte en el lote.
 - Si un dato tiene fecha (plazas, horarios), se marca con `caduca` y se avisa.
 

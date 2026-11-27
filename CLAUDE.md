@@ -22,8 +22,9 @@ Antes de escribir y de generar un lote, y al revisarlo, carga y aplica estas ski
 - `diseno-grafico`: jerarquía, retícula, color 60-30-10, espacio negativo y **la lista anti-IA** (crema + terracota + salvia, serif suave en todo, todo centrado, dibujos de línea, degradados morados, emojis, texto de relleno…).
 - `arquitectura-de-conversion`: gancho, beneficio, prueba, oferta y **una sola llamada a la acción**; como mucho 20 palabras en la imagen (o el 20 % de la superficie); letra de 30 px como mínimo; zonas seguras.
 - `ux-ui`: la galería que se enseña al cliente.
+- `creativos-que-funcionan`: las 10 reglas medibles (con sus fuentes) y **qué lenguaje visual toca a cada pieza** según el kit y las fotos: con foto, A letra enorme, B palabra en caja, C retícula y cifra, D metáfora visual (3 propuestas, elige una persona) y E producto recortado sobre color.
 
-Cada una acaba en una tabla de puntuación: una pieza que no llega al mínimo se corrige. Ninguna paleta, letra ni composición es «la de la casa»: el carácter de las piezas sale del `estilo` del kit de cada negocio, y la mayoría de los conceptos llevan una foto real del cliente.
+Cada una acaba en una tabla de puntuación: una pieza que no llega al mínimo se corrige. Ninguna paleta, letra ni composición es «la de la casa»: el carácter de las piezas sale del `estilo` del kit de cada negocio, y la mayoría de los conceptos llevan una foto real del cliente. Sin fotos, las piezas no son un fondo liso con texto: toman uno de los lenguajes A a E.
 
 ## Reglas que no se saltan nunca
 
@@ -31,7 +32,7 @@ Cada una acaba en una tabla de puntuación: una pieza que no llega al mínimo se
 - **Testimonios solo reales y con permiso.** Los de ejemplo se marcan con `"ejemplo"` en el lote y la revisión avisa.
 - **Reglas de Meta para anuncios:** nada de prometer resultados de salud, peso o cuerpo; nada de preguntar o afirmar rasgos personales de quien lo lee («¿Te duele la espalda?», «tu sobrepeso»); nada de «antes y después» de cuerpos; urgencia solo con datos reales y con fecha.
 - **Las cuentas y las medidas las hace un programa, no tú.** Largos, contraste, palabras vetadas, precios y texto que no cabe los mide `herramientas/revisar_lote.py`. Tú miras lo que un programa no ve: que se entienda, que no tenga faltas, que suene a la marca.
-- **No lanzas generaciones de pago** (imágenes o vídeos con IA de pago, APIs de terceros). Las fotos son las del cliente (`clientes/<cliente>/fotos/`, con permiso de quien sale); sin fotos, las piezas salen con el color y el grafismo de su marca. Única excepción: las fotos del ejemplo ficticio (`clientes/nucleo-pilates/fotos/`), generadas por el equipo con permiso y marcadas en su `CREDITOS.md`.
+- **No lanzas generaciones de pago** (imágenes o vídeos con IA de pago, APIs de terceros, tampoco para recortar). Las fotos, por este orden: 1) las del cliente (`clientes/<cliente>/fotos/`, con permiso de quien sale); 2) si no tiene, de un banco libre (Openverse, Wikimedia Commons, Unsplash o Pexels) con licencia que permita el uso, guardadas en `fotos/banco/` con su crédito en `fotos/banco/CREDITOS.md` y `"origen": "banco libre"` en el lote: objetos, manos, herramientas, detalles o ambiente, sin caras que se reconozcan ni logos de otros, y **nunca presentadas como del cliente** («nuestro taller», «nuestro equipo»); 3) si no, solo el color y la letra de su marca (lenguajes A a D). Los recortes, con `herramientas/recortar.py` (gratis, en el ordenador) o a mano en Photoroom web o Canva. Única excepción: las fotos del ejemplo ficticio (`clientes/nucleo-pilates/fotos/`), generadas por el equipo con permiso y marcadas en su `CREDITOS.md`.
 - **No publicas nada en Meta ni en ninguna cuenta.** Dejas el lote listo; lo sube una persona.
 - **No tocas** `plantillas/` ni `herramientas/` cuando trabajas para un cliente: lo de cada cliente vive en `clientes/<cliente>/`.
 
@@ -48,7 +49,7 @@ dolor · oferta (precio y oferta) · prueba-social · objecion · urgencia (hone
 
 ## Plantillas
 
-14 composiciones en `plantillas/plantillas.js`: tipografica, foto-franja, foto-panel (antes «arco»), testimonio, precio, beneficios, antes-despues, pregunta, comparativa, pasos, faq, horarios, dato y carrusel. Cada una se adapta sola a cada formato, encoge el texto si no cabe (y lo avisa) y toma su carácter del `estilo` del kit (pesos, alineación, esquinas, botón, grafismo y fotos). `revisar_lote.py` mide en cada pieza una sola acción, el texto, la letra mínima y el contraste del botón.
+16 composiciones en `plantillas/plantillas.js`: tipografica, foto-franja, foto-panel (antes «arco»), testimonio, precio, beneficios, antes-despues, pregunta, comparativa, pasos, faq, horarios, dato, carrusel, producto (E, un recorte sobre color) y metafora (D). Cada una se adapta sola a cada formato, encoge el texto si no cabe (y lo avisa) y toma su carácter del `estilo` del kit (pesos, alineación, esquinas, botón, grafismo y fotos). Sin foto, cada plantilla sale en su lenguaje (A, B o C) y el fondo rota entre los colores de la marca. `revisar_lote.py` mide en cada pieza una sola acción, el texto, la letra mínima, el contraste, el tamaño del logo y la jerarquía.
 
 ## Adaptarlo a otro cliente
 

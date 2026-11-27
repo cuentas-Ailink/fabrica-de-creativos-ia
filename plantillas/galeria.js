@@ -16,6 +16,7 @@
     var cargas = fams.map(function (f) { return document.fonts.load('400 40px ' + f).catch(function () {}); });
     cargas.push(document.fonts.load(pt + ' 40px ' + kit.fuentes.titulares).catch(function () {}));
     cargas.push(document.fonts.load('600 40px ' + kit.fuentes.texto).catch(function () {}));
+    if (kit.fuentes.display) cargas.push(document.fonts.load((kit.fuentes.peso_display || 800) + ' 40px ' + kit.fuentes.display).catch(function () {}));
     return Promise.all(cargas).then(function () { return document.fonts.ready; });
   }
 

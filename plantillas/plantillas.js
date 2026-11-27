@@ -30,15 +30,20 @@
   // Medidas de arquitectura-de-conversion (las mismas que mira revisar_lote.py).
   var REGLAS = { texto_min_px: 30, palabras: 20, area: 0.20, zona_arriba: 250, zona_abajo: 340 };
 
-  var D = { kit: null, temas: null, fotos: {}, focos: {}, alts: {}, logo: '', simbolo: '' };
+  var D = { kit: null, temas: null, fotos: {}, focos: {}, alts: {}, recortes: {}, logo: '', simbolo: '', lote: null };
   var UID = 0;
 
   /* ---------- utilidades ---------- */
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  // *palabra* → color de marca (nunca cursiva). Salto de línea con \n.
-  function t(s) { return esc(s).replace(/\*([^*]+)\*/g, '<span class="m">$1</span>').replace(/\n/g, '<br>'); }
+  // *palabra* → color de marca (nunca cursiva); en el lenguaje B, la palabra en caja. ~palabra~ → tachada.
+  // Salto de línea con \n. ¿ y ¡ van en su propia caja: en mayúsculas se suben a la línea (ver subirSignos).
+  function t(s) {
+    return esc(s).replace(/(\d) (€|%|h\b|min\b|años\b|meses\b)/g, '$1&nbsp;$2').replace(/\*([^*]+)\*/g, '<span class="m">$1</span>').replace(/~([^~]+)~/g, '<span class="tacha">$1</span>')
+      .replace(/([¿¡])/g, '<span class="ap">$1</span>').replace(/\n/g, '<br>')
+      .replace(/([0-9A-Za-zÁÉÍÓÚÑÜáéíóúñü.]+(?:[-–][0-9A-Za-zÁÉÍÓÚÑÜáéíóúñü]+)+)/g, '<span class="nw">$1</span>');   // «pre-ITV», «8:00–14:00»: sin partir
+  }
   function hex(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function mezcla(a, b, k) {
     var x = hex(a), y = hex(b);
@@ -85,10 +90,12 @@
     if (!texto) return '';
     return '<span class="cta" data-cta="1" data-campo="cta"><span>' + esc(texto) + '</span>' + (E().boton === 'subrayado' ? '' : I.flecha) + '</span>';
   }
-  function fit(etiqueta, clase, campo, max, html, min) {
+  // llena: la letra crece hasta llenar su hueco (lenguajes sin foto); encoger ahí no es un aviso.
+  function fit(etiqueta, clase, campo, max, html, min, llena) {
     /* ¿ y ¡ bajan de la línea: con interlineados muy cerrados chocan con la línea de abajo */
     if (/[¿¡]/.test(html)) clase += ' signos';
-    return '<' + etiqueta + ' class="' + clase + '" data-campo="' + campo + '" data-fit="' + max + '"' + (min ? ' data-min="' + min + '"' : '') + '>' + html + '</' + etiqueta + '>';
+    return '<' + etiqueta + ' class="' + clase + '" data-campo="' + campo + '" data-fit="' + max + '"' + (min ? ' data-min="' + min + '"' : '') +
+      (llena ? ' data-llena="1"' : '') + '>' + html + '</' + etiqueta + '>';
   }
   function fijo(etiqueta, clase, campo, html) { return '<' + etiqueta + ' class="' + clase + '" data-campo="' + campo + '">' + html + '</' + etiqueta + '>'; }
   function ante(d) { return d.antetitulo ? '<p class="ante" data-campo="antetitulo">' + esc(d.antetitulo) + '</p>' : ''; }
@@ -119,6 +126,7 @@
   }
   // Capa de grafismo para las piezas de texto sobre color.
   function capa() {
+    if (MODO.L === 'C') return decoC(true);
     var g = E().grafismo;
     if (g === 'patron') return '<svg class="gr gr-banda" preserveAspectRatio="none">' + patron('patron', 72) + '</svg>';
     if (g === 'bandas') return '<svg class="gr gr-banda" preserveAspectRatio="none">' + patron('bandas', 24) + '</svg>';
@@ -298,32 +306,299 @@
       '<p class="sub" data-campo="texto">' + t(x.texto || '') + '</p></div>' + prog;
   };
 
+  /* ---------- lenguajes sin foto (skill creativos-que-funcionan) ----------
+     A · letra enorme a sangre sobre un color fuerte de la marca (el titular es la imagen).
+     B · palabra clave en caja de color (o ~tachada~): el ojo va a una sola palabra.
+     C · retícula suiza: columnas finas, una forma geométrica plana y una cifra, un precio o un horario gigantes.
+     D · metáfora visual (plantilla «metafora»): un objeto o un indicador cuenta la idea. La elige una persona.
+     E · producto recortado sobre color plano, con una palabra gigante detrás (plantilla «producto»).
+     Sin foto, cada plantilla toma A, B o C; el lote puede forzarlo con "lenguaje". El fondo rota entre los colores
+     de la marca que dan contraste, para que dos piezas seguidas no salgan iguales. */
+  var LENGUAJE = { tipografica: 'A', 'foto-franja': 'A', 'foto-panel': 'A', pregunta: 'B', testimonio: 'B', dato: 'C', precio: 'C', horarios: 'C',
+    beneficios: 'C', pasos: 'C', faq: 'C', comparativa: 'C', 'antes-despues': 'C', carrusel: 'A', producto: 'E', metafora: 'D' };
+  var ADMITE = { A: ['tipografica', 'foto-franja', 'foto-panel', 'pregunta', 'testimonio', 'carrusel'], B: ['tipografica', 'foto-franja', 'foto-panel', 'pregunta', 'testimonio'],
+    C: ['tipografica', 'foto-franja', 'foto-panel', 'dato', 'precio', 'horarios', 'beneficios', 'pasos', 'faq', 'comparativa', 'antes-despues'] };
+  var TEMAS_L = { A: ['primario', 'destacado', 'secundario', 'oscuro'], B: ['claro', 'secundario', 'destacado', 'lino', 'primario'],
+    C: ['claro', 'destacado', 'lino', 'primario'], D: ['primario', 'claro', 'destacado', 'secundario'], E: ['primario', 'secundario', 'destacado', 'oscuro'] };
+  var MODO = { L: '' };
+
+  function tieneFoto(cre) {
+    var d = cre.imagen || {};
+    if (hayFoto(cre, d)) return true;
+    return (d.laminas || []).some(function (x) { return hayFoto(cre, x); });
+  }
+  function lenguaje(cre, lam) {
+    var p = cre.plantilla === 'arco' ? 'foto-panel' : cre.plantilla;
+    if (p === 'producto') return 'E';
+    if (p === 'metafora') return 'D';
+    if (tieneFoto(cre)) return '';
+    if (p === 'carrusel') {
+      var x = ((cre.imagen || {}).laminas || [])[lam] || {};
+      return x.tipo === 'punto' ? 'C' : 'A';
+    }
+    var L = cre.lenguaje;
+    if (L && ADMITE[L] && ADMITE[L].indexOf(p) >= 0) return L;
+    return LENGUAJE[p] || '';
+  }
+  // Posición del concepto entre los que comparten lenguaje: así el fondo rota por el lote.
+  function orden(cre, L) {
+    var lista = ((D.lote && D.lote.creativos) || []).filter(function (c) { return lenguaje(c, c.plantilla === 'carrusel' ? 0 : 0) === L || c.id === cre.id; });
+    var i = lista.map(function (c) { return c.id; }).indexOf(cre.id);
+    if (i < 0) { i = 0; for (var k = 0; k < String(cre.id).length; k++) i += String(cre.id).charCodeAt(k); }
+    return i;
+  }
+  function distancia(a, b) { var x = hex(a), y = hex(b); return Math.sqrt(x.reduce(function (s, v, i) { return s + (v - y[i]) * (v - y[i]); }, 0)); }
+  function temasDe(L) {
+    var c = D.kit.colores, vistos = {}, ok = [];
+    (TEMAS_L[L] || ['claro']).forEach(function (n) {
+      if (!D.temas[n]) return;
+      var o = tema(n);
+      if (vistos[o.bg] || contraste(o.tx, o.bg) < 4.5 || contraste(o.sub, o.bg) < 4.5 || contraste(o.sac, o.ac) < 4.5 || contraste(o.ac, o.bg) < 3) return;
+      if (L === 'C' && contraste(o.tx, o.sf) < 4.5) return;   // las listas en C usan la superficie como fondo de caja
+      if ((L === 'A' || L === 'E') && (o.bg === c.fondo || o.bg === c.claro || o.bg === c.superficie)) return;   // A y E: color fuerte, no el fondo neutro
+      vistos[o.bg] = 1; ok.push(n);
+    });
+    return ok.length ? ok : ['claro'];
+  }
+  function temaL(cre, L) {
+    if (cre.fondo) return cre.fondo;
+    var ok = temasDe(L);
+    return ok[orden(cre, L) % ok.length];
+  }
+  // Colores propios de B (caja) y C (forma), elegidos entre los de la marca.
+  function extras(tm, L) {
+    var c = D.kit.colores, o = {};
+    var visibles = function (roles, evita) {
+      return roles.map(function (r) { return c[r]; }).filter(function (h) { return h && distancia(h, tm.bg) >= 90 && evita.indexOf(h) < 0; });
+    };
+    var bx = visibles(['acento', 'primario', 'secundario', 'claro', 'texto'], [tm.ac])[0] || visibles(['acento', 'primario', 'secundario', 'claro', 'texto'], [])[0] || tm.tx;
+    o.bx = bx; o.bxt = mejor(bx, ['claro', 'texto']);
+    var fm = visibles(['acento', 'primario', 'secundario'], [tm.ac]).concat(visibles(['acento', 'primario', 'secundario'], []))[0] || mezcla(tm.tx, tm.bg, 0.14);
+    o.fm = fm; o.fmt = mejor(fm, ['claro', 'texto']);
+    return o;
+  }
+
+  function pie(x) { return '<div class="pie-l">' + (x.cta ? cta(x.cta) : (x.izq || '<span></span>')) + logo() + '</div>'; }
+  function anteL(x) { return x.ante ? '<p class="ante" data-campo="' + (x.campoAnte || 'antetitulo') + '">' + esc(x.ante) + '</p>' : ''; }
+  function subL(x) { return x.sub ? '<p class="sub" data-campo="' + (x.campoSub || 'subtitulo') + '">' + t(x.sub) + '</p>' : ''; }
+  var GRANDE = {
+    A: { cuadrado: 320, vertical: 360, historia: 380, carrusel: 320 },
+    B: { cuadrado: 200, vertical: 220, historia: 230, carrusel: 200 },
+    C: { cuadrado: 620, vertical: 680, historia: 720, carrusel: 560 }
+  };
+
+  // A · el titular, a sangre y tan grande como quepa; abajo, la acción y el logo.
+  function rA(x, f) {
+    return '<div class="pad">' + anteL(x) +
+      '<div class="fitbox ini">' + fit('h1', 'tit disp', x.campo || 'titular', GRANDE.A[f], x.html || t(x.titular), 84, true) + '</div>' +
+      subL(x) + pie(x) + '</div>';
+  }
+  // B · una palabra en caja. Si el texto no marca ninguna con *asteriscos*, va en caja la última.
+  function enCaja(s) {
+    s = String(s).replace(/\*([^*]+)\*([?!.,:;»]+)/g, '*$1$2*');   // el signo que va pegado entra en la caja
+    if (/\*[^*]+\*|~[^~]+~/.test(s)) return t(s);
+    var m = String(s).match(/^([\s\S]*?)([\wÁÉÍÓÚÑÜáéíóúñü%€]+[.,:;!?»]*)$/);
+    return m ? t(m[1] + '*' + m[2] + '*') : t(s);
+  }
+  function rB(x, f) {
+    return '<div class="pad">' + anteL(x) + (x.encima || '') +
+      '<div class="fitbox medio">' + fit(x.etiqueta || 'h1', 'tit' + (x.clase ? ' ' + x.clase : ''), x.campo || 'titular', GRANDE.B[f], x.html || enCaja(x.titular), 64, true) + '</div>' +
+      (x.debajo || '') + subL(x) + pie(x) + '</div>';
+  }
+  // C · retícula de columnas finas y una forma plana en la esquina (círculo, medio círculo o cuarto).
+  function decoC(pequena) {
+    var formas = ['circulo', 'cuarto', 'medio'], k = formas[MODO.i % formas.length];
+    return '<div class="c-ret"></div><div class="c-forma c-' + k + (pequena ? ' pequena' : '') + '"></div>';
+  }
+  function rC(x, f) {
+    return decoC(false) + '<div class="pad"><div class="c-cab">' + anteL(x) + (x.cab || '') + '</div>' +
+      '<div class="fitbox fin">' + x.grande + '</div>' + (x.debajo || '') + pie(x) + '</div>';
+  }
+  function cifraC(html, f, campo, max) { return fit('div', 'cifra-c', campo, max || GRANDE.C[f], html, 160, true); }
+
+  var Q = {};   // las plantillas en los lenguajes sin foto: Q[plantilla][lenguaje](d, f, cre, lam)
+  function textoA(d) { return { ante: d.antetitulo, titular: d.titular, sub: d.subtitulo, cta: d.cta }; }
+  Q['tipografica'] = {
+    A: function (d, f) { return rA(textoA(d), f); },
+    B: function (d, f) { return rB(textoA(d), f); },
+    C: function (d, f) { return rC({ ante: d.antetitulo, cta: d.cta, grande: fit('h1', 'tit', 'titular', GRANDE.B[f], t(d.titular), 72, true), debajo: subL({ sub: d.subtitulo }) }, f); }
+  };
+  Q['foto-franja'] = Q['foto-panel'] = Q['tipografica'];
+  Q['pregunta'] = {
+    A: function (d, f) { return rA({ titular: d.pregunta, campo: 'pregunta', sub: d.respuesta, campoSub: 'respuesta', cta: d.cta }, f); },
+    B: function (d, f) { return rB({ titular: d.pregunta, campo: 'pregunta', sub: d.respuesta, campoSub: 'respuesta', cta: d.cta }, f); }
+  };
+  Q['testimonio'] = {
+    B: function (d, f) {
+      var autor = '<div class="autor"><span class="nombre" data-campo="nombre">' + esc(d.nombre) + '</span>' + (d.detalle ? '<span class="detalle" data-campo="detalle">' + esc(d.detalle) + '</span>' : '') + '</div>';
+      return rB({ etiqueta: 'p', clase: 'cita', campo: 'cita', html: '«' + enCaja(d.cita) + '»', encima: estrellas(d.estrellas), debajo: autor, cta: d.cta }, f);
+    },
+    A: function (d, f) { return rA({ titular: '«' + d.cita + '»', campo: 'cita', sub: d.nombre + (d.detalle ? ' · ' + d.detalle : ''), campoSub: 'nombre', cta: d.cta }, f); }
+  };
+  Q['dato'] = { C: function (d, f) {
+    return rC({ ante: d.antetitulo, cta: d.cta, cab: fijo('h2', 'tit', 'titular', t(d.titular)) + estrellas(d.estrellas),
+      grande: cifraC(esc(d.cifra) + (d.de ? '<span class="de">' + esc(d.de) + '</span>' : ''), f, 'cifra'),
+      debajo: d.texto ? '<p class="txt" data-campo="texto">' + t(d.texto) + '</p>' : '' }, f);
+  } };
+  Q['precio'] = { C: function (d, f) {
+    var partes = String(d.precio).split(' ');
+    return rC({ ante: d.antetitulo, cta: d.cta, cab: fijo('h2', 'tit', 'producto', t(d.producto)),
+      grande: cifraC('<span class="n">' + esc(partes[0]) + '</span><span class="u">' + esc(d.unidad || '€') + '</span>', f, 'precio'),
+      debajo: (d.detalle ? '<p class="txt" data-campo="detalle">' + t(d.detalle) + '</p>' : '') + (d.condiciones ? '<p class="cond" data-campo="condiciones">' + t(d.condiciones) + '</p>' : '') }, f);
+  } };
+  // El horario como cartel: cada franja, una fila con el día pequeño y la hora gigante. Plazas solo si el lote las da.
+  Q['horarios'] = { C: function (d, f) {
+    var filas = (d.grupos || []).map(function (g) {
+      var plazas = '';
+      if (g.quedan != null) {
+        var tot = g.total || 5, libres = Math.min(g.quedan, tot), b = '';
+        for (var i = 0; i < tot; i++) b += '<i class="' + (i >= tot - libres ? 'l' : 'o') + '"></i>';
+        plazas = '<span class="plazas"><span class="barras">' + b + '</span>' + (g.quedan === 1 ? 'Queda 1' : 'Quedan ' + g.quedan) + '</span>';
+      }
+      return '<div class="fila-h"><span class="dia">' + esc(g.dias) + (g.tipo ? ' · ' + esc(g.tipo) : '') + plazas + '</span><span class="hora">' + esc(g.hora) + '</span></div>';
+    }).join('');
+    return '<div class="c-ret"></div><div class="pad"><div class="c-cab sin-forma">' + anteL({ ante: d.antetitulo }) + fijo('h1', 'tit', 'titular', t(d.titular)) + '</div>' +
+      '<div class="fitbox fin">' + fit('div', 'cartel' + ((d.grupos || []).length > 2 ? ' muchos' : ''), 'grupos', ((d.grupos || []).length > 2 ? { cuadrado: 112, vertical: 124, historia: 136 } : { cuadrado: 180, vertical: 200, historia: 210 })[f], filas, 40, true) + '</div>' +
+      (d.nota ? '<p class="nota" data-campo="nota">' + t(d.nota) + '</p>' : '') + pie({ cta: d.cta }) + '</div>';
+  } };
+
+  // Carrusel sin fotos: portada y cierre en A (color fuerte), láminas de punto en C (claro, con la cifra gigante).
+  function carruselL(d, f, cre, lam, L) {
+    var Ls = d.laminas || [], x = Ls[lam] || {}, n = Ls.length || 5, prog = '';
+    for (var i = 0; i < n; i++) prog += '<i class="' + (i <= lam ? 'on' : '') + '"></i>';
+    prog = '<div class="prog">' + prog + '</div>';
+    if (x.tipo === 'portada') return rA({ titular: x.titular, sub: x.subtitulo, izq: '<span class="desliza">Desliza' + I.flecha + '</span>' }, 'carrusel') + prog;
+    if (x.tipo === 'cierre') return rA({ titular: x.titular, sub: x.texto, campoSub: 'texto', cta: x.cta }, 'carrusel') + prog;
+    return decoC(false) + '<div class="pad"><div class="c-cab">' + fijo('h2', 'tit', 'titular', t(x.titular)) +
+      '<p class="sub" data-campo="texto">' + t(x.texto || '') + '</p></div>' +
+      '<div class="fitbox fin">' + cifraC(esc(x.numero || String(lam)), f, 'numero', 560) + '</div></div>' + prog;
+  }
+
+  /* ---------- E · producto recortado sobre color, con una palabra gigante detrás ---------- */
+  function recorte(d, cre, clase) {
+    var id = d.recorte || cre.recorte, src = id && D.recortes[id];
+    if (!src) return '<div class="recorte falta ' + (clase || '') + '"></div>';
+    return '<img class="recorte ' + (clase || '') + '" alt="' + esc(d.alt || '') + '" src="' + src + '">';
+  }
+  P['producto'] = function (d, f, tm, cre) {
+    var palabra = esc(d.palabra || ''), trama = '';
+    if (d.repetir) {
+      for (var i = 0; i < ({ cuadrado: 5, vertical: 6, historia: 8 }[f] || 5); i++) trama += '<div class="tr">' + palabra + '</div>';
+      trama = '<div class="e-trama" data-deco="1">' + trama + '</div>';
+    } else if (palabra) {
+      trama = '<div class="e-palabra"><div class="fitbox medio">' + fit('div', 'pal', 'palabra', { cuadrado: 420, vertical: 460, historia: 480 }[f], palabra, 160, true) + '</div></div>';
+    }
+    var precio = d.precio ? '<div class="e-precio" data-campo="precio"><span class="n">' + esc(String(d.precio).split(' ')[0]) + '</span><span class="u">' + esc(d.unidad || '€') + '</span></div>' : '';
+    return trama + '<div class="e-obj">' + recorte(d, cre) + '</div>' +
+      '<div class="pad"><div class="e-cab">' + anteL({ ante: d.antetitulo }) + '</div><div class="e-hueco"></div>' +
+      '<div class="e-pie">' + (d.titular ? '<div class="e-tit">' + fit('h2', 'tit', 'titular', { cuadrado: 76, vertical: 84, historia: 92 }[f], t(d.titular), 48) + '</div>' : '') + precio + '</div>' +
+      pie({ cta: d.cta }) + '</div>';
+  };
+
+  /* ---------- D · metáfora visual: un indicador, una ecuación o una cinta cuentan la idea ---------- */
+  var ESCENAS = {
+    // Un indicador de aguja (de «Vacío» a «Lleno», o lo que diga el lote) con la aguja donde cuenta la idea.
+    indicador: function (d) {
+      var v = Math.max(0, Math.min(1, d.valor == null ? 0.92 : +d.valor)), a = Math.PI * (1 - v), cx = 300, cy = 300, r = 250, marcas = '';
+      for (var i = 0; i <= 10; i++) {
+        var b = Math.PI * (1 - i / 10), l = i % 5 ? 22 : 44;
+        marcas += '<line x1="' + (cx + Math.cos(b) * r).toFixed(1) + '" y1="' + (cy - Math.sin(b) * r).toFixed(1) + '" x2="' + (cx + Math.cos(b) * (r - l)).toFixed(1) + '" y2="' + (cy - Math.sin(b) * (r - l)).toFixed(1) + '"/>';
+      }
+      var arco = 'M' + (cx - r) + ' ' + cy + 'A' + r + ' ' + r + ' 0 0 1 ' + (cx + r) + ' ' + cy;
+      var lleno = 'M' + (cx - r) + ' ' + cy + 'A' + r + ' ' + r + ' 0 0 1 ' + (cx + Math.cos(a) * r).toFixed(1) + ' ' + (cy - Math.sin(a) * r).toFixed(1);
+      return '<div class="d-escena d-indicador"><svg viewBox="0 0 600 330"><path d="' + arco + '" class="pista"/><path d="' + lleno + '" class="lleno"/>' +
+        '<g class="marcas">' + marcas + '</g><line class="aguja" x1="' + cx + '" y1="' + cy + '" x2="' + (cx + Math.cos(a) * (r - 64)).toFixed(1) + '" y2="' + (cy - Math.sin(a) * (r - 64)).toFixed(1) + '"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="22" class="eje"/></svg>' +
+        '<div class="extremos"><span data-campo="izquierda">' + esc(d.izquierda || 'Vacío') + '</span><span data-campo="derecha">' + esc(d.derecha || 'Lleno') + '</span></div></div>';
+    },
+    // Palabra + objeto = palabra (el objeto es un recorte; sin recorte, una palabra).
+    ecuacion: function (d, cre) {
+      var medio = (d.recorte || cre.recorte) ? recorte(d, cre, 'en-linea') : '<span class="pal" data-campo="medio">' + esc(d.medio || '') + '</span>';
+      return '<div class="d-escena d-ecuacion"><span class="pal" data-campo="izquierda">' + esc(d.izquierda || '') + '</span><span class="op">+</span>' + medio +
+        '<span class="op">=</span><span class="pal res" data-campo="derecha">' + esc(d.derecha || '') + '</span></div>';
+    },
+    // «Sin» y «con»: una línea plana y un latido, con el objeto (o una palabra) en medio.
+    latido: function (d, cre) {
+      var medio = (d.recorte || cre.recorte) ? recorte(d, cre, 'en-linea') : '<span class="pal" data-campo="medio">' + esc(d.medio || '') + '</span>';
+      return '<div class="d-escena d-latido"><div class="lados"><span data-campo="izquierda">' + esc(d.izquierda || '') + '</span><span data-campo="derecha">' + esc(d.derecha || '') + '</span></div>' +
+        '<div class="linea"><svg viewBox="0 0 360 200" preserveAspectRatio="none" class="plana"><path d="M0 100H360"/></svg>' + medio +
+        '<svg viewBox="0 0 360 200" class="viva"><path d="M0 100H110L140 20L175 185L205 55L225 100H360"/></svg></div></div>';
+    },
+    // Una cinta de aviso cruzada con la palabra repetida (para «no se te pasa», «plazo», «ojo»).
+    cinta: function (d) {
+      var w = esc(d.palabra || ''), s = '';
+      for (var i = 0; i < 8; i++) s += '<span>' + w + '</span>';
+      return '<div class="d-escena d-cinta" data-campo="palabra"><div class="cinta c1" data-deco="1">' + s + '</div><div class="cinta c2" data-deco="1">' + s + '</div></div>';
+    }
+  };
+  P['metafora'] = function (d, f, tm, cre) {
+    var esc_ = ESCENAS[d.escena] || ESCENAS.indicador;
+    return '<div class="pad">' + anteL({ ante: d.antetitulo }) +
+      '<div class="fitbox ini d-frase">' + fit('h1', 'tit', 'frase', { cuadrado: 120, vertical: 132, historia: 140 }[f], t(d.frase), 64, true) + '</div>' +
+      esc_(d, cre) + subL({ sub: d.subtitulo }) + pie({ cta: d.cta }) + '</div>';
+  };
+
+  // Lo que dice cada lenguaje en la galería y la revisión.
+  var LENGUAJES = { A: 'A · letra enorme', B: 'B · palabra en caja', C: 'C · retícula y cifra', D: 'D · metáfora visual', E: 'E · producto recortado' };
+
   var FONDO_POR_DEFECTO = { 'tipografica': 'claro', 'foto-franja': 'claro', 'foto-panel': 'destacado', 'arco': 'destacado', 'testimonio': 'lino', 'precio': 'claro',
-    'beneficios': 'lino', 'antes-despues': 'claro', 'pregunta': 'claro', 'comparativa': 'lino', 'pasos': 'claro', 'faq': 'destacado', 'horarios': 'claro', 'dato': 'destacado', 'carrusel': 'claro' };
+    'beneficios': 'lino', 'antes-despues': 'claro', 'pregunta': 'claro', 'comparativa': 'lino', 'pasos': 'claro', 'faq': 'destacado', 'horarios': 'claro', 'dato': 'destacado', 'carrusel': 'claro', 'producto': 'primario', 'metafora': 'primario' };
 
   var NOMBRES = { 'tipografica': 'Titular grande', 'foto-franja': 'Foto + franja', 'foto-panel': 'Foto a sangre + bloque', 'arco': 'Foto a sangre + bloque',
     'testimonio': 'Opinión con foto', 'precio': 'Oferta con precio', 'beneficios': 'Lista de beneficios', 'antes-despues': 'Antes / después de la rutina',
     'pregunta': 'Pregunta y respuesta', 'comparativa': 'Comparativa', 'pasos': '3 pasos', 'faq': 'Preguntas frecuentes',
-    'horarios': 'Horarios con plazas', 'dato': 'Dato grande', 'carrusel': 'Carrusel de 5 láminas' };
+    'horarios': 'Horarios con plazas', 'dato': 'Dato grande', 'carrusel': 'Carrusel de 5 láminas',
+    'producto': 'Producto recortado sobre color', 'metafora': 'Metáfora visual' };
 
   /* ---------- crear y ajustar ---------- */
   function crear(cre, formato, lamina) {
-    var F = FORMATOS[formato], tm = tema(cre.fondo || FONDO_POR_DEFECTO[cre.plantilla] || 'claro'), e = E();
+    var F = FORMATOS[formato], e = E(), L = lenguaje(cre, lamina || 0);
+    var nombreTema = L ? temaL(cre, L === 'C' && cre.plantilla === 'carrusel' ? 'C' : L) : (cre.fondo || FONDO_POR_DEFECTO[cre.plantilla] || 'claro');
+    // El carrusel sin fotos: portada y cierre comparten fondo fuerte; las láminas de punto, el claro de la retícula.
+    if (L && cre.plantilla === 'carrusel' && !cre.fondo) nombreTema = L === 'C' ? temasDe('C')[0] : temaL(cre, 'A');
+    var tm = tema(nombreTema);
     var el = document.createElement('div');
     el.className = 'pz f-' + (formato === 'carrusel' ? 'lamina' : formato) + ' p-' + (cre.plantilla === 'arco' ? 'foto-panel' : cre.plantilla) +
-      ' al-' + (e.alineacion === 'centro' ? 'centro' : 'izq') + ' b-' + (e.boton || 'bloque') + ' fo-' + (e.fotos || 'a-sangre') + ' g-' + (e.grafismo || 'ninguno');
-    var rad = Math.min(48, Math.round((+e.esquinas || 0) * 2));
+      ' al-' + (e.alineacion === 'centro' ? 'centro' : 'izq') + ' b-' + (e.boton || 'bloque') + ' fo-' + (e.fotos || 'a-sangre') + ' g-' + (e.grafismo || 'ninguno') +
+      (L ? ' l-' + L : '') + (e.titulares.mayusculas ? ' may' : '');
+    var rad = Math.min(48, Math.round((+e.esquinas || 0) * 2)), x = L ? extras(tm, L) : {}, fu = D.kit.fuentes;
     el.style.cssText = 'width:' + F.w + 'px;height:' + F.h + 'px;--bg:' + tm.bg + ';--tx:' + tm.tx + ';--sub:' + tm.sub + ';--ac:' + tm.ac + ';--sac:' + tm.sac +
-      ';--mk:' + tm.mk + ';--ln:' + tm.ln + ';--sf:' + tm.sf + ';--f-tit:' + D.kit.fuentes.titulares + ';--f-txt:' + D.kit.fuentes.texto +
-      ';--fv-tit:' + (D.kit.fuentes.ajustes_titulares || 'normal') + ';--tw:' + e.titulares.peso + ';--tlh:' + e.titulares.interlineado +
+      ';--mk:' + tm.mk + ';--ln:' + tm.ln + ';--sf:' + tm.sf + ';--f-tit:' + fu.titulares + ';--f-txt:' + fu.texto +
+      ';--f-disp:' + (fu.display || fu.titulares) + ';--fv-disp:' + (fu.ajustes_display || 'normal') + ';--dw:' + (fu.peso_display || 800) +
+      (L ? ';--bx:' + x.bx + ';--bxt:' + x.bxt + ';--fm:' + x.fm + ';--fmt:' + x.fmt : '') +
+      ';--fv-tit:' + (fu.ajustes_titulares || 'normal') + ';--tw:' + e.titulares.peso + ';--tlh:' + e.titulares.interlineado +
       ';--tls:' + e.titulares.espaciado_em + 'em;--ttt:' + (e.titulares.mayusculas ? 'uppercase' : 'none') + ';--ew:' + e.etiquetas.peso +
       ';--els:' + e.etiquetas.espaciado_em + 'em;--ett:' + (e.etiquetas.mayusculas ? 'uppercase' : 'none') + ';--rad:' + rad + 'px;--fil:' + Math.max(2, Math.round((+e.filete || 2) * 1.5)) + 'px';
-    var fn = P[cre.plantilla];
-    el.innerHTML = fn ? fn(cre.imagen || {}, formato, tm, cre, lamina || 0) : '<div class="pad"><h1 class="tit">Plantilla desconocida: ' + esc(cre.plantilla) + '</h1></div>';
-    // En las historias, la franja de abajo (la tapan el botón y la barra de respuesta) no se deja vacía: lleva la foto o el grafismo.
-    if (formato === 'historia' && !el.querySelector('.foto')) el.insertAdjacentHTML('beforeend', '<div class="pie-h">' + campo() + '</div>');
+    var d = cre.imagen || {}, html;
+    MODO.L = L; MODO.i = L ? orden(cre, L) : 0;
+    try {
+      if (L && cre.plantilla === 'carrusel') html = carruselL(d, formato, cre, lamina || 0, L);
+      else if (L && Q[cre.plantilla] && Q[cre.plantilla][L]) html = Q[cre.plantilla][L](d, formato, cre, lamina || 0);
+      else if (P[cre.plantilla]) html = P[cre.plantilla](d, formato, tm, cre, lamina || 0);
+      else html = '<div class="pad"><h1 class="tit">Plantilla desconocida: ' + esc(cre.plantilla) + '</h1></div>';
+    } finally { MODO.L = ''; }
+    el.innerHTML = html;
+    // En las historias con foto, la franja de abajo (la tapan el botón y la barra de respuesta) no se deja vacía.
+    // En los lenguajes sin foto se queda del color del fondo: es parte del cartel.
+    if (formato === 'historia' && !L && !el.querySelector('.foto')) el.insertAdjacentHTML('beforeend', '<div class="pie-h">' + campo() + '</div>');
     el.dataset.id = cre.id; el.dataset.formato = formato; el.dataset.lamina = lamina || 0;
+    el.dataset.tema = nombreTema; if (L) el.dataset.lenguaje = L;
     return el;
+  }
+
+  // ¿ y ¡ en mayúsculas: se suben para que se apoyen en la línea como las capitulares (si no, bajan y chocan con la de abajo).
+  var LIENZO = null;
+  function subirSignos(el) {
+    el.querySelectorAll('.ap').forEach(function (n) {
+      var cs = getComputedStyle(n), txt = (n.parentElement.closest('[data-campo]') || n.parentElement).textContent;
+      if (cs.textTransform !== 'uppercase' && /[a-záéíóúñü]/.test(txt)) { n.style.top = ''; return; }
+      LIENZO = LIENZO || document.createElement('canvas');
+      var cx = LIENZO.getContext('2d');
+      cx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      var s = cx.measureText(n.textContent), h = cx.measureText('H');
+      var baja = s.actualBoundingBoxDescent, alto = s.actualBoundingBoxAscent + baja, cap = h.actualBoundingBoxAscent;
+      n.style.top = (-Math.max(0, Math.min(baja, cap - alto + baja))).toFixed(1) + 'px';
+    });
   }
 
   // Reduce el tamaño de letra de cada bloque hasta que cabe en su hueco. Devuelve lo que ha tenido que encoger.
@@ -339,8 +614,9 @@
       }
       mejor = Math.floor(mejor);
       var ok = cabe(mejor);
-      out.push({ campo: n.dataset.campo, escala: +(mejor / max).toFixed(2), desborda: !ok });
+      out.push({ campo: n.dataset.campo, escala: +(mejor / max).toFixed(2), desborda: !ok, llena: n.dataset.llena ? 1 : undefined });
     });
+    subirSignos(el);
     // Comparativa: la columna resaltada se coloca sobre la columna de «nosotros».
     el.querySelectorAll('.tabla').forEach(function (tb) {
       var c = tb.querySelector('.columna'), yo = tb.querySelector('.cabecera .yo');
@@ -375,11 +651,12 @@
   // a tamaño real y el contraste del botón.
   function medir(el) {
     var r0 = el.getBoundingClientRect(), k = r0.width / el.offsetWidth, W = el.offsetWidth, H = el.offsetHeight;
-    var area = 0, palabras = 0, minpx = 999, minTexto = '', rango = document.createRange();
+    var area = 0, palabras = 0, minpx = 999, minTexto = '', rango = document.createRange(), tallas = {}, grande = null;
     var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodo;
     while ((nodo = w.nextNode())) {
       var txt = nodo.textContent.trim(); if (!txt) continue;
       var padre = nodo.parentElement; if (padre.closest('svg')) continue;
+      if (padre.closest('[data-deco]')) continue;   // la palabra repetida como trama o cinta es dibujo, no texto que leer
       var cs = getComputedStyle(padre); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
       rango.selectNodeContents(nodo);
       var rects = rango.getClientRects(), vis = 0;
@@ -391,6 +668,10 @@
       area += vis;
       palabras += txt.split(/\s+/).filter(function (p) { return /[\wáéíóúñü€%]/i.test(p); }).length;
       var px = parseFloat(cs.fontSize);
+      if (!padre.closest('[data-cta]') && !padre.closest('.logo')) {
+        var kx = Math.round(px); tallas[kx] = (tallas[kx] || 0) + vis;
+        if (!grande || px > grande.px) grande = { px: px, nodo: padre };
+      }
       if (px < minpx) { minpx = px; minTexto = txt.slice(0, 40); }
     }
     var ctas = el.querySelectorAll('[data-cta]'), boton = null;
@@ -400,7 +681,16 @@
       boton = { texto: +ratio(rgb(cs2.color).c, fondoBoton).toFixed(2), contra_fondo: bgc.a > 0.5 ? +ratio(bgc.c, detras).toFixed(2) : null,
         alto: Math.round(c.getBoundingClientRect().height / k) };
     }
-    return { ctas: ctas.length, palabras: palabras, area: +(area / (W * H)).toFixed(3), min_px: minpx === 999 ? null : Math.round(minpx * 10) / 10, min_texto: minTexto, boton: boton };
+    // Jerarquía: la letra más grande contra la siguiente (con algo de texto); protagonista: lo que ocupa la más grande.
+    var ts = Object.keys(tallas).map(Number).sort(function (a, b) { return b - a; });
+    var seg = ts.filter(function (x) { return x < ts[0] * 0.92 && tallas[x] > W * H * 0.002; })[0];
+    var lg = el.querySelector('.logo svg'), logoM = null;
+    if (lg) { var rl = lg.getBoundingClientRect(); logoM = { alto: Math.round(rl.height / k), ancho: Math.round(rl.width / k), ancho_pct: +(rl.width / k / W).toFixed(2) }; }
+    var titC = null;
+    if (grande) titC = +ratio(rgb(getComputedStyle(grande.nodo).color).c, fondoDe(grande.nodo, el)).toFixed(2);
+    return { ctas: ctas.length, palabras: palabras, area: +(area / (W * H)).toFixed(3), min_px: minpx === 999 ? null : Math.round(minpx * 10) / 10, min_texto: minTexto, boton: boton,
+      lenguaje: el.dataset.lenguaje || '', tema: el.dataset.tema || '', llena: !!el.querySelector('[data-llena]'), logo: logoM, max_px: ts.length ? ts[0] : null,
+      jerarquia: ts.length && seg ? +(ts[0] / seg).toFixed(2) : null, protagonista: ts.length ? +(tallas[ts[0]] / (W * H)).toFixed(3) : 0, titular_contraste: titC };
   }
 
   function piezas(lote) {
@@ -419,8 +709,9 @@
     FORMATOS: FORMATOS, ANGULOS: ANGULOS, NOMBRES: NOMBRES, REGLAS: REGLAS, PLANTILLAS: Object.keys(P).filter(function (p) { return p !== 'arco'; }),
     preparar: function (datos) {
       D.kit = datos.kit; D.temas = datos.temas; D.fotos = datos.fotos || {}; D.focos = datos.focos || {}; D.alts = datos.alts || {};
-      D.logo = datos.logo || ''; D.simbolo = (datos.kit && datos.kit.simbolo) || '';
+      D.logo = datos.logo || ''; D.simbolo = (datos.kit && datos.kit.simbolo) || ''; D.recortes = datos.recortes || {}; D.lote = datos.lote || null;
     },
+    lenguaje: lenguaje, LENGUAJES: LENGUAJES,
     crear: crear, ajustar: ajustar, zonasHistoria: zonasHistoria, medir: medir, piezas: piezas, archivo: archivo, tema: tema, esc: esc
   };
 })();

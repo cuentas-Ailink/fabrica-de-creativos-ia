@@ -515,6 +515,53 @@
     "descripcion": "Núcleo Pilates · Ruzafa",
     "cta": "Enviar mensaje"
    }
+  },
+  {
+   "id": "C17",
+   "angulo": "como-funciona",
+   "plantilla": "producto",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "recorte": "muelles",
+    "alt": "Muelles de colores de una máquina de pilates",
+    "palabra": "Control",
+    "titular": "La máquina se ajusta a ti.",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "Muelles a tu medida",
+    "texto_principal": "Cada muelle cambia la resistencia de la máquina. La instructora los ajusta a tu nivel en cada ejercicio.",
+    "descripcion": "Clase de prueba, 18 €",
+    "cta": "Reservar"
+   }
+  },
+  {
+   "id": "C18",
+   "angulo": "objecion",
+   "plantilla": "metafora",
+   "metafora": "m1",
+   "formatos": [
+    "cuadrado",
+    "vertical"
+   ],
+   "imagen": {
+    "antetitulo": "Grupos de 5 como máximo",
+    "frase": "Empiezas a tu ritmo.",
+    "escena": "indicador",
+    "izquierda": "Primer día",
+    "derecha": "Tu ritmo",
+    "valor": 0.35,
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "Empieza a tu ritmo",
+    "texto_principal": "En la primera clase, 10 minutos de valoración con la instructora. Después, la máquina se ajusta a tu nivel.",
+    "descripcion": "Clase de prueba, 18 €",
+    "cta": "Reservar"
+   }
   }
  ],
  "revision_claude": [
@@ -580,6 +627,24 @@
    "antes": "4 filas y una nota al pie (unas 45 palabras).",
    "despues": "3 filas cortas, sin nota.",
    "motivo": "Pasaba de 20 palabras y del 20 % de la imagen: la nota va en el texto del anuncio."
+  }
+ ],
+ "metaforas": [
+  {
+   "id": "m1",
+   "escena": "indicador",
+   "idea": "Un indicador de «Primer día» a «Tu ritmo» con la aguja abajo: se empieza despacio y está bien.",
+   "elegida": true
+  },
+  {
+   "id": "m2",
+   "escena": "ecuacion",
+   "idea": "«Muelles + instructora = control», con el recorte de los muelles en medio de la suma."
+  },
+  {
+   "id": "m3",
+   "escena": "cinta",
+   "idea": "Una cinta con «GRUPOS DE 5» repetido: el grupo pequeño como señal."
   }
  ]
 }

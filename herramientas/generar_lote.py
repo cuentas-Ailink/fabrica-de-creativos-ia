@@ -126,6 +126,48 @@ def fotos(lote, carpeta_cliente, kit, lado=1400, calidad=80):
     return datos, focos, alts
 
 
+def claves_de_recortes(lote):
+    out = []
+    for c in lote.get("creativos", []):
+        for x in [c, c.get("imagen") or {}] + list((c.get("imagen") or {}).get("laminas") or []):
+            if isinstance(x, dict) and x.get("recorte") and x["recorte"] not in out:
+                out.append(x["recorte"])
+    return out
+
+
+def ruta_recorte(carpeta_cliente, clave):
+    """El recorte que ya hay en fotos/recortes/ (el de recortar.py en WebP o el PNG bajado de Photoroom o Canva).
+    Si hay los dos, el más reciente: el que se ha repasado a mano gana. Nunca se vuelve a recortar aquí."""
+    base = os.path.join(carpeta_cliente, "fotos", "recortes", clave)
+    hay = [base + e for e in (".webp", ".png") if os.path.isfile(base + e)]
+    return max(hay, key=os.path.getmtime) if hay else None
+
+
+def recortes(lote, carpeta_cliente):
+    """Recortes con transparencia (lenguajes D y E), incrustados tal cual: sin pasar a JPG, que perdería el fondo transparente."""
+    datos = {}
+    for clave in claves_de_recortes(lote):
+        ruta = ruta_recorte(carpeta_cliente, clave)
+        if not ruta:
+            print(f"  aviso: el lote pide el recorte «{clave}», que no está en {os.path.relpath(carpeta_cliente, RAIZ)}/fotos/recortes/. "
+                  f"Hazlo con herramientas/recortar.py o a mano (Photoroom, Canva) y guárdalo como {clave}.png.")
+            continue
+        if ruta.endswith(".png") and os.path.getsize(ruta) > 900_000:   # un PNG de Photoroom pesa mucho: copia en WebP
+            ligera = os.path.join(os.path.dirname(ruta), ".ligeras", clave + ".webp")
+            try:
+                if not (os.path.exists(ligera) and os.path.getmtime(ligera) >= os.path.getmtime(ruta)):
+                    from PIL import Image
+                    import recortar
+                    os.makedirs(os.path.dirname(ligera), exist_ok=True)
+                    recortar.guardar(recortar.ajustar(Image.open(ruta)), ligera)
+                ruta = ligera
+            except Exception:
+                pass
+        tipo = "image/webp" if ruta.endswith(".webp") else "image/png"
+        datos[clave] = f"data:{tipo};base64," + base64.b64encode(open(ruta, "rb").read()).decode()
+    return datos
+
+
 def utm(url, lote, c):
     if not url:
         return ""
@@ -171,7 +213,7 @@ def montar_galeria(carpeta_lote, destino, demo=False, tiempos=None):
                                 "estilo", "estilo_del_kit", "simbolo")}
     fs, focos, alts = fotos(lote, carpeta_cliente, k, *((1080, 72) if demo else (1400, 80)))
     datos = {"lote": lote, "kit": kit_js, "temas": json.load(open(os.path.join(PLANT, "temas.json"), encoding="utf-8")),
-             "fotos": fs, "focos": focos, "alts": alts, "logo": k["logo"], "revision": rev,
+             "fotos": fs, "focos": focos, "alts": alts, "recortes": recortes(lote, carpeta_cliente), "logo": k["logo"], "revision": rev,
              "csv": hacer_csv(lote, k), "tiempos": tiempos, "demo": demo, "mediciones": mediciones(carpeta_lote)}
     leer = lambda n: open(os.path.join(PLANT, n), encoding="utf-8").read()
     trozos = {

@@ -63,4 +63,5 @@ La voz está en `kit/kit.json` → «voz». En resumen:
 ## Fotos
 - Hay 10 fotos del estudio en `fotos/`, apuntadas en `kit/kit.json → fotos` con su id: `sala`, `grupo`, `correccion`, `correccion_2`, `espalda_sana`, `manos`, `muelles`, `detalle`, `fachada` y `recepcion`. En el lote se citan por el id (`"foto": "grupo"`).
 - **Son fotos de ejemplo** (negocio ficticio), generadas por el equipo con permiso para esta demo: ver `fotos/CREDITOS.md`. Con un cliente real se usan sus fotos, con permiso de quien sale.
-- Luz natural, madera y cal, cuerpos reales en movimiento. Nada de fotos de banco.
+- Luz natural, madera y cal, cuerpos reales en movimiento. Nada de fotos de banco: este cliente tiene las suyas.
+- Recortes (sin fondo, para la pieza de producto): `fotos/recortes/muelles.webp`, citado en el lote como `"recorte": "muelles"`.
