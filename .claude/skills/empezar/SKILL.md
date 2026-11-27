@@ -12,6 +12,7 @@ La persona no sabe programar y no tiene que abrir ningún archivo. Tú haces el 
 **Cómo se ve:**
 - **Lista de pasos visible.** Al empezar, crea la lista de tareas de la app (TodoWrite, o TaskCreate si es la que tienes) con los 6 pasos: «Tu cliente», «Su marca», «La oferta», «Primer lote», «Revisar y entregar», «Cada noche, solo». Marca los hechos y pon «en curso» el que toca. Actualízala al acabar cada paso.
 - **Preguntas con botones.** Cada vez que la persona tenga que elegir o confirmar algo, usa la herramienta de preguntas con opciones (AskUserQuestion), con 2 o 3 opciones cortas y la recomendada primero. Solo si no la tienes, pregunta en el chat con las opciones numeradas.
+- **Todo con botones, siempre.** Cada paso se responde pulsando, nunca escribiendo. Si hace falta un dato que solo puede escribir la persona (el nombre o la ciudad del negocio), primero botones («Usar el de ejemplo» / «Léelo de su web» / «Lo escribo yo») y solo con la tercera pide el texto. Para confirmar que ha hecho algo, botones «Hecho» / «Me da un error», nunca «escribe hecho».
 - Un paso cada vez. Una sola pregunta por mensaje. Mensajes cortos, sin jerga: nada de «repositorio», «skill», «script», «JSON», «terminal», «render» ni rutas de archivos.
 - Al acabar cada paso, di «Hecho» y cuál es el siguiente.
 - Si la persona quiere dejarlo, dile que escriba «empezamos» otro día y se sigue donde se dejó.
@@ -28,7 +29,7 @@ Si solo está el de ejemplo (Núcleo Pilates), pregunta con botones: «¿Con qu�
 - «Probar con el estudio de ejemplo» (recomendada la primera vez).
 - «Un cliente mío».
 
-Si elige un cliente suyo, pide una frase sobre el negocio y usa la skill `adaptar-negocio` (hace sus propias preguntas, también con botones).
+Si elige un cliente suyo, pregunta con botones «¿Cómo me lo cuentas?» («Tengo su web o su Instagram: léelo» / «Lo escribo yo»); con la web, saca tú a qué se dedica y confírmalo con botones; si no, pide una frase sobre el negocio, y usa la skill `adaptar-negocio` (hace sus propias preguntas, también con botones).
 
 ## 2. Su marca
 - Si el cliente tiene la carpeta `kit/` del sistema «Kit de marca IA», di qué has encontrado en una línea (colores, letras, logo) y sigue.
