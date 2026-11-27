@@ -1,0 +1,582 @@
+{
+  "cliente": "nucleo-pilates",
+  "fecha": "2026-11-30",
+  "nombre": "Lote semana 49 · clase de prueba y bono de inicio",
+  "ejemplo": true,
+  "url": "https://nucleopilates.es/prueba",
+  "oferta": "Clase de prueba 18 € · Bono de inicio: 8 clases de máquina el primer mes por 119 € (precios de ejemplo)",
+  "creativos": [
+    {
+      "id": "C01",
+      "angulo": "dolor",
+      "plantilla": "tipografica",
+      "fondo": "primario",
+      "formatos": [
+        "cuadrado",
+        "historia"
+      ],
+      "imagen": {
+        "antetitulo": "Ruzafa · Valencia",
+        "titular": "Ocho horas sentados *también* se notan.",
+        "subtitulo": "Pilates en grupos de 5 para moverte mejor durante la semana.",
+        "cta": "Clase de prueba, 18 €"
+      },
+      "anuncio": {
+        "titular": "Clase de prueba por 18 €",
+        "texto_principal": "Ocho horas de ordenador se notan. En Núcleo trabajamos postura y movilidad en grupos de 5, y la instructora te corrige.",
+        "descripcion": "Ruzafa · Valencia",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C02",
+      "angulo": "dolor",
+      "plantilla": "foto-franja",
+      "fondo": "lino",
+      "motivo": "reformer",
+      "formatos": [
+        "vertical"
+      ],
+      "imagen": {
+        "titular": "Moverse mejor empieza por *hacerlo bien*.",
+        "subtitulo": "Máquina y suelo, con correcciones en cada ejercicio.",
+        "cta": "Reservar"
+      },
+      "anuncio": {
+        "titular": "Pilates en grupos de 5",
+        "texto_principal": "No hace falta hacer más, hace falta hacerlo bien. En cada clase la instructora ajusta la máquina y la postura a tu nivel.",
+        "descripcion": "Clase de prueba, 18 €",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C03",
+      "angulo": "oferta",
+      "plantilla": "precio",
+      "fondo": "claro",
+      "formatos": [
+        "cuadrado",
+        "vertical",
+        "historia"
+      ],
+      "imagen": {
+        "antetitulo": "Clase de prueba",
+        "producto": "Tu primera clase de pilates en máquina",
+        "precio": "18",
+        "unidad": "€",
+        "detalle": "55 minutos · grupo de 5 como máximo",
+        "condiciones": "Se descuenta del bono de inicio si te apuntas en los 7 días siguientes.",
+        "cta": "Reservar mi clase"
+      },
+      "anuncio": {
+        "titular": "Tu primera clase por 18 €",
+        "texto_principal": "Ven a probar: 10 minutos de valoración y 45 de clase en máquina. Si te apuntas en 7 días, se descuenta del bono.",
+        "descripcion": "Núcleo Pilates · Ruzafa",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C04",
+      "angulo": "oferta",
+      "plantilla": "beneficios",
+      "fondo": "oscuro",
+      "formatos": [
+        "cuadrado",
+        "historia"
+      ],
+      "imagen": {
+        "antetitulo": "Bono de inicio · 119 €",
+        "titular": "Tu primer mes para coger *el hábito*.",
+        "puntos": [
+          "8 clases de máquina en tu primer mes",
+          "Clase de valoración incluida",
+          "Reservas y cambios desde el móvil",
+          "Después, sin permanencia"
+        ],
+        "cta": "Ver horarios"
+      },
+      "anuncio": {
+        "titular": "Primer mes: 8 clases por 119 €",
+        "texto_principal": "Ocho clases de máquina en tu primer mes para empezar con calma y coger rutina. Después, 136 € al mes y sin permanencia.",
+        "descripcion": "Valoración incluida",
+        "cta": "Más información"
+      }
+    },
+    {
+      "id": "C05",
+      "angulo": "prueba-social",
+      "plantilla": "dato",
+      "fondo": "primario",
+      "ejemplo": "La cifra de reseñas es de ejemplo: en un cliente real, la del día.",
+      "formatos": [
+        "cuadrado",
+        "vertical"
+      ],
+      "imagen": {
+        "antetitulo": "Reseñas en Google",
+        "cifra": "4,9",
+        "de": "/5",
+        "estrellas": 5,
+        "titular": "de media en 212 reseñas de gente que entrena en Núcleo.",
+        "cta": "Reserva tu clase de prueba"
+      },
+      "anuncio": {
+        "titular": "4,9 de media en Google",
+        "texto_principal": "212 reseñas de alumnas y alumnos de Ruzafa que ya tienen su hora de pilates en la semana. Lee lo que cuentan y ven a probar.",
+        "descripcion": "Clase de prueba, 18 €",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C06",
+      "angulo": "testimonio",
+      "plantilla": "testimonio",
+      "fondo": "secundario",
+      "ejemplo": "Testimonio de ejemplo: en un cliente real, una reseña real y con permiso.",
+      "formatos": [
+        "cuadrado",
+        "vertical",
+        "historia"
+      ],
+      "imagen": {
+        "cita": "Llevaba años diciendo que empezaría. Aquí me corrigen cada postura y *no me siento perdida*.",
+        "nombre": "Laura M.",
+        "detalle": "Alumna desde 2024",
+        "estrellas": 5
+      },
+      "anuncio": {
+        "titular": "«No me siento perdida»",
+        "texto_principal": "Laura llevaba años queriendo empezar. Lo que más valora: grupos pequeños y una instructora que corrige cada postura.",
+        "descripcion": "Clase de prueba, 18 €",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C07",
+      "angulo": "testimonio",
+      "plantilla": "arco",
+      "fondo": "claro",
+      "motivo": "ventana",
+      "ejemplo": "Testimonio de ejemplo: en un cliente real, una reseña real y con permiso.",
+      "formatos": [
+        "vertical"
+      ],
+      "imagen": {
+        "antetitulo": "Pablo R. · alumno desde 2023",
+        "titular": "«Grupos pequeños *de verdad*.»",
+        "subtitulo": "Clara sabe cómo te llamas y en qué tienes que fijarte.",
+        "cta": "Reserva tu clase"
+      },
+      "anuncio": {
+        "titular": "Grupos de 5, de verdad",
+        "texto_principal": "«Clara sabe cómo te llamas y en qué tienes que fijarte.» Pablo, alumno desde 2023. Pocas personas y mucha atención.",
+        "descripcion": "Clase de prueba, 18 €",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C08",
+      "angulo": "objecion",
+      "plantilla": "pregunta",
+      "fondo": "claro",
+      "formatos": [
+        "cuadrado",
+        "historia"
+      ],
+      "imagen": {
+        "pregunta": "¿Hace falta ser flexible para empezar?",
+        "respuesta": "*No.* Empiezas a tu nivel y la instructora adapta cada ejercicio. La flexibilidad se trabaja en clase; no hace falta traerla de casa.",
+        "cta": "Prueba una clase"
+      },
+      "anuncio": {
+        "titular": "No hace falta ser flexible",
+        "texto_principal": "Es la duda más habitual antes de empezar. En Núcleo empiezas a tu nivel y la instructora adapta cada ejercicio a ti.",
+        "descripcion": "Grupos de 5 como máximo",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C09",
+      "angulo": "urgencia",
+      "plantilla": "horarios",
+      "fondo": "lino",
+      "caduca": "2026-12-07",
+      "ejemplo": "Plazas de ejemplo: se actualizan con las reales el día que se publica.",
+      "formatos": [
+        "cuadrado",
+        "historia"
+      ],
+      "imagen": {
+        "antetitulo": "Grupos de enero",
+        "titular": "Quedan plazas en *estos horarios*.",
+        "grupos": [
+          {
+            "dias": "Lunes y miércoles",
+            "hora": "9:00",
+            "tipo": "Máquina",
+            "quedan": 2,
+            "total": 5
+          },
+          {
+            "dias": "Martes y jueves",
+            "hora": "13:30",
+            "tipo": "Máquina",
+            "quedan": 3,
+            "total": 5
+          },
+          {
+            "dias": "Martes y jueves",
+            "hora": "19:00",
+            "tipo": "Máquina",
+            "quedan": 2,
+            "total": 5
+          },
+          {
+            "dias": "Sábado",
+            "hora": "11:00",
+            "tipo": "Máquina",
+            "quedan": 1,
+            "total": 5
+          }
+        ],
+        "nota": "Plazas libres a 28 de noviembre de 2026.",
+        "cta": "Reservar plaza"
+      },
+      "anuncio": {
+        "titular": "Grupos de enero: quedan plazas",
+        "texto_principal": "Abrimos grupos nuevos en enero. Martes y jueves a las 19:00 quedan 2 plazas; el sábado a las 11:00, solo 1. Reserva la tuya.",
+        "descripcion": "Plazas a 28 de noviembre",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C10",
+      "angulo": "antes-despues",
+      "plantilla": "antes-despues",
+      "fondo": "claro",
+      "formatos": [
+        "vertical",
+        "cuadrado"
+      ],
+      "imagen": {
+        "antes": {
+          "etiqueta": "Antes",
+          "titulo": "«Ya empezaré el lunes.»",
+          "puntos": [
+            "Una cuota de gimnasio que no usas",
+            "Clases de 20 personas o más",
+            "Nadie te corrige"
+          ]
+        },
+        "despues": {
+          "etiqueta": "Con Núcleo",
+          "titulo": "Dos horas fijas a la semana.",
+          "puntos": [
+            "Tu horario reservado desde el móvil",
+            "Grupos de 5 personas",
+            "Correcciones en cada ejercicio"
+          ]
+        }
+      },
+      "anuncio": {
+        "titular": "De «el lunes» a tu hora fija",
+        "texto_principal": "El antes y después que nos importa es el de tu semana: pasar de «ya empezaré» a tener dos horas reservadas, en grupos de 5.",
+        "descripcion": "Bono de inicio, 119 €",
+        "cta": "Más información"
+      }
+    },
+    {
+      "id": "C11",
+      "angulo": "comparativa",
+      "plantilla": "comparativa",
+      "fondo": "lino",
+      "formatos": [
+        "cuadrado",
+        "vertical"
+      ],
+      "imagen": {
+        "titular": "Un estudio pequeño, *no* un gimnasio grande.",
+        "columnas": [
+          "Núcleo",
+          "Gimnasio grande"
+        ],
+        "filas": [
+          [
+            "Personas por clase",
+            "5 como máximo",
+            "20 o más"
+          ],
+          [
+            "Quién te corrige",
+            "Tu instructora",
+            "Depende del día"
+          ],
+          [
+            "Primera clase",
+            "Con valoración",
+            "Sin valoración"
+          ],
+          [
+            "Permanencia",
+            "Sin permanencia",
+            "A menudo, con matrícula"
+          ]
+        ],
+        "nota": "Comparación orientativa con un gimnasio de cadena típico.",
+        "cta": "Reservar clase de prueba"
+      },
+      "anuncio": {
+        "titular": "5 personas por clase, como máximo",
+        "texto_principal": "Si los gimnasios grandes te agobian, prueba un estudio pequeño: grupos de 5, una instructora que te conoce y sin permanencia.",
+        "descripcion": "Clase de prueba, 18 €",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C12",
+      "angulo": "como-funciona",
+      "plantilla": "pasos",
+      "fondo": "secundario",
+      "formatos": [
+        "cuadrado",
+        "historia"
+      ],
+      "imagen": {
+        "antetitulo": "Cómo funciona",
+        "titular": "Tu primera clase, en *tres pasos*.",
+        "pasos": [
+          {
+            "titulo": "Reserva desde el móvil",
+            "texto": "Elige día y hora. Puedes cambiarla hasta 2 horas antes."
+          },
+          {
+            "titulo": "10 minutos de valoración",
+            "texto": "Hablamos de tu rutina y de qué quieres trabajar."
+          },
+          {
+            "titulo": "45 minutos de clase",
+            "texto": "En máquina, con correcciones de la instructora."
+          }
+        ],
+        "cta": "Reservar por 18 €"
+      },
+      "anuncio": {
+        "titular": "Así es tu primera clase",
+        "texto_principal": "Reservas desde el móvil, hablas 10 minutos con la instructora y haces 45 de clase en un grupo de 5. Sin compromiso.",
+        "descripcion": "Clase de prueba, 18 €",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C13",
+      "angulo": "faq",
+      "plantilla": "faq",
+      "fondo": "oscuro",
+      "formatos": [
+        "vertical",
+        "cuadrado"
+      ],
+      "imagen": {
+        "titular": "Lo que nos preguntan antes de venir",
+        "preguntas": [
+          {
+            "p": "¿Qué ropa llevo?",
+            "r": "Ropa cómoda y calcetines antideslizantes. Si no tienes, te los dejamos."
+          },
+          {
+            "p": "¿Puedo venir sin experiencia?",
+            "r": "Sí. Casi todo el mundo empieza de cero y la instructora adapta cada ejercicio."
+          },
+          {
+            "p": "¿Y si un día no puedo ir?",
+            "r": "Cambias la clase desde el móvil hasta 2 horas antes."
+          }
+        ],
+        "cta": "Reservar"
+      },
+      "anuncio": {
+        "titular": "Tus dudas, antes de venir",
+        "texto_principal": "Qué ropa llevar, si se puede empezar de cero y cómo cambiar una clase. Te lo contamos todo antes de tu primera clase.",
+        "descripcion": "Clase de prueba, 18 €",
+        "cta": "Más información"
+      }
+    },
+    {
+      "id": "C14",
+      "angulo": "como-funciona",
+      "plantilla": "carrusel",
+      "fondo": "claro",
+      "formatos": [
+        "carrusel"
+      ],
+      "imagen": {
+        "laminas": [
+          {
+            "tipo": "portada",
+            "titular": "Así es tu *primera clase* en Núcleo.",
+            "subtitulo": "55 minutos, paso a paso."
+          },
+          {
+            "tipo": "punto",
+            "numero": "01",
+            "titular": "Llegas 5 minutos antes",
+            "texto": "Te enseñamos el estudio, dejas tus cosas y conoces a tu instructora."
+          },
+          {
+            "tipo": "punto",
+            "numero": "02",
+            "titular": "Valoración de 10 minutos",
+            "texto": "Hablamos de tu rutina, de cómo te mueves y de qué quieres trabajar."
+          },
+          {
+            "tipo": "punto",
+            "numero": "03",
+            "titular": "45 minutos en máquina",
+            "texto": "Grupo de 5 como máximo. Ajustamos la máquina y te corregimos en cada ejercicio."
+          },
+          {
+            "tipo": "cierre",
+            "titular": "Tu primera clase, *18 €*.",
+            "texto": "Se descuenta del bono si te apuntas en los 7 días siguientes.",
+            "cta": "Reservar"
+          }
+        ]
+      },
+      "anuncio": {
+        "titular": "Tu primera clase, paso a paso",
+        "texto_principal": "Qué pasa en tus primeros 55 minutos en Núcleo, de la puerta a la última postura. Desliza y reserva tu clase de prueba.",
+        "descripcion": "Clase de prueba, 18 €",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C15",
+      "angulo": "objecion",
+      "plantilla": "arco",
+      "fondo": "lino",
+      "motivo": "arcos",
+      "formatos": [
+        "historia",
+        "cuadrado"
+      ],
+      "imagen": {
+        "antetitulo": "Sin espejos ni prisas",
+        "titular": "Aquí nadie te juzga. *Te corregimos.*",
+        "subtitulo": "Grupos de 5 en un estudio tranquilo de Ruzafa.",
+        "cta": "Ver horarios"
+      },
+      "anuncio": {
+        "titular": "Empezar sin vergüenza",
+        "texto_principal": "Sin espejos de gimnasio ni grupos enormes: un estudio tranquilo, 5 personas y una instructora pendiente de que lo hagas bien.",
+        "descripcion": "Núcleo Pilates · Ruzafa",
+        "cta": "Reservar"
+      }
+    },
+    {
+      "id": "C16",
+      "angulo": "faq",
+      "plantilla": "carrusel",
+      "fondo": "secundario",
+      "formatos": [
+        "carrusel"
+      ],
+      "imagen": {
+        "laminas": [
+          {
+            "tipo": "portada",
+            "titular": "Tres dudas antes de *empezar pilates*.",
+            "subtitulo": "Las respuestas cortas."
+          },
+          {
+            "tipo": "punto",
+            "numero": "01",
+            "titular": "¿Máquina o suelo?",
+            "texto": "Para empezar, máquina: guía el movimiento y es más fácil coger la técnica."
+          },
+          {
+            "tipo": "punto",
+            "numero": "02",
+            "titular": "¿Cuántas veces por semana?",
+            "texto": "Dos clases es un buen ritmo para coger el hábito. Con una también se empieza."
+          },
+          {
+            "tipo": "punto",
+            "numero": "03",
+            "titular": "¿Es solo para mujeres?",
+            "texto": "No. En los grupos hay de todo y cada clase se adapta a quien viene."
+          },
+          {
+            "tipo": "cierre",
+            "titular": "¿Más dudas? *Pregúntanos.*",
+            "texto": "Te contestamos por mensaje, o en tu clase de prueba de 18 €.",
+            "cta": "Enviar mensaje"
+          }
+        ]
+      },
+      "anuncio": {
+        "titular": "Tres dudas antes de empezar",
+        "texto_principal": "Máquina o suelo, cuántas veces por semana y si es solo para mujeres. Las respuestas cortas; si te queda alguna, pregúntanos.",
+        "descripcion": "Núcleo Pilates · Ruzafa",
+        "cta": "Enviar mensaje"
+      }
+    }
+  ],
+  "revision_claude": [
+    {
+      "id": "C01",
+      "campo": "Texto principal",
+      "antes": "Ocho horas de ordenador se notan al final del día. En Núcleo trabajamos postura y movilidad en grupos de 5, con una instructora que te corrige.",
+      "despues": "Ocho horas de ordenador se notan. En Núcleo trabajamos postura y movilidad en grupos de 5, y la instructora te corrige.",
+      "motivo": "143 caracteres: Meta lo cortaba con «Ver más» antes de la idea clave."
+    },
+    {
+      "id": "C03",
+      "campo": "Texto principal",
+      "antes": "Ven a probar: 10 minutos de valoración con la instructora y 45 de clase en máquina. Si te apuntas en 7 días, se descuenta del bono.",
+      "despues": "Ven a probar: 10 minutos de valoración y 45 de clase en máquina. Si te apuntas en 7 días, se descuenta del bono.",
+      "motivo": "131 caracteres: recortado a menos de 125."
+    },
+    {
+      "id": "C04",
+      "campo": "Texto principal",
+      "antes": "Ocho clases en cuatro semanas para empezar con calma y coger rutina. Eliges máquina o suelo y el horario que te encaje. Sin permanencia.",
+      "despues": "Ocho clases de máquina en tu primer mes para empezar con calma y coger rutina. Después, 136 € al mes y sin permanencia.",
+      "motivo": "136 caracteres; además el bono es solo de máquina: «máquina o suelo» no era cierto."
+    },
+    {
+      "id": "C07",
+      "campo": "Texto principal",
+      "antes": "«Clara sabe cómo te llamas y en qué tienes que fijarte.» Pablo, alumno desde 2023. Así son las clases en Núcleo: pocas personas y mucha atención.",
+      "despues": "«Clara sabe cómo te llamas y en qué tienes que fijarte.» Pablo, alumno desde 2023. Pocas personas y mucha atención.",
+      "motivo": "145 caracteres: la cita se quedaba sin cierre en el móvil."
+    },
+    {
+      "id": "C16",
+      "campo": "Texto principal",
+      "antes": "Máquina o suelo, cuántas veces por semana y si es solo para mujeres. Las respuestas cortas, y si te queda alguna, pregúntanos.",
+      "despues": "Máquina o suelo, cuántas veces por semana y si es solo para mujeres. Las respuestas cortas; si te queda alguna, pregúntanos.",
+      "motivo": "126 caracteres: un carácter de más."
+    },
+    {
+      "id": "C05",
+      "campo": "Texto de la imagen",
+      "antes": "de media en 212 reseñas de gente que entrena con nosotras.",
+      "despues": "de media en 212 reseñas de gente que entrena en Núcleo.",
+      "motivo": "«Con nosotras» choca con C16 («¿Es solo para mujeres? No»): el lote tiene que decir lo mismo en todas las piezas."
+    },
+    {
+      "id": "C15",
+      "campo": "Texto de la imagen",
+      "antes": "Aquí nadie te mira. Te corregimos.",
+      "despues": "Aquí nadie te juzga. Te corregimos.",
+      "motivo": "«Nadie te mira» se puede leer como que nadie te atiende, justo lo contrario del mensaje."
+    },
+    {
+      "id": "Kit",
+      "campo": "Contraste",
+      "antes": "Texto secundario sobre terracota: 4,19 : 1",
+      "despues": "Texto secundario sobre terracota: 4,55 : 1",
+      "motivo": "No llegaba al mínimo AA (4,5 : 1) para texto pequeño: se aclara el tono del texto secundario en el fondo terracota."
+    }
+  ]
+}

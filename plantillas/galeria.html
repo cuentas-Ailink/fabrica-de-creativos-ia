@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITULO__</title>
+<style id="css-fuentes">__CSS_FUENTES__</style>
+<style id="css-piezas">__CSS_PIEZAS__</style>
+<style id="css-galeria">__CSS_GALERIA__</style>
+</head>
+<body>
+<div id="app" hidden>
+  <header class="barra">
+    <div class="app-marca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="12" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="17" width="8" height="4" rx="1.5"/></svg>
+      <span>Fábrica de creativos</span>
+    </div>
+    <div class="cliente-cab">
+      <span class="cliente-logo" id="cab-logo"></span>
+      <div><b id="cab-nombre"></b><span id="cab-lote"></span></div>
+    </div>
+    <nav class="pestanas" id="pestanas" role="tablist">
+      <button role="tab" data-vista="creativos" aria-selected="true">Creativos</button>
+      <button role="tab" data-vista="movil">En el móvil</button>
+      <button role="tab" data-vista="textos">Textos del anuncio</button>
+      <button role="tab" data-vista="revision">Revisión</button>
+    </nav>
+    <div class="acciones">
+      <button class="btn" id="btn-csv" title="Descargar textos-del-anuncio.csv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>CSV para Meta</span></button>
+      <button class="btn btn-claro" id="btn-zip" title="Descargar todas las piezas en PNG, ordenadas por formato">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="btn-zip-txt">Descargar PNG</span></button>
+    </div>
+  </header>
+
+  <div class="cuerpo">
+    <aside class="lateral" id="lateral">
+      <section class="bloque-lote">
+        <div class="estado" id="estado"><span class="punto"></span><span id="estado-txt">Preparando…</span></div>
+        <div class="progreso"><i id="progreso"></i></div>
+        <dl class="cifras" id="cifras"></dl>
+      </section>
+      <section>
+        <h3>Formato</h3>
+        <div class="filtros" id="f-formatos"></div>
+      </section>
+      <section>
+        <h3>Ángulo</h3>
+        <div class="filtros lista" id="f-angulos"></div>
+      </section>
+      <section class="kit">
+        <h3>Kit de marca</h3>
+        <div class="kit-logo" id="kit-logo"></div>
+        <div class="muestras" id="kit-colores"></div>
+        <div class="kit-fuentes" id="kit-fuentes"></div>
+      </section>
+      <p class="nota-ejemplo" id="nota-ejemplo" hidden>Negocio ficticio. Precios, plazas, reseñas y testimonios son de ejemplo.</p>
+    </aside>
+
+    <main class="principal">
+      <section class="vista activa" id="v-creativos">
+        <div class="rejilla" id="rejilla"></div>
+      </section>
+
+      <section class="vista" id="v-movil">
+        <div class="movil">
+          <figure class="tel-bloque">
+            <figcaption>Feed <span id="feed-pos"></span></figcaption>
+            <div class="telefono"><div class="pantalla">
+              <div class="sb"><span>9:41</span><span class="sb-i"><i></i><i></i><i></i></span></div>
+              <div class="feed-cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><b>Publicaciones</b><span></span></div>
+              <div class="feed" id="feed"></div>
+            </div></div>
+          </figure>
+          <figure class="tel-bloque">
+            <figcaption>Historia <span id="hist-pos"></span>
+              <label class="interruptor"><input type="checkbox" id="zonas"><span></span>Zonas seguras</label></figcaption>
+            <div class="telefono"><div class="pantalla oscura" id="historia"></div></div>
+          </figure>
+          <div class="movil-info" id="movil-info"></div>
+        </div>
+      </section>
+
+      <section class="vista" id="v-textos">
+        <div class="vista-cab">
+          <div>
+            <h2>Textos del anuncio</h2>
+            <p>Una fila por anuncio, con sus archivos. El CSV sale con los nombres de columna de la importación masiva de Ads Manager.</p>
+          </div>
+          <button class="btn btn-claro" id="btn-csv-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>textos-del-anuncio.csv</span></button>
+        </div>
+        <div class="tabla-envoltura"><table class="tabla" id="tabla"></table></div>
+      </section>
+
+      <section class="vista" id="v-revision">
+        <div class="vista-cab">
+          <div>
+            <h2>Revisión del lote</h2>
+            <p>Primero un programa mide lo medible (largos, contraste, reglas de Meta, precios, texto que no cabe). Después Claude mira cada pieza y corrige.</p>
+          </div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="rev-cols">
+          <div>
+            <h3 class="h3">Corregido por Claude en la revisión</h3>
+            <ol class="correcciones" id="correcciones"></ol>
+            <h3 class="h3">Pendiente antes de publicar</h3>
+            <ul class="avisos" id="avisos"></ul>
+          </div>
+          <div>
+            <h3 class="h3">Contraste de los fondos usados</h3>
+            <table class="tabla contraste" id="contraste"></table>
+            <h3 class="h3">Tiempos medidos</h3>
+            <dl class="tiempos" id="tiempos"></dl>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="caja" id="caja" hidden>
+  <div class="caja-escenario" id="caja-escenario"></div>
+  <aside class="caja-panel" id="caja-panel"></aside>
+  <button class="caja-x" id="caja-x" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="caja-nav ant" id="caja-ant" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="caja-nav sig" id="caja-sig" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<div id="solo"></div>
+<div id="taller" aria-hidden="true"></div>
+<pre id="medidas" hidden></pre>
+<script>window.DATOS = __DATOS__;</script>
+<script>__JS_PLANTILLAS__</script>
+<script>__JS_GALERIA__</script>
+</body>
+</html>
