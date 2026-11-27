@@ -1,0 +1,91 @@
+# Fábrica de creativos de anuncios
+
+Cada semana prepara, para cada cliente, entre 20 y 30 anuncios para Instagram y Facebook con sus textos, listos para subir a Meta Ads: en cuadrado, vertical, historia o reel y carrusel, ordenados por ángulo y revisados. Funciona desde la app de Claude, sin programar y sin pagar generaciones de imagen.
+
+Viene montada con un estudio de pilates de ejemplo (Núcleo Pilates Estudio, Ruzafa, València; ficticio) y se adapta a cualquier cliente con una frase: «nuevo cliente: una cafetería de especialidad en Gràcia».
+
+Para verla sin instalar nada, abre **`DEMO.html`** con doble clic: un lote real de 30 creativos (38 PNG) que se va llenando solo.
+
+## Qué hace
+
+- **Escribe los ángulos y los textos.** Claude lee la ficha del cliente y su kit de marca y reparte de 14 a 18 ideas entre 10 ángulos: dolor, precio y oferta, prueba social, objeción, urgencia honesta, antes y después (de rutina, nunca de cuerpo), testimonio, comparativa, cómo funciona y preguntas frecuentes. Para cada una, el texto de la imagen y el del anuncio (titular, texto principal, descripción y botón).
+- **Monta las piezas con la marca del cliente.** 14 composiciones distintas (tipográfica, foto con franja, arco, testimonio, precio, beneficios, antes y después, pregunta, comparativa, pasos, preguntas frecuentes, horarios, dato y carrusel), con sus colores, sus letras y su logo. Cada una se adapta sola a 1080×1080, 1080×1350, 1080×1920 y carrusel de 5 láminas, y encoge el texto si no cabe.
+- **Hace los PNG.** Con el Chrome del ordenador, sin ventanas. Si no hay Chrome, desde la galería con un botón («Descargar PNG» baja un ZIP ordenado por formato).
+- **Revisa antes de entregar.** Un programa comprueba más de 900 cosas por lote: largos de Meta, contraste de cada fondo, promesas de salud o de peso, preguntas sobre rasgos personales («¿Te duele…?»), palabras que la marca no usa, precios que no están en la ficha, texto que no cabe y lo que tapan el nombre y el botón en las historias. Después Claude mira cada pieza (que se entienda en 2 segundos, faltas, coherencia, voz de la marca) y apunta cada corrección con el antes, el después y el motivo.
+- **Deja el CSV para Meta.** `textos-del-anuncio.csv`, una fila por anuncio, con las columnas de la importación masiva de Meta Ads, el botón ya traducido (Reservar → `BOOK_TRAVEL`), el enlace con UTM por anuncio y el nombre de cada PNG.
+- **Te lo enseña en una galería.** Filtros por formato y ángulo, vista ampliada, vista en el móvil (feed e historia, con las zonas que tapa Instagram), tabla de textos y la revisión. Es un archivo que se abre con doble clic y se puede mandar al cliente.
+- **Trabaja de noche.** Con una tarea programada en la app de Claude, el domingo por la noche deja el lote hecho; el lunes por la mañana una persona lo revisa y lo entrega.
+
+## Cuánto tarda (medido)
+
+Lote de ejemplo: 30 creativos, 38 PNG, en un ordenador de 4 núcleos con Linux.
+
+| Paso | Tiempo |
+| --- | --- |
+| Claude escribe los ángulos y los textos | unos minutos (la escritura del lote de ejemplo, 51 s; más el tiempo de pensar) |
+| PNG con Playwright (el de la nube) | 1,2 a 2,0 s el lote entero |
+| PNG con Chrome sin ventana (lo que usa un Mac con Chrome) | 7,7 a 8,7 s |
+| PNG desde la galería («Descargar PNG», en el navegador) | 3,7 s, ZIP con los 38 PNG y el CSV |
+| Revisión automática | menos de 0,1 s (931 comprobaciones) |
+
+Lo que de verdad lleva tiempo es la revisión de una persona: unos 10 o 15 minutos por lote. En un Mac los tiempos de Chrome serán parecidos; la galería enseña los de cada lote, medidos en ese ordenador.
+
+## Cómo está hecho
+
+| Archivo | Para qué |
+| --- | --- |
+| `CLAUDE.md` | El cerebro de la fábrica: qué hace y qué no hace nunca. Igual para cualquier cliente. |
+| `contrato-de-tarea.md` | Lo que entrega cada lote, cómo se comprueba y sus límites. |
+| `DEMO.html` | La demo: el lote de ejemplo entero, con doble clic y sin internet. |
+| `clientes/<cliente>/cliente.md` | **La ficha del cliente**: negocio, precios, la oferta de este lote, datos que se pueden decir, testimonios y reglas. |
+| `clientes/<cliente>/kit/` | Su kit de marca tal cual sale del sistema «Kit de marca IA» (colores, letras, logo y voz). Si no lo tiene, un `kit.json` sencillo. |
+| `clientes/<cliente>/fotos/` | Sus fotos, si las tiene. Si no, las piezas usan huecos de foto con las formas de la marca. |
+| `clientes/<cliente>/lotes/AAAA-MM-DD/` | Cada lote: `lote.json`, los PNG por formato, `textos-del-anuncio.csv`, `galeria.html` y `revision.json`. |
+| `perfiles/` | Puntos de partida por sector: estudio deportivo, restaurante o cafetería, tienda, servicios locales, academia y genérico. |
+| `.claude/skills/` | Las habilidades: `empezar` (la puesta en marcha), `angulos-y-textos`, `generar-lote`, `revisar-lote` y `adaptar-negocio`. |
+| `.claude/settings.json` | Bloquea las herramientas de generación de imagen y vídeo de pago y las de publicar en redes. |
+| `plantillas/plantillas.js` | Las 14 composiciones. Las mismas para la galería, la demo y los PNG. |
+| `plantillas/piezas.css`, `temas.json` | El estilo de las piezas y los 5 fondos (claro, lino, primario, secundario, oscuro), que eligen solos el color de texto con más contraste. |
+| `plantillas/galeria.*` | La galería del lote. |
+| `plantillas/fuentes/` | Fraunces, DM Sans, Instrument Sans y Geist, con licencia libre (`LICENCIAS.txt`). |
+| `herramientas/generar_lote.py` | Monta la galería, hace los PNG, el CSV y la revisión, y mide cuánto tarda. |
+| `herramientas/render.cjs` | Hace los PNG con Playwright, si está instalado (el más rápido). |
+| `herramientas/revisar_lote.py` | La revisión automática del lote. |
+| `herramientas/kit.py` | Lee el kit de marca (el del sistema «Kit de marca IA» o uno hecho a mano). |
+| `herramientas/comprobar.py` | Comprueba que todo está bien montado. |
+| `herramientas/estado.py` | Dice qué pasos de la puesta en marcha están hechos. |
+
+Solo usa Python 3 (el que trae el Mac) y el Chrome, Edge o Brave del ordenador. Nada que instalar aparte.
+
+## Instalarla
+
+En la app de Claude (Code), pide «Clona https://github.com/cuentas-Ailink/fabrica-de-creativos-ia en Documentos», abre esa carpeta y escribe **«empezamos»**. La fábrica te guía en 6 pasos y te dice en cada uno si ya está hecho: tu cliente, su marca, la oferta, el primer lote, revisar y entregar, y la tarea de cada noche. Más detalle en [INSTALAR.md](INSTALAR.md).
+
+## Con el Kit de marca IA
+
+Si el cliente pasó antes por el sistema «Kit de marca IA», copia su carpeta `kit/` dentro de `clientes/<cliente>/` y ya está: la fábrica usa sus colores (por su papel: fondo, superficie, primario, profundo, acento), sus letras con sus ajustes, su logo horizontal y su avatar, su lema y su voz (las palabras que no usa entran en la revisión). El cliente de ejemplo lleva el kit que genera ese sistema para el mismo estudio.
+
+## Con Claude Design
+
+También se puede hacer un lote en Claude Design: se crea un sistema de diseño con el kit del cliente, se sube el `lote.json` que escribe la fábrica y se le pide una pieza por concepto en cada formato. Sirve para piezas especiales o para retocar a mano. Lo que no hace Claude Design por sí solo es la revisión automática, el CSV para Meta y el ZIP ordenado: para el lote de cada semana, mejor esta carpeta. Los pasos están en la skill `generar-lote`.
+
+## Lo que hay que saber
+
+- **Nada inventado.** Los precios salen de la ficha del cliente y la revisión no deja pasar uno que no esté. En el ejemplo, las reseñas, los testimonios, las plazas y la oferta del bono de inicio son de ejemplo y lo dicen; con un cliente real, se usan sus datos y testimonios reales con permiso.
+- **Reglas de Meta.** Meta rechaza o limita anuncios que prometen resultados de salud o de peso, que señalan rasgos personales de quien los lee o que comparan cuerpos. La revisión los busca, pero la última palabra es de una persona.
+- **Fotos.** La fábrica no genera fotos con IA ni usa bancos de imágenes. Usa las fotos del cliente (suyas o con licencia) o huecos de foto dibujados con las formas de la marca.
+- **El CSV** lleva los nombres de columna de la importación masiva de Meta Ads (Ad Name, Title, Body, Link Description, Call to Action…). Si la cuenta pide otros, se copian los textos desde «Textos del anuncio» en la galería.
+- **No publica.** Deja el lote listo; lo sube una persona en el Administrador de anuncios.
+
+## Lo que cuesta
+
+- **La fábrica es gratis.**
+- **Claude:** con el plan Pro basta para unos pocos clientes; para lotes de muchos clientes cada semana, el plan Max.
+- **Por cliente y lote: 0 € más.** No hay generaciones de pago, ni claves de API, ni bancos de imágenes. Las fuentes son libres.
+
+## Lo que no hace (todavía)
+
+- Vídeo: los reels salen como imagen fija 1080×1920.
+- Generar fotos: usa las del cliente o los huecos de la marca.
+- Publicar en Meta o medir los resultados de cada anuncio.
+- Leer el kit de marca de un PDF: hace falta el `kit.json` del sistema «Kit de marca IA» o los colores, letras y logo a mano.

@@ -184,6 +184,8 @@ body.modo-solo #app,body.modo-solo .caja{display:none!important}
 .zona{position:absolute;left:0;right:0;z-index:2;background:repeating-linear-gradient(135deg,rgba(232,132,109,.34) 0 8px,rgba(232,132,109,.14) 8px 16px);
   border:0 dashed rgba(232,132,109,.9);color:#fff;font-size:11px;font-family:var(--g-mono);display:flex;align-items:flex-end;justify-content:center;padding:6px;opacity:0;transition:opacity .25s;pointer-events:none}
 .zona.arriba{top:0;border-bottom-width:1px}.zona.abajo{bottom:0;border-top-width:1px;align-items:flex-start}
+.zona span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(20,18,16,.82);border:1px solid rgba(232,132,109,.9);border-radius:3px;padding:2px 7px;line-height:1.4}
+.zona.abajo span{top:50%;transform:translate(-50%,-50%);text-align:center}
 .con-zonas .zona{opacity:1}
 .hist-toque{position:absolute;top:0;bottom:0;width:40%;z-index:4}
 .hist-toque.izq{left:0}.hist-toque.der{right:0;width:60%}

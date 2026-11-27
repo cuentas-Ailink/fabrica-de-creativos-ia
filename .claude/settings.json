@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__Higgsfield",
+      "mcp__claude_ai_Higgsfield",
+      "mcp__VidIQ__vidiq_image_generate",
+      "mcp__VidIQ__vidiq_generate_thumbnail",
+      "mcp__VidIQ__vidiq_generate_video",
+      "mcp__VidIQ__vidiq_generate_music",
+      "mcp__VidIQ__vidiq_voiceover_generate",
+      "mcp__VidIQ__vidiq_motion_graphics",
+      "mcp__VidIQ__vidiq_instagram_publish_reel",
+      "mcp__VidIQ__vidiq_social_post_publish"
+    ]
+  }
+}

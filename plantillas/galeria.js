@@ -351,7 +351,7 @@
 
     lote.creativos.forEach(function (c) { if (c.formatos.indexOf('historia') >= 0) historias.push(c); });
     var h = $('#historia');
-    h.innerHTML = '<div class="hist" id="hist-lienzo"></div><div class="zona arriba" style="height:' + (250 * k) + 'px">Zona del nombre · 250 px</div><div class="zona abajo" style="top:' + (1580 * k) + 'px;bottom:auto;height:' + (340 * k) + 'px">Zona del botón · 340 px</div>' +
+    h.innerHTML = '<div class="hist" id="hist-lienzo"></div><div class="zona arriba" style="height:' + (250 * k) + 'px"></div><div class="zona abajo" style="top:' + (1580 * k) + 'px;bottom:auto;height:' + (340 * k) + 'px"><span>Rayado: lo que tapa Instagram<br>arriba 250 px · abajo 340 px</span></div>' +
       '<div class="hist-barras">' + historias.map(function () { return '<i><b></b></i>'; }).join('') + '</div>' +
       '<div class="hist-cab">' + avatar() + '<div><b>' + esc(kit.usuario) + '</b> <small>Publicidad</small></div><span class="x">×</span></div>' +
       '<div class="hist-cta">' + ICO.arr + '<span id="hist-boton"></span></div><div class="hist-toque izq"></div><div class="hist-toque der"></div>';
