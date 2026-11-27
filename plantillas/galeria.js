@@ -153,8 +153,8 @@
     var esc_ = $('.escala', t.el);
     if (t.laminas.length > 1) {
       var tira = document.createElement('div'); tira.className = 'tira';
+      esc_.appendChild(tira); // primero en la página, para que F.ajustar pueda medir
       t.laminas.forEach(function (p) { var el = F.crear(t.c, t.f, p.lamina); tira.appendChild(el); F.ajustar(el); });
-      esc_.appendChild(tira);
       var pts = document.createElement('div'); pts.className = 'puntos-car';
       pts.innerHTML = t.laminas.map(function (_, j) { return '<i class="' + (j ? '' : 'on') + '"></i>'; }).join('');
       $('.miniatura', t.el).appendChild(pts);
@@ -330,8 +330,8 @@
         (n > 1 ? '<div class="post-puntos">' + Array(n + 1).join('<i></i>') + '</div>' : '') +
         '<div class="post-txt"><b>' + esc(kit.usuario) + '</b> ' + esc(recorta(an.texto_principal || '', 92)) + (an.texto_principal && an.texto_principal.length > 92 ? ' <span class="gris">más</span>' : '') + '</div>';
       var tira = $('.tira', post);
+      feed.appendChild(post); // primero en la página: si no, F.ajustar no puede medir y el texto no encoge
       for (var l = 0; l < n; l++) { var el = F.crear(c, f, l); tira.appendChild(el); F.ajustar(el); }
-      feed.appendChild(post);
       var p = { c: c, f: f, el: post, n: n, lam: 0, tira: tira };
       if (n > 1) { post.querySelectorAll('.post-puntos i')[0].classList.add('on'); }
       posts.push(p);

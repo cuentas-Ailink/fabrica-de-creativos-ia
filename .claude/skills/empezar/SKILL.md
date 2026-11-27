@@ -14,7 +14,7 @@ La persona no sabe programar y no tiene que abrir ningún archivo. Tú haces el 
 - **Preguntas con botones.** Cada vez que la persona tenga que elegir o confirmar algo, usa la herramienta de preguntas con opciones (AskUserQuestion), con 2 o 3 opciones cortas y la recomendada primero. Solo si no la tienes, pregunta en el chat con las opciones numeradas.
 - Un paso cada vez. Una sola pregunta por mensaje. Mensajes cortos, sin jerga: nada de «repositorio», «skill», «script», «JSON», «terminal», «render» ni rutas de archivos.
 - Al acabar cada paso, di «Hecho» y cuál es el siguiente.
-- Si la persona quiere dejarlo, dile que escriba «empezamos» otro día y seguís donde lo dejasteis.
+- Si la persona quiere dejarlo, dile que escriba «empezamos» otro día y se sigue donde se dejó.
 
 ## 0. Dónde estamos
 Ejecuta `python3 herramientas/estado.py`. Saluda en una línea («Te preparo cada semana 20 a 30 anuncios para Instagram y Facebook de cada cliente, con sus textos, listos para subir») y enseña los 6 pasos con su estado en una lista corta. Empieza por el primero que no esté «Hecho» («Ejemplo» no cuenta como hecho).

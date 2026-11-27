@@ -53,14 +53,16 @@ def main():
             png = len(glob.glob(os.path.join(carpeta, "*", "*.png")))
             t = os.path.join(carpeta, "tiempos.json")
             tiempo = f", {json.load(open(t))['total']:.1f} s" if os.path.exists(t) else ""
-            estado = "hecho" if png else "falta"
+            estado = ("hecho" if propios else "ejemplo") if png else "falta"
             pasos.append(("Primer lote", estado, f"Último: {os.path.basename(carpeta)} · {png} PNG{tiempo}." if png else f"Lote {os.path.basename(carpeta)} escrito, sin generar todavía."))
             r = os.path.join(carpeta, "revision.json")
-            if os.path.exists(r):
+            if not png:
+                pasos.append(("Revisar y entregar", "falta", "Después de generar el lote."))
+            elif os.path.exists(r):
                 rv = json.load(open(r, encoding="utf-8"))
                 e, a = rv["totales"]["errores"], rv["totales"]["avisos"]
                 corr = len(json.load(open(lotes[-1], encoding="utf-8")).get("revision_claude", []))
-                pasos.append(("Revisar y entregar", "hecho" if not e else "falta", f"{e} errores, {a} avisos, {corr} correcciones de Claude."))
+                pasos.append(("Revisar y entregar", ("hecho" if propios else "ejemplo") if not e else "falta", f"{e} errores, {a} avisos, {corr} correcciones de Claude."))
             else:
                 pasos.append(("Revisar y entregar", "falta", "Falta revisar el lote."))
         else:

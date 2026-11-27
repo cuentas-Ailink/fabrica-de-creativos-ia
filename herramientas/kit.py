@@ -165,8 +165,11 @@ def _monocromo(svg):
         x, y, w, h = vb.group(1).split()
         svg = re.sub(r'<rect[^>]*x="%s"[^>]*y="%s"[^>]*width="%s"[^>]*height="%s"[^>]*/>' % tuple(map(re.escape, (x, y, w, h))), "", svg)
     svg = re.sub(r'\s(width|height)="[\d.]+"(?=[^>]*viewBox)', "", svg, count=2)
-    svg = re.sub(r'(fill|stroke)="(?!none|currentColor)#[0-9a-fA-F]{3,6}"', r'\1="currentColor"', svg)
-    svg = re.sub(r'(fill|stroke):\s*#[0-9a-fA-F]{3,6}', r'\1:currentColor', svg)
+    # cualquier color (#hex, rgb(), black, white…) pasa a currentColor; «none», «transparent» y degradados se quedan
+    svg = re.sub(r'(fill|stroke)="(?!none|currentColor|transparent|url\()[^"]+"', r'\1="currentColor"', svg)
+    svg = re.sub(r'(fill|stroke):\s*(?!none|currentColor|transparent|url\()(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\)|[a-zA-Z]+)', r'\1:currentColor', svg)
+    # sin color en la raíz, el texto y las formas salen en negro por defecto: que hereden el color de la pieza
+    svg = re.sub(r'<svg\b(?![^>]*\sfill=)', '<svg fill="currentColor"', svg, count=1)
     return svg
 
 
