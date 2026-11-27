@@ -27,5 +27,6 @@
 ## Botones habituales
 Reservar · Solicitar presupuesto · Llamar · Enviar mensaje de WhatsApp.
 
-## Formas para los huecos de foto
-ventana, arcos, ondas.
+## Fotos que pedir al cliente
+El trabajo a medias (el coche en el elevador, el corte, la herramienta en la mano), la persona que lo hace, el resultado, el local por fuera. Grafismo que suele encajar: bandas o retícula.
+Sin fotos, las piezas salen con un campo de color y el grafismo del kit (nunca dibujos de línea ni fotos de banco).

@@ -30,5 +30,6 @@ Punto de partida para estudios pequeños de actividad física. El de ejemplo (N�
 ## Botones habituales
 Reservar · Más información · Enviar mensaje de WhatsApp.
 
-## Formas para los huecos de foto
-reformer, esfera, ondas, arcos.
+## Fotos que pedir al cliente
+La sala con luz natural, una corrección en primer plano (manos y máquina), el grupo en clase, un detalle del material, la fachada. Grafismo que suele encajar: plazas (las plazas del grupo) o retícula.
+Sin fotos, las piezas salen con un campo de color y el grafismo del kit (nunca dibujos de línea ni fotos de banco).

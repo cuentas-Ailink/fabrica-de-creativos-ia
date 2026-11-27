@@ -24,9 +24,19 @@ def error(msg, que_hacer):
 for ruta in ["CLAUDE.md", "README.md", "INSTALAR.md", "contrato-de-tarea.md", "DEMO.html", ".claude/settings.json", "perfiles/generico.md", "plantillas/fuentes/LICENCIAS.txt", "plantillas/plantillas.js", "plantillas/piezas.css", "plantillas/galeria.html",
              "plantillas/galeria.js", "plantillas/galeria.css", "plantillas/temas.json", "herramientas/generar_lote.py", "herramientas/render.cjs",
              "herramientas/revisar_lote.py", "herramientas/kit.py", "herramientas/estado.py"] + \
-            [f".claude/skills/{s}/SKILL.md" for s in ("empezar", "angulos-y-textos", "generar-lote", "revisar-lote", "adaptar-negocio")] + \
-            [f"plantillas/fuentes/{f}" for f in ("fraunces.woff2", "dmsans.woff2", "instrumentsans.woff2", "geist.woff2", "geistmono.woff2")]:
+            [f".claude/skills/{s}/SKILL.md" for s in ("empezar", "angulos-y-textos", "generar-lote", "revisar-lote", "adaptar-negocio",
+                                                       "diseno-grafico", "arquitectura-de-conversion", "ux-ui")] + \
+            [f"plantillas/fuentes/{f}" for f in ("dmsans.woff2", "instrumentsans.woff2", "geist.woff2", "geistmono.woff2")]:
     (ok(f"Existe {ruta}") if os.path.exists(os.path.join(RAIZ, ruta)) else error(f"Falta {ruta}", "Vuelve a descargar la fábrica."))
+
+# 1b. El criterio de diseño se aplica siempre: CLAUDE.md y las skills de trabajo cargan las skills de diseño
+claude = open(os.path.join(RAIZ, "CLAUDE.md"), encoding="utf-8").read()
+for sk in ("diseno-grafico", "arquitectura-de-conversion", "ux-ui"):
+    (ok(f"CLAUDE.md aplica la skill {sk}") if sk in claude else error(f"CLAUDE.md no nombra la skill {sk}", "Añádela en «Criterio de diseño»."))
+for sk in ("angulos-y-textos", "generar-lote", "revisar-lote"):
+    t = open(os.path.join(RAIZ, ".claude", "skills", sk, "SKILL.md"), encoding="utf-8").read()
+    (ok(f"La skill {sk} carga las de diseño") if "diseno-grafico" in t or "arquitectura-de-conversion" in t
+     else error(f"La skill {sk} no carga las skills de diseño", "Añade al principio: «carga diseno-grafico y arquitectura-de-conversion»."))
 
 # 2. Las 14 plantillas están en el código
 js = open(os.path.join(RAIZ, "plantillas", "plantillas.js"), encoding="utf-8").read()
@@ -67,7 +77,16 @@ for c in clientes:
                 error(f"{n}: el fondo «{nombre}» tiene poco contraste ({r:.2f}:1)", "Cambia ese color del kit o no uses ese fondo en sus lotes.")
             elif r < 4.5:
                 aviso(f"{n}: el fondo «{nombre}» solo da {r:.2f}:1 (vale para letra grande)")
-        ok(f"{n}: contraste de los 5 fondos revisado")
+        ok(f"{n}: contraste de los {len([x for x in temas if not x.startswith('_')])} fondos revisado")
+        (ok(f"{n}: el kit trae su estilo (botón {k['estilo']['boton']}, grafismo {k['estilo']['grafismo']}, esquinas {k['estilo']['esquinas']})") if k.get("estilo_del_kit")
+         else aviso(f"{n}: el kit no trae «estilo»: sus piezas salen con el estilo neutro (skill adaptar-negocio)"))
+        fotos_dir = [f for f in glob.glob(os.path.join(c, "fotos", "*")) if os.path.splitext(f)[1].lower() in (".jpg", ".jpeg", ".png", ".webp")]
+        if fotos_dir:
+            grandes = [os.path.basename(f) for f in fotos_dir if os.path.getsize(f) > 3 * 1024 * 1024]
+            (ok(f"{n}: {len(fotos_dir)} fotos ({sum(os.path.getsize(f) for f in fotos_dir) // 1024} KB), {len(k['fotos'])} en el kit")
+             if not grandes else aviso(f"{n}: fotos de más de 3 MB ({', '.join(grandes)}): redúcelas a unos 2000 px"))
+            if n == "nucleo-pilates" and not os.path.exists(os.path.join(c, "fotos", "CREDITOS.md")):
+                error("nucleo-pilates: faltan los créditos de las fotos de ejemplo", "Añade fotos/CREDITOS.md.")
     except Exception as e:
         error(f"{n}: el kit no se puede leer ({e})", "Copia la carpeta kit/ del Kit de marca IA o pide a Claude que cree kit.json.")
     for lj in sorted(glob.glob(os.path.join(c, "lotes", "*", "lote.json"))):
@@ -82,7 +101,7 @@ try:
     cli = os.path.join(tmp, "clientes", "prueba")
     os.makedirs(os.path.join(cli, "lotes", "2099-01-01"))
     open(os.path.join(cli, "cliente.md"), "w", encoding="utf-8").write("# Cliente · Prueba\n\n| Clase | 18 € |\n")
-    json.dump({"formato": "kit-de-marca/1", "marca": {"nombre": "Prueba"}, "colores": {"fondo": "#F7F3EC", "texto": "#2F3A2B", "primario": "#A24A30"},
+    json.dump({"formato": "kit-de-marca/1", "marca": {"nombre": "Prueba"}, "colores": {"fondo": "#F2F2F0", "texto": "#1B1D21", "primario": "#1F55C8"},
                "tono": {"palabras_no": ["quema"]}}, open(os.path.join(cli, "kit.json"), "w"))
     base = {"id": "C01", "angulo": "oferta", "plantilla": "tipografica", "formatos": ["cuadrado"], "imagen": {"titular": "Tu primera clase, 18 €"},
             "anuncio": {"titular": "Clase de prueba", "texto_principal": "Ven a probar.", "descripcion": "Ruzafa", "cta": "Reservar"}}
@@ -95,9 +114,25 @@ try:
         ("botón que no es de Meta", {"anuncio": dict(base["anuncio"], cta="Apúntate ya")}, "cta"),
         ("falta el titular", {"imagen": {"subtitulo": "Hola"}}, "titular"),
     ]
+    # Lo que mide el render (arquitectura-de-conversion), con medidas de prueba
+    buena = {"ctas": 1, "palabras": 12, "area": 0.12, "min_px": 30, "min_texto": "", "boton": {"texto": 5.1, "contra_fondo": 4.2, "alto": 104}}
+    medidos = [
+        ("dos llamadas a la acción", dict(buena, ctas=2), "cta"),
+        ("letra de 22 px", dict(buena, min_px=22, min_texto="pie"), "tamano"),
+        ("demasiado texto (60 palabras, 45 %)", dict(buena, palabras=60, area=0.45), "texto"),
+        ("texto del botón sin contraste", dict(buena, boton={"texto": 2.9, "contra_fondo": 4.2, "alto": 104}), "cta"),
+        ("botón que no se ve sobre el fondo", dict(buena, boton={"texto": 5.1, "contra_fondo": 1.6, "alto": 104}), "cta"),
+    ]
+    casos += [(n_, {"_medida": m_}, c_) for n_, m_, c_ in medidos] + [("pieza medida correcta", {"_medida": buena}, None)]
     for nombre, cambio, campo in casos:
+        medida = cambio.pop("_medida", None) if isinstance(cambio, dict) else None
         cre = dict(base, **cambio)
         json.dump({"cliente": "prueba", "fecha": "2099-01-01", "creativos": [cre]}, open(os.path.join(cli, "lotes", "2099-01-01", "lote.json"), "w"))
+        pm = os.path.join(cli, "lotes", "2099-01-01", "medidas.json")
+        if medida:
+            json.dump({"C01|cuadrado|0": {"ajustes": [], "zona": [], "medida": medida}}, open(pm, "w"))
+        elif os.path.exists(pm):
+            os.remove(pm)
         r = revisar_lote.revisar(os.path.join(cli, "lotes", "2099-01-01"))
         errs = [x for x in r["por_creativo"].get("C01", []) if x["nivel"] == "error"]
         if campo is None:

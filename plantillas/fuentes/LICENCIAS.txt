@@ -2,10 +2,11 @@ Fuentes incluidas en la fábrica. Todas con licencia SIL Open Font License 1.1
 (https://openfontlicense.org): se pueden usar, incrustar y redistribuir, también
 en trabajos comerciales, pero no venderse sueltas.
 
-fraunces.woff2         Fraunces, de Undercase Type (Phaedra Charles y Flavia Zimbardi). github.com/undercasetype/Fraunces
 dmsans.woff2           DM Sans, de Colophon Foundry para Google. github.com/googlefonts/dm-fonts
 instrumentsans.woff2   Instrument Sans, de Instrument. github.com/Instrument/instrument-sans
 geist.woff2            Geist, de Vercel. github.com/vercel/geist-font
 geistmono.woff2        Geist Mono, de Vercel. github.com/vercel/geist-font
 
-Si un cliente usa otra fuente, su archivo .woff2 va en su kit y su licencia es cosa suya.
+Las fuentes de cada cliente vienen en su kit (archivo .woff2) o se descargan de Google Fonts
+la primera vez y se guardan aquí con su nombre (todas las de Google Fonts tienen licencia libre).
+Si un cliente usa una fuente de pago, su archivo va en su kit y su licencia es cosa suya.

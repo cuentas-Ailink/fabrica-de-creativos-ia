@@ -12,6 +12,7 @@ Antes de cada lote, la fábrica se compromete a esto. Si algo no se cumple, lo d
 - Un resumen en el chat, en 5 líneas como mucho.
 
 ## Prueba
+- Cada pieza pasa por las skills `diseno-grafico` (lista anti-IA) y `arquitectura-de-conversion`: una sola llamada a la acción, ≤ 20 palabras (o ≤ 20 % de la imagen), letra de 30 px como mínimo y botón con contraste. Lo medible lo mide `revisar_lote.py`.
 - `revisar_lote.py` sale con 0 errores. Los avisos que quedan (contenido de ejemplo, datos con fecha) están en el resumen.
 - Cada corrección que hace Claude en la revisión queda apuntada en `revision_claude` (antes, después y motivo).
 - El número de PNG coincide con el de la galería y el del CSV.
@@ -24,7 +25,7 @@ Antes de cada lote, la fábrica se compromete a esto. Si algo no se cumple, lo d
 - No publica en Meta ni en ninguna cuenta: deja el lote listo para que lo suba una persona.
 
 ## Supuestos
-- Si el cliente no tiene fotos, se usan los huecos de foto con las formas de la marca (y se dice).
+- Si el cliente tiene fotos, la mayoría de los conceptos las llevan. Si no tiene, las piezas salen con un campo de color y el grafismo de su kit (nunca dibujos de línea ni fotos de banco) y se dice.
 - Si un concepto encaja en dos ángulos, se usa el que más falte en el lote.
 - Si un dato tiene fecha (plazas, horarios), se marca con `caduca` y se avisa.
 

@@ -1,6 +1,6 @@
 {
-  "formato": "kit-de-marca/1",
-  "generado": "2026-11-27T12:35:17",
+  "formato": "kit-de-marca/2",
+  "generado": "2026-11-27T15:22:35",
   "marca": {
     "nombre": "Núcleo Pilates Estudio",
     "nombre_corto": "Núcleo",
@@ -20,250 +20,243 @@
     }
   },
   "direccion": {
-    "id": "centro",
-    "nombre": "Centro",
-    "idea": "Todo empieza en el centro. Una sola línea que rodea un punto y se recoge hacia él, como el cuerpo en un roll down.",
+    "id": "cinco",
+    "nombre": "Grupo de cinco",
+    "idea": "Cinco máquinas, cinco personas y alguien que os mira a las cinco. Una marca dibujada como funciona el estudio: precisa como un taller, con una sola señal roja, la tilde de la ú, el punto exacto donde te corrigen.",
     "palabras": [
-      "cálido",
       "preciso",
-      "sereno",
-      "adulto"
+      "adulto",
+      "de barrio",
+      "honesto"
     ]
   },
   "colores": [
     {
-      "id": "arcilla",
-      "nombre": "Arcilla",
-      "hex": "#A24A30",
+      "id": "cal",
+      "nombre": "Cal",
+      "hex": "#F3F2EE",
       "rgb": [
-        162,
-        74,
-        48
-      ],
-      "cmyk_aprox": [
-        0,
-        54,
-        70,
-        36
-      ],
-      "uso": "Color de la marca: símbolo, botones, llamadas a la acción."
-    },
-    {
-      "id": "olivo",
-      "nombre": "Olivo",
-      "hex": "#2F3A2B",
-      "rgb": [
-        47,
-        58,
-        43
-      ],
-      "cmyk_aprox": [
-        19,
-        0,
-        26,
-        77
-      ],
-      "uso": "Texto principal y fondos oscuros."
-    },
-    {
-      "id": "arena",
-      "nombre": "Arena",
-      "hex": "#EADFCF",
-      "rgb": [
-        234,
-        223,
-        207
-      ],
-      "cmyk_aprox": [
-        0,
-        5,
-        12,
-        8
-      ],
-      "uso": "Superficies, tarjetas, fondos de post."
-    },
-    {
-      "id": "hueso",
-      "nombre": "Hueso",
-      "hex": "#F7F3EC",
-      "rgb": [
-        247,
         243,
-        236
+        242,
+        238
       ],
       "cmyk_aprox": [
+        0,
         0,
         2,
+        5
+      ],
+      "uso": "Fondo principal: la pared de la sala. Nunca crema ni beige."
+    },
+    {
+      "id": "hormigon",
+      "nombre": "Hormigón",
+      "hex": "#DEDCD5",
+      "rgb": [
+        222,
+        220,
+        213
+      ],
+      "cmyk_aprox": [
+        0,
+        1,
         4,
-        3
+        13
       ],
-      "uso": "Fondo principal (no usar blanco puro)."
+      "uso": "Superficies, tarjetas y bloques secundarios."
     },
     {
-      "id": "salvia",
-      "nombre": "Salvia",
-      "hex": "#A9B49C",
+      "id": "rojo",
+      "nombre": "Rojo muelle",
+      "hex": "#C63A22",
       "rgb": [
-        169,
-        180,
-        156
-      ],
-      "cmyk_aprox": [
-        6,
-        0,
-        13,
-        29
-      ],
-      "uso": "Acento secundario: detalles, ilustración, separadores."
-    },
-    {
-      "id": "barro",
-      "nombre": "Barro",
-      "hex": "#D9A288",
-      "rgb": [
-        217,
-        162,
-        136
+        198,
+        58,
+        34
       ],
       "cmyk_aprox": [
         0,
-        25,
-        37,
-        15
+        71,
+        83,
+        22
       ],
-      "uso": "Acento claro sobre oliva; nunca para texto sobre claro."
+      "uso": "Solo para la acción: botones, precios y la tilde del logo. Como mucho un 10 % de cada pieza."
     },
     {
       "id": "tinta",
       "nombre": "Tinta",
-      "hex": "#1D1C19",
+      "hex": "#16181B",
       "rgb": [
-        29,
-        28,
-        25
+        22,
+        24,
+        27
+      ],
+      "cmyk_aprox": [
+        19,
+        11,
+        0,
+        89
+      ],
+      "uso": "Texto, titulares y fondos oscuros. Es el color que más se ve después del blanco."
+    },
+    {
+      "id": "azul",
+      "nombre": "Azul muelle",
+      "hex": "#2C4BD1",
+      "rgb": [
+        44,
+        75,
+        209
+      ],
+      "cmyk_aprox": [
+        79,
+        64,
+        0,
+        18
+      ],
+      "uso": "Información secundaria: niveles, enlaces, datos del horario. Nunca compite con el rojo."
+    },
+    {
+      "id": "bermellon",
+      "nombre": "Bermellón",
+      "hex": "#F26B4E",
+      "rgb": [
+        242,
+        107,
+        78
       ],
       "cmyk_aprox": [
         0,
-        3,
-        14,
-        89
+        56,
+        68,
+        5
       ],
-      "uso": "Versión monocroma e impresión a una tinta."
+      "uso": "El rojo cuando el fondo es oscuro (la tilde del logo en negativo, precios sobre tinta)."
     }
   ],
   "roles": {
-    "fondo": "#F7F3EC",
-    "superficie": "#EADFCF",
-    "primario": "#A24A30",
-    "profundo": "#2F3A2B",
-    "acento": "#A9B49C",
-    "acento_claro": "#D9A288",
-    "tinta": "#1D1C19"
+    "fondo": "#F3F2EE",
+    "superficie": "#DEDCD5",
+    "primario": "#C63A22",
+    "profundo": "#16181B",
+    "acento": "#2C4BD1",
+    "acento_claro": "#F26B4E",
+    "tinta": "#16181B"
   },
   "pares_de_texto": [
     {
-      "texto": "olivo",
-      "fondo": "hueso",
-      "contraste": 10.78,
+      "texto": "tinta",
+      "fondo": "cal",
+      "contraste": 15.88,
       "nivel": "AAA",
       "ok": true
     },
     {
-      "texto": "olivo",
-      "fondo": "arena",
-      "contraste": 9.06,
+      "texto": "tinta",
+      "fondo": "hormigon",
+      "contraste": 12.96,
       "nivel": "AAA",
       "ok": true
     },
     {
-      "texto": "arcilla",
-      "fondo": "hueso",
-      "contraste": 5.34,
+      "texto": "rojo",
+      "fondo": "cal",
+      "contraste": 4.65,
       "nivel": "AA",
       "ok": true
     },
     {
-      "texto": "hueso",
-      "fondo": "arcilla",
-      "contraste": 5.34,
+      "texto": "cal",
+      "fondo": "rojo",
+      "contraste": 4.65,
       "nivel": "AA",
       "ok": true
     },
     {
-      "texto": "hueso",
-      "fondo": "olivo",
-      "contraste": 10.78,
+      "texto": "cal",
+      "fondo": "tinta",
+      "contraste": 15.88,
       "nivel": "AAA",
       "ok": true
     },
     {
-      "texto": "barro",
-      "fondo": "olivo",
-      "contraste": 5.38,
+      "texto": "bermellon",
+      "fondo": "tinta",
+      "contraste": 5.92,
       "nivel": "AA",
       "ok": true
     },
     {
-      "texto": "arcilla",
-      "fondo": "arena",
-      "grande": true,
-      "contraste": 4.48,
-      "nivel": "AA grande",
+      "texto": "azul",
+      "fondo": "cal",
+      "contraste": 6.18,
+      "nivel": "AA",
       "ok": true
     },
     {
-      "texto": "olivo",
-      "fondo": "salvia",
-      "contraste": 5.51,
+      "texto": "cal",
+      "fondo": "azul",
+      "contraste": 6.18,
       "nivel": "AA",
       "ok": true
     }
   ],
   "tipografias": {
-    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap",
     "titulares": {
-      "familia": "Fraunces",
+      "familia": "Archivo",
       "pesos": [
-        400,
-        500
+        100,
+        900
       ],
-      "estilo": "Serif de contraste suave. Titulares en peso 400, nunca en cursiva.",
-      "fallback": "Georgia, 'Times New Roman', serif",
-      "ajustes": "\"opsz\" 96, \"SOFT\" 50",
-      "css": "'Fraunces', Georgia, 'Times New Roman', serif"
+      "ejes": "wdth,wght@62..125,100..900",
+      "peso": 800,
+      "estilo": "Grotesca de peso alto y algo estrecha (ancho 88). Titulares en minúscula de frase, interlineado apretado.",
+      "fallback": "'Arial Narrow', 'Helvetica Neue', Arial, sans-serif",
+      "ajustes": "\"wdth\" 88",
+      "css": "'Archivo', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif",
+      "archivos": [
+        "fuentes/Archivo-100-900.woff2"
+      ],
+      "archivo": "fuentes/Archivo-100-900.woff2"
     },
     "texto": {
-      "familia": "Instrument Sans",
+      "familia": "Archivo",
       "pesos": [
-        400,
-        500,
-        600
+        100,
+        900
       ],
-      "estilo": "Sans humanista, clara a tamaño pequeño.",
+      "ejes": "wdth,wght@62..125,100..900",
+      "peso": 400,
+      "estilo": "La misma familia a ancho normal: una sola voz, de los titulares a la letra pequeña.",
       "fallback": "-apple-system, 'Helvetica Neue', Arial, sans-serif",
-      "css": "'Instrument Sans', -apple-system, 'Helvetica Neue', Arial, sans-serif"
+      "css": "'Archivo', -apple-system, 'Helvetica Neue', Arial, sans-serif",
+      "archivos": [
+        "fuentes/Archivo-100-900.woff2"
+      ],
+      "archivo": "fuentes/Archivo-100-900.woff2"
     },
     "escala": {
       "titular_1": {
         "familia": "titulares",
-        "tamano_px": 64,
-        "peso": 400,
-        "interlineado": 1.05,
-        "espaciado_em": -0.01
+        "tamano_px": 72,
+        "peso": 800,
+        "interlineado": 0.94,
+        "espaciado_em": -0.028
       },
       "titular_2": {
         "familia": "titulares",
-        "tamano_px": 40,
-        "peso": 400,
-        "interlineado": 1.1,
-        "espaciado_em": -0.005
+        "tamano_px": 44,
+        "peso": 800,
+        "interlineado": 1.0,
+        "espaciado_em": -0.017
       },
       "titular_3": {
         "familia": "titulares",
-        "tamano_px": 26,
-        "peso": 500,
-        "interlineado": 1.2,
-        "espaciado_em": 0
+        "tamano_px": 28,
+        "peso": 600,
+        "interlineado": 1.08,
+        "espaciado_em": -0.008
       },
       "cuerpo": {
         "familia": "texto",
@@ -281,14 +274,126 @@
       },
       "etiqueta": {
         "familia": "texto",
-        "tamano_px": 12,
+        "tamano_px": 13,
         "peso": 600,
         "interlineado": 1.3,
-        "espaciado_em": 0.12,
+        "espaciado_em": 0.08,
         "mayusculas": true
       }
     }
   },
+  "estilo": {
+    "titulares": {
+      "peso": 800,
+      "interlineado": 0.94,
+      "espaciado_em": -0.028,
+      "mayusculas": false
+    },
+    "etiquetas": {
+      "peso": 600,
+      "espaciado_em": 0.08,
+      "mayusculas": true
+    },
+    "alineacion": "izquierda",
+    "esquinas": 0,
+    "boton": "bloque",
+    "grafismo": "plazas",
+    "fotos": "a-sangre",
+    "filete": 3,
+    "fondo_destacado": "profundo"
+  },
+  "fotos": [
+    {
+      "id": "sala",
+      "archivo": "../fotos/sala-manana.jpg",
+      "foco": [
+        0.45,
+        0.6
+      ],
+      "alt": "La sala de Núcleo con cinco reformers y luz de mañana"
+    },
+    {
+      "id": "grupo",
+      "archivo": "../fotos/grupo-de-cinco.jpg",
+      "foco": [
+        0.5,
+        0.5
+      ],
+      "alt": "Clase de máquina con cinco personas y la instructora"
+    },
+    {
+      "id": "correccion",
+      "archivo": "../fotos/correccion-cadera.jpg",
+      "foco": [
+        0.5,
+        0.45
+      ],
+      "alt": "La instructora corrige la postura de una alumna en el reformer"
+    },
+    {
+      "id": "correccion_2",
+      "archivo": "../fotos/correccion-brazo.jpg",
+      "foco": [
+        0.55,
+        0.4
+      ],
+      "alt": "Un instructor ajusta el brazo de un alumno"
+    },
+    {
+      "id": "espalda_sana",
+      "archivo": "../fotos/espalda-sana.jpg",
+      "foco": [
+        0.6,
+        0.35
+      ],
+      "alt": "Alumna de la clase Espalda sana entre ejercicios"
+    },
+    {
+      "id": "manos",
+      "archivo": "../fotos/manos-barra.jpg",
+      "foco": [
+        0.6,
+        0.55
+      ],
+      "alt": "Manos en la barra del reformer"
+    },
+    {
+      "id": "muelles",
+      "archivo": "../fotos/muelles.jpg",
+      "foco": [
+        0.55,
+        0.4
+      ],
+      "alt": "Los muelles de colores del reformer"
+    },
+    {
+      "id": "detalle",
+      "archivo": "../fotos/calcetines-toalla.jpg",
+      "foco": [
+        0.4,
+        0.5
+      ],
+      "alt": "Calcetines antideslizantes y toalla"
+    },
+    {
+      "id": "fachada",
+      "archivo": "../fotos/fachada-ruzafa.jpg",
+      "foco": [
+        0.55,
+        0.55
+      ],
+      "alt": "El escaparate de Núcleo en la calle Sueca"
+    },
+    {
+      "id": "recepcion",
+      "archivo": "../fotos/recepcion.jpg",
+      "foco": [
+        0.6,
+        0.5
+      ],
+      "alt": "La recepción del estudio"
+    }
+  ],
   "logo": {
     "archivos": {
       "principal": "logo/principal.svg",
@@ -302,17 +407,14 @@
     "palabra": "núcleo",
     "descriptor": "pilates · ruzafa",
     "simbolo": {
-      "tipo": "espiral",
-      "vueltas": 1.0,
-      "curva": 3,
-      "radio_exterior": 90,
-      "radio_interior": 40,
-      "angulo_inicio": 270
+      "tipo": "letra",
+      "letra": "ú"
     },
     "colores": {
-      "simbolo": "primario",
+      "simbolo": "profundo",
       "palabra": "profundo",
-      "descriptor": "profundo"
+      "descriptor": "profundo",
+      "marca": "primario"
     },
     "area_de_respeto": "Alrededor del logo, como mínimo la altura de la «n» del logotipo.",
     "tamano_minimo": {
@@ -332,12 +434,12 @@
   },
   "voz": {
     "personalidad": [
-      "Cercana",
       "Precisa",
-      "Serena",
+      "Cercana",
+      "Directa",
       "Honesta"
     ],
-    "tono": "Hablamos de tú. Frases cortas. Explicamos el porqué de cada ejercicio. Nunca prometemos un cuerpo: hablamos de moverse mejor.",
+    "tono": "Hablamos de tú. Frases cortas y concretas: números reales (cinco personas, 55 minutos, 18 €), el porqué de cada ejercicio y ningún adjetivo de relleno. Nunca prometemos un cuerpo: hablamos de moverse mejor.",
     "si": [
       "centro",
       "control",
@@ -388,7 +490,8 @@
         "tipo": "frase",
         "titulo": "Grupos de cinco.",
         "subtitulo": "Para que te corrijamos de verdad.",
-        "pie": "Pilates máquina · Ruzafa"
+        "pie": "Pilates máquina · Ruzafa",
+        "foto": "grupo"
       },
       {
         "tipo": "horario",
@@ -425,15 +528,18 @@
         "tipo": "precio",
         "titulo": "Tu primera clase",
         "precio": "18 €",
-        "subtitulo": "Clase de prueba de máquina, 55 minutos. Te explicamos el reformer desde cero.",
-        "pie": "Reserva por WhatsApp · 611 48 20 37"
+        "subtitulo": "55 minutos en máquina. Te explicamos el reformer desde cero.",
+        "pie": "Reserva por WhatsApp · 611 48 20 37",
+        "foto": "correccion",
+        "cta": "Reserva por WhatsApp"
       }
     ],
     "historia": {
       "antetitulo": "Plazas libres esta semana",
       "titulo": "Martes 19:00",
       "texto": "Máquina · nivel medio · quedan 2 plazas",
-      "cta": "Escríbenos"
+      "cta": "Escríbenos",
+      "foto": "correccion_2"
     },
     "bono": {
       "titulo": "Bono regalo",
@@ -454,6 +560,70 @@
     },
     "uniforme": {
       "espalda": "Fuerza desde el centro."
+    },
+    "web": {
+      "busqueda": "pilates máquina Ruzafa Valencia",
+      "tipo_schema": "ExerciseGym",
+      "title": "Pilates máquina en Ruzafa (Valencia) · grupos de 5 | Núcleo",
+      "description": "Estudio de pilates máquina y suelo en Ruzafa, Valencia. Grupos de 5 como máximo, corrección en cada ejercicio. Clase de prueba: 18 €. Carrer de Sueca, 41.",
+      "h1": "Pilates máquina en Ruzafa, en grupos de cinco",
+      "entradilla": "Cinco reformers, cinco personas y una instructora que os mira a las cinco. Te corregimos cada ejercicio para que te muevas mejor, a tu ritmo.",
+      "cta": "Reserva tu clase de prueba · 18 €",
+      "cta_secundario": "Ver horarios",
+      "prueba": [
+        [
+          "4,9",
+          "de media en Google (212 reseñas, ejemplo)"
+        ],
+        [
+          "5",
+          "personas por clase como máximo"
+        ],
+        [
+          "2020",
+          "en el barrio, en la calle Sueca"
+        ]
+      ],
+      "clases": [
+        [
+          "Máquina en grupo",
+          "Reformer, cadillac y chair. Máximo 5 personas.",
+          "Bono 4 clases · 76 €/mes"
+        ],
+        [
+          "Suelo",
+          "Pilates en esterilla, máximo 10 personas.",
+          "4 clases · 48 €"
+        ],
+        [
+          "Espalda sana +60",
+          "Movilidad y fuerza a un ritmo tranquilo.",
+          "Pregunta horarios"
+        ],
+        [
+          "Privadas",
+          "Una hora para ti con la instructora.",
+          "50 € la sesión"
+        ]
+      ],
+      "opinion": {
+        "texto": "Grupos pequeños de verdad. Clara sabe cómo te llamas y en qué tienes que fijarte.",
+        "autor": "Pablo R., alumno desde 2023 (reseña de ejemplo)"
+      },
+      "faq": [
+        [
+          "¿Necesito experiencia?",
+          "No. La clase de prueba empieza con 10 minutos de valoración y te explicamos el reformer desde cero."
+        ],
+        [
+          "¿Qué tengo que traer?",
+          "Ropa cómoda y calcetines antideslizantes. Si no tienes, te los dejamos."
+        ],
+        [
+          "¿Puedo cambiar de clase?",
+          "Sí, desde el móvil, hasta 2 horas antes."
+        ]
+      ]
     }
   },
   "aplicaciones": [
@@ -469,7 +639,7 @@
     },
     {
       "id": "instagram-post-1",
-      "nombre": "Post · frase",
+      "nombre": "Post · una idea",
       "archivo": "aplicaciones/instagram-post-1.svg"
     },
     {
@@ -479,7 +649,7 @@
     },
     {
       "id": "instagram-post-3",
-      "nombre": "Post · clase de prueba",
+      "nombre": "Post · oferta",
       "archivo": "aplicaciones/instagram-post-3.svg"
     },
     {
@@ -511,11 +681,17 @@
       "id": "firma-html",
       "nombre": "Firma de correo (para pegar)",
       "archivo": "aplicaciones/firma.html"
+    },
+    {
+      "id": "web",
+      "nombre": "Portada web (escritorio y móvil)",
+      "archivo": "web/index.html"
     }
   ],
   "graficos": {
-    "simbolo_recortado": "El símbolo grande, cortado por el borde, en un tono cercano al fondo (mezcla del 18-45 %). Una vez por pieza como mucho.",
-    "esquinas": "Redondeo de 6 px en tarjetas impresas; botones en píldora.",
-    "fotografia": "Luz natural, madera y cal, cuerpos reales en movimiento, sin poses de catálogo. Nada de siluetas ni de stock de playa."
+    "grafismo": "Cinco barras gruesas que cuentan plazas: llenas las ocupadas, en hueco las libres. Solo cuando hay un dato que contar (horario, historias, rótulo).",
+    "fotografia": "Fotos reales de clase con luz natural de ventana, a la altura de los ojos, con la corrección en primer plano (una mano, una mirada). A sangre, sin marcos ni filtros. Nada de poses de catálogo, siluetas ni playas.",
+    "color": "Cal y tinta hacen el 90 % de cada pieza. El rojo muelle sale una vez por pieza: el botón, el precio o la tilde del logo, nunca los tres.",
+    "esquinas": "Esquinas rectas en todo: botones, fotos y tarjetas. Es parte del carácter de taller."
   }
 }

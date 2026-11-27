@@ -27,5 +27,6 @@
 ## Botones habituales
 Comprar · Obtener oferta · Más información.
 
-## Formas para los huecos de foto
-esfera, ventana, arcos. Mejor con las fotos de producto del cliente en `fotos/`.
+## Fotos que pedir al cliente
+El producto en uso, el producto sobre su color de marca, el empaquetado, las manos que lo hacen. Grafismo que suele encajar: símbolo o bandas.
+Sin fotos, las piezas salen con un campo de color y el grafismo del kit (nunca dibujos de línea ni fotos de banco).

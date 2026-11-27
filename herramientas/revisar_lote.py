@@ -3,8 +3,10 @@
 
 Comprueba campos que faltan, largos de texto (los de Meta), contraste de colores (WCAG), palabras
 y promesas que Meta rechaza en anuncios de salud y bienestar, precios que no están en el cliente,
-signos de puntuación, contenido de ejemplo, fechas que caducan y lo que midió el render
-(texto que no cabe o que cae en la zona tapada de las historias).
+signos de puntuación, contenido de ejemplo, fechas que caducan y lo que midió el render: texto que no cabe
+o que cae en la zona tapada de las historias y, con las reglas de arquitectura-de-conversion, que cada pieza
+tenga una sola llamada a la acción, que el texto no pase de 20 palabras o del 20 % de la superficie, que
+ninguna letra baje de 30 px (≈ 11 px en el móvil) y que el botón contraste (texto 4,5 : 1, botón 3 : 1).
 
 Uso: python3 herramientas/revisar_lote.py clientes/<cliente>/lotes/<fecha>
 Escribe revision.json en esa carpeta y un resumen en pantalla. Sale con 1 si hay errores.
@@ -18,7 +20,7 @@ RAIZ = kitmod.RAIZ
 ANGULOS = ["dolor", "oferta", "prueba-social", "objecion", "urgencia", "antes-despues", "testimonio", "comparativa", "como-funciona", "faq"]
 FORMATOS = ["cuadrado", "vertical", "historia", "carrusel"]
 OBLIGATORIOS = {
-    "tipografica": ["titular"], "foto-franja": ["titular"], "arco": ["titular"], "testimonio": ["cita", "nombre"],
+    "tipografica": ["titular"], "foto-franja": ["titular"], "foto-panel": ["titular"], "arco": ["titular"], "testimonio": ["cita", "nombre"],
     "precio": ["producto", "precio"], "beneficios": ["titular", "puntos"], "antes-despues": ["antes", "despues"],
     "pregunta": ["pregunta", "respuesta"], "comparativa": ["titular", "columnas", "filas"], "pasos": ["titular", "pasos"],
     "faq": ["titular", "preguntas"], "horarios": ["titular", "grupos"], "dato": ["cifra", "titular"], "carrusel": ["laminas"],
@@ -29,6 +31,11 @@ CTAS = {"Reservar": "BOOK_TRAVEL", "Más información": "LEARN_MORE", "Obtener o
         "Comprar": "SHOP_NOW", "Solicitar presupuesto": "GET_QUOTE", "Llamar": "CALL_NOW", "Suscribirte": "SUBSCRIBE",
         "Pedir ahora": "ORDER_NOW", "Ver menú": "SEE_MENU", "Descargar": "DOWNLOAD", "Solicitar ahora": "APPLY_NOW"}
 LARGOS = {"titular": 40, "texto_principal": 125, "descripcion": 30}
+# arquitectura-de-conversion (las mismas que plantillas.js → REGLAS)
+TEXTO_MIN_PX, MAX_PALABRAS, MAX_AREA, AREA_ERROR = 30, 20, 0.20, 0.40
+FONDO_POR_DEFECTO = {"tipografica": "claro", "foto-franja": "claro", "foto-panel": "destacado", "arco": "destacado", "testimonio": "lino", "precio": "claro",
+                     "beneficios": "lino", "antes-despues": "claro", "pregunta": "claro", "comparativa": "lino", "pasos": "claro", "faq": "destacado",
+                     "horarios": "claro", "dato": "destacado", "carrusel": "claro"}
 
 # Reglas de Meta para anuncios (salud, bienestar, atributos personales). Se revisan sobre el texto de la imagen y del anuncio.
 VETADAS = [
@@ -63,9 +70,7 @@ def limpio(s):
 
 
 def temas_usados(lote):
-    from_def = {"tipografica": "primario", "foto-franja": "lino", "arco": "claro", "testimonio": "secundario", "precio": "claro", "beneficios": "oscuro",
-                "antes-despues": "claro", "pregunta": "claro", "comparativa": "lino", "pasos": "secundario", "faq": "oscuro", "horarios": "lino", "dato": "primario", "carrusel": "claro"}
-    return sorted({c.get("fondo") or from_def.get(c.get("plantilla"), "claro") for c in lote.get("creativos", [])})
+    return sorted({c.get("fondo") or FONDO_POR_DEFECTO.get(c.get("plantilla"), "claro") for c in lote.get("creativos", [])})
 
 
 def color(regla, colores):
@@ -76,16 +81,18 @@ def color(regla, colores):
 
 def pintar_tema(t, c):
     """Los colores de un fondo, con las mismas reglas que plantillas.js (función tema)."""
-    mejor = lambda fondo, roles: max((c[r] for r in roles), key=lambda h: kitmod.contraste(h, fondo))
+    mejor = lambda fondo, roles: max((c[r] for r in roles if r in c), key=lambda h: kitmod.contraste(h, fondo))
+
+    def elige(fondo, cand, distinto=None):
+        ok = [r for r in cand if r in c and c[r] != distinto and kitmod.contraste(c[r], fondo) >= 3]
+        return c[ok[0]] if ok else mejor(fondo, cand)
     o = {"bg": color(t["bg"], c)}
     o["tx"] = mejor(o["bg"], ["claro", "texto"]) if t["tx"] == "auto" else color(t["tx"], c)
     o["sub"] = kitmod.mezcla(o["tx"], o["bg"], t["sub"][1]) if isinstance(t["sub"], list) and t["sub"][0] == "auto" else color(t["sub"], c)
-    if isinstance(t["ac"], list) and t["ac"][0] == "elige":
-        ok = [r for r in t["ac"][1:] if kitmod.contraste(c[r], o["bg"]) >= 3]
-        o["ac"] = c[ok[0]] if ok else mejor(o["bg"], t["ac"][1:])
-    else:
-        o["ac"] = color(t["ac"], c)
+    o["ac"] = elige(o["bg"], t["ac"][1:]) if isinstance(t["ac"], list) and t["ac"][0] == "elige" else color(t["ac"], c)
     o["sac"] = mejor(o["ac"], ["claro", "texto"]) if t["sac"] == "auto" else color(t["sac"], c)
+    mk = t.get("mk")
+    o["mk"] = elige(o["bg"], mk[1:], o["ac"]) if isinstance(mk, list) and mk[0] == "elige" else o["tx"]
     return o
 
 
@@ -93,7 +100,8 @@ def revisar_contraste(lote, kit):
     temas = json.load(open(os.path.join(RAIZ, "plantillas", "temas.json"), encoding="utf-8"))
     out = []
     pares = [("tx", "bg", "Texto sobre el fondo", 4.5), ("sub", "bg", "Texto secundario sobre el fondo", 4.5),
-             ("sac", "ac", "Texto del botón sobre el botón", 3.0), ("ac", "bg", "Palabras destacadas sobre el fondo (letra grande)", 3.0)]
+             ("sac", "ac", "Texto del botón sobre el botón", 4.5), ("ac", "bg", "Botón sobre el fondo", 3.0),
+             ("mk", "bg", "Palabras marcadas sobre el fondo (letra grande)", 3.0)]
     for nombre in temas_usados(lote):
         t = temas.get(nombre)
         if not t:
@@ -217,10 +225,12 @@ def revisar(carpeta_lote):
                 nota(cid, "aviso", "caduca", "La fecha de «caduca» no es AAAA-MM-DD.")
 
         # Lo que midió el render
+        ctas_carrusel = {}
         for clave, m in medidas.items():
             if not clave.startswith(cid + "|"):
                 continue
-            f = clave.split("|")[1]
+            f, lam = clave.split("|")[1], clave.split("|")[2]
+            donde = f"en la lámina {int(lam) + 1}" if f == "carrusel" else f"en {f}"
             for a in m.get("ajustes", []):
                 n += 1
                 if a.get("desborda"):
@@ -229,6 +239,39 @@ def revisar(carpeta_lote):
                     nota(cid, "aviso", a["campo"], f"En {f}, «{a['campo']}» se ha encogido al {round(a['escala'] * 100)} %: quedaría mejor más corto.")
             for campo in m.get("zona", []):
                 nota(cid, "aviso", campo, f"En la historia, «{campo}» cae en la zona que tapan el nombre o el botón.")
+            md = m.get("medida")
+            if not md:
+                continue
+            n += 4
+            if f == "carrusel":
+                ctas_carrusel[lam] = md["ctas"]
+            elif md["ctas"] > 1:
+                nota(cid, "error", "cta", f"En {f} hay {md['ctas']} llamadas a la acción: tiene que haber una sola.")
+            elif md["ctas"] == 0:
+                nota(cid, "aviso", "cta", f"En {f} no hay llamada a la acción en la imagen: añade «cta» (verbo + objeto).")
+            if md["palabras"] > MAX_PALABRAS and md["area"] > MAX_AREA:
+                nivel = "error" if md["area"] > AREA_ERROR else "aviso"
+                nota(cid, nivel, "texto", f"{donde.capitalize()}, {md['palabras']} palabras que ocupan el {round(md['area'] * 100)} % de la imagen "
+                                          f"(como mucho 20 palabras o el 20 %): pasa lo demás al texto del anuncio.")
+            if md.get("min_px") and md["min_px"] < TEXTO_MIN_PX:
+                nota(cid, "error", "tamano", f"{donde.capitalize()}, «{md.get('min_texto', '')}» sale a {md['min_px']:g} px: en el móvil se ve a menos de 11 px (mínimo {TEXTO_MIN_PX} px).")
+            b = md.get("boton")
+            if b:
+                if b["texto"] < 4.5:
+                    nota(cid, "error", "cta", f"{donde.capitalize()}, el texto del botón contrasta {b['texto']} : 1 con el botón (mínimo 4,5 : 1).")
+                if b.get("contra_fondo") is not None and b["contra_fondo"] < 3:
+                    nota(cid, "error", "cta", f"{donde.capitalize()}, el botón contrasta {b['contra_fondo']} : 1 con lo que tiene detrás (mínimo 3 : 1): no se ve como botón.")
+                if b.get("alto") and b["alto"] < 96 and (kit.get("estilo") or {}).get("boton") != "subrayado":
+                    nota(cid, "aviso", "cta", f"{donde.capitalize()}, el botón mide {b['alto']} px de alto (mejor 96 o más).")
+        if ctas_carrusel:
+            total = sum(ctas_carrusel.values())
+            if total > 1:
+                nota(cid, "error", "cta", f"El carrusel lleva {total} llamadas a la acción: una sola, en la última lámina.")
+            elif total == 0:
+                nota(cid, "aviso", "cta", "El carrusel no lleva llamada a la acción: ponla en la última lámina.")
+        for clave in [c.get("foto")] + [b.get("foto") for b in ([img] + list(img.get("laminas") or [])) if isinstance(b, dict)]:
+            if clave and clave not in (kit.get("fotos") or {}) and not os.path.isfile(os.path.join(carpeta_cliente, clave)) and not os.path.isfile(os.path.join(carpeta_cliente, "fotos", clave)):
+                nota(cid, "aviso", "foto", f"La foto «{clave}» no está en el kit ni en fotos/: sale el campo de color de la marca.")
 
     for t, ids in titulares.items():
         if len(ids) > 1:
@@ -245,6 +288,11 @@ def revisar(carpeta_lote):
     generales = []
     if len(angulos) < 5:
         generales.append({"nivel": "aviso", "mensaje": f"Solo {len(angulos)} ángulos distintos: para probar de verdad, mejor 6 o más."})
+    if not kit.get("estilo_del_kit"):
+        generales.append({"nivel": "aviso", "mensaje": "El kit no trae «estilo» (pesos, alineación, esquinas, botón, grafismo): las piezas salen con el estilo neutro. Añádelo al kit (skill adaptar-negocio)."})
+    sin_foto = [c.get("id") for c in lote.get("creativos", []) if not c.get("foto") and not (c.get("imagen") or {}).get("foto") and not any(isinstance(b, dict) and b.get("foto") for b in (c.get("imagen") or {}).get("laminas") or [])]
+    if kit.get("fotos") and len(sin_foto) > len(lote.get("creativos", [])) / 2:
+        generales.append({"nivel": "aviso", "mensaje": f"El cliente tiene fotos y {len(sin_foto)} de {len(lote.get('creativos', []))} conceptos van sin foto: una foto real para el dedo mejor que un fondo liso."})
     if "historia" not in formatos:
         generales.append({"nivel": "aviso", "mensaje": "Ninguna pieza en formato historia (9:16): Meta la usa en historias y reels."})
 

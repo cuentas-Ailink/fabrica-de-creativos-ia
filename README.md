@@ -6,12 +6,16 @@ Viene montada con un estudio de pilates de ejemplo (Núcleo Pilates Estudio, Ruz
 
 Para verla sin instalar nada, abre **`DEMO.html`** con doble clic: un lote real de 30 creativos (38 PNG) que se va llenando solo.
 
+## Que no parezca hecho con IA
+
+La fábrica aplica siempre, en cualquier negocio, tres skills de diseño (`.claude/skills/`): **`diseno-grafico`** (jerarquía, retícula, color con intención y una lista anti-IA: nada de crema + terracota + salvia, serif suave para todo, todo centrado, dibujos de línea, degradados morados, emojis ni frases de relleno), **`arquitectura-de-conversion`** (gancho, beneficio, prueba, oferta y una sola llamada a la acción; legible a tamaño de feed; zonas seguras) y **`ux-ui`** (para la galería que se enseña al cliente). Las plantillas no tienen un estilo propio: el carácter sale del `estilo` del kit de cada negocio (pesos y mayúsculas de los titulares, alineación, esquinas, tipo de botón, grafismo y tratamiento de la foto), así que las piezas de una barbería no se parecen a las de un estudio de pilates. Y la mayoría llevan foto real del cliente.
+
 ## Qué hace
 
 - **Escribe los ángulos y los textos.** Claude lee la ficha del cliente y su kit de marca y reparte de 14 a 18 ideas entre 10 ángulos: dolor, precio y oferta, prueba social, objeción, urgencia honesta, antes y después (de rutina, nunca de cuerpo), testimonio, comparativa, cómo funciona y preguntas frecuentes. Para cada una, el texto de la imagen y el del anuncio (titular, texto principal, descripción y botón).
-- **Monta las piezas con la marca del cliente.** 14 composiciones distintas (tipográfica, foto con franja, arco, testimonio, precio, beneficios, antes y después, pregunta, comparativa, pasos, preguntas frecuentes, horarios, dato y carrusel), con sus colores, sus letras y su logo. Cada una se adapta sola a 1080×1080, 1080×1350, 1080×1920 y carrusel de 5 láminas, y encoge el texto si no cabe.
+- **Monta las piezas con la marca del cliente.** 14 composiciones distintas (titular grande, foto con franja, foto a sangre con bloque, opinión con foto, precio, beneficios, antes y después, pregunta, comparativa, pasos, preguntas frecuentes, horarios, dato y carrusel), con sus fotos, sus colores, sus letras, su logo y su estilo. Cada una se adapta sola a 1080×1080, 1080×1350, 1080×1920 y carrusel de 5 láminas, y encoge el texto si no cabe.
 - **Hace los PNG.** Con el Chrome del ordenador, sin ventanas. Si no hay Chrome, desde la galería con un botón («Descargar PNG» baja un ZIP ordenado por formato).
-- **Revisa antes de entregar.** Un programa comprueba más de 900 cosas por lote: largos de Meta, contraste de cada fondo, promesas de salud o de peso, preguntas sobre rasgos personales («¿Te duele…?»), palabras que la marca no usa, precios que no están en la ficha, texto que no cabe y lo que tapan el nombre y el botón en las historias. Después Claude mira cada pieza (que se entienda en 2 segundos, faltas, coherencia, voz de la marca) y apunta cada corrección con el antes, el después y el motivo.
+- **Revisa antes de entregar.** Un programa comprueba más de 1.000 cosas por lote, midiendo cada pieza renderizada: **una sola llamada a la acción**, **como mucho 20 palabras o el 20 % de la imagen**, **ninguna letra por debajo de 30 px** (11 px en el móvil), el contraste del botón (4,5 : 1 el texto, 3 : 1 contra el fondo), largos de Meta, contraste de cada fondo, promesas de salud o de peso, preguntas sobre rasgos personales («¿Te duele…?»), palabras que la marca no usa, precios que no están en la ficha, texto que no cabe y lo que tapan el nombre y el botón en las historias. Después Claude mira cada pieza (que se entienda en 2 segundos, faltas, coherencia, voz de la marca) y apunta cada corrección con el antes, el después y el motivo.
 - **Deja el CSV para Meta.** `textos-del-anuncio.csv`, una fila por anuncio, con las columnas de la importación masiva de Meta Ads, el botón ya traducido (Reservar → `BOOK_TRAVEL`), el enlace con UTM por anuncio y el nombre de cada PNG.
 - **Te lo enseña en una galería.** Filtros por formato y ángulo, vista ampliada, vista en el móvil (feed e historia, con las zonas que tapa Instagram), tabla de textos y la revisión. Es un archivo que se abre con doble clic y se puede mandar al cliente.
 - **Trabaja de noche.** Con una tarea programada en la app de Claude, el domingo por la noche deja el lote hecho; el lunes por la mañana una persona lo revisa y lo entrega.
@@ -26,7 +30,7 @@ Lote de ejemplo: 30 creativos, 38 PNG, en un ordenador de 4 núcleos con Linux.
 | PNG con Playwright (el de la nube) | 1,2 a 2,0 s el lote entero |
 | PNG con Chrome sin ventana (lo que usa un Mac con Chrome) | 7,7 a 8,7 s |
 | PNG desde la galería («Descargar PNG», en el navegador) | 3,7 s, ZIP con los 38 PNG y el CSV |
-| Revisión automática | menos de 0,1 s (931 comprobaciones) |
+| Revisión automática | menos de 0,1 s (1.053 comprobaciones) |
 
 Lo que de verdad lleva tiempo es la revisión de una persona: unos 10 o 15 minutos por lote. En un Mac los tiempos de Chrome serán parecidos; la galería enseña los de cada lote, medidos en ese ordenador.
 
@@ -39,7 +43,7 @@ Lo que de verdad lleva tiempo es la revisión de una persona: unos 10 o 15 minut
 | `DEMO.html` | La demo: el lote de ejemplo entero, con doble clic y sin internet. |
 | `clientes/<cliente>/cliente.md` | **La ficha del cliente**: negocio, precios, la oferta de este lote, datos que se pueden decir, testimonios y reglas. |
 | `clientes/<cliente>/kit/` | Su kit de marca tal cual sale del sistema «Kit de marca IA» (colores, letras, logo y voz). Si no lo tiene, un `kit.json` sencillo. |
-| `clientes/<cliente>/fotos/` | Sus fotos, si las tiene. Si no, las piezas usan huecos de foto con las formas de la marca. |
+| `clientes/<cliente>/fotos/` | Sus fotos (con permiso de quien sale). Sin fotos, las piezas salen con un campo de color y el grafismo de su marca. Las del ejemplo están explicadas en `CREDITOS.md`. |
 | `clientes/<cliente>/lotes/AAAA-MM-DD/` | Cada lote: `lote.json`, los PNG por formato, `textos-del-anuncio.csv`, `galeria.html` y `revision.json`. |
 | `perfiles/` | Puntos de partida por sector: estudio deportivo, restaurante o cafetería, tienda, servicios locales, academia y genérico. |
 | `.claude/skills/` | Las habilidades: `empezar` (la puesta en marcha), `angulos-y-textos`, `generar-lote`, `revisar-lote` y `adaptar-negocio`. |
@@ -47,7 +51,7 @@ Lo que de verdad lleva tiempo es la revisión de una persona: unos 10 o 15 minut
 | `plantillas/plantillas.js` | Las 14 composiciones. Las mismas para la galería, la demo y los PNG. |
 | `plantillas/piezas.css`, `temas.json` | El estilo de las piezas y los 5 fondos (claro, lino, primario, secundario, oscuro), que eligen solos el color de texto con más contraste. |
 | `plantillas/galeria.*` | La galería del lote. |
-| `plantillas/fuentes/` | Fraunces, DM Sans, Instrument Sans y Geist, con licencia libre (`LICENCIAS.txt`). |
+| `plantillas/fuentes/` | Geist (la galería) y DM Sans e Instrument Sans de respaldo, con licencia libre (`LICENCIAS.txt`). Las fuentes de cada cliente vienen en su kit o se descargan de Google Fonts la primera vez. |
 | `herramientas/generar_lote.py` | Monta la galería, hace los PNG, el CSV y la revisión, y mide cuánto tarda. |
 | `herramientas/render.cjs` | Hace los PNG con Playwright, si está instalado (el más rápido). |
 | `herramientas/revisar_lote.py` | La revisión automática del lote. |
@@ -63,7 +67,7 @@ En la app de Claude (Code), pide «Clona https://github.com/cuentas-Ailink/fabri
 
 ## Con el Kit de marca IA
 
-Si el cliente pasó antes por el sistema «Kit de marca IA», copia su carpeta `kit/` dentro de `clientes/<cliente>/` y ya está: la fábrica usa sus colores (por su papel: fondo, superficie, primario, profundo, acento), sus letras con sus ajustes, su logo horizontal y su avatar, su lema y su voz (las palabras que no usa entran en la revisión). El cliente de ejemplo lleva el kit que genera ese sistema para el mismo estudio.
+Si el cliente pasó antes por el sistema «Kit de marca IA», copia su carpeta `kit/` dentro de `clientes/<cliente>/` y ya está: la fábrica usa sus colores (por su papel: fondo, superficie, primario, profundo, acento), sus letras con sus archivos y ajustes, su `estilo` (formato kit-de-marca/2), sus fotos con su encuadre, su logo horizontal, su símbolo y su avatar, su lema y su voz (las palabras que no usa entran en la revisión). El cliente de ejemplo lleva el kit que genera ese sistema para el mismo estudio.
 
 ## Con Claude Design
 
@@ -73,7 +77,7 @@ También se puede hacer un lote en Claude Design: se crea un sistema de diseño 
 
 - **Nada inventado.** Los precios salen de la ficha del cliente y la revisión no deja pasar uno que no esté. En el ejemplo, las reseñas, los testimonios, las plazas y la oferta del bono de inicio son de ejemplo y lo dicen; con un cliente real, se usan sus datos y testimonios reales con permiso.
 - **Reglas de Meta.** Meta rechaza o limita anuncios que prometen resultados de salud o de peso, que señalan rasgos personales de quien los lee o que comparan cuerpos. La revisión los busca, pero la última palabra es de una persona.
-- **Fotos.** La fábrica no genera fotos con IA ni usa bancos de imágenes. Usa las fotos del cliente (suyas o con licencia) o huecos de foto dibujados con las formas de la marca.
+- **Fotos.** La fábrica no genera fotos con IA ni usa bancos de imágenes. Usa las fotos del cliente (suyas, con permiso de quien sale). Si no tiene, un campo de color con el grafismo de su marca, nunca dibujos de línea. Las fotos del ejemplo ficticio las generó el equipo con permiso, solo para la demo (`clientes/nucleo-pilates/fotos/CREDITOS.md`).
 - **El CSV** lleva los nombres de columna de la importación masiva de Meta Ads (Ad Name, Title, Body, Link Description, Call to Action…). Si la cuenta pide otros, se copian los textos desde «Textos del anuncio» en la galería.
 - **No publica.** Deja el lote listo; lo sube una persona en el Administrador de anuncios.
 
@@ -86,6 +90,6 @@ También se puede hacer un lote en Claude Design: se crea un sistema de diseño 
 ## Lo que no hace (todavía)
 
 - Vídeo: los reels salen como imagen fija 1080×1920.
-- Generar fotos: usa las del cliente o los huecos de la marca.
+- Generar fotos: usa las del cliente o, si no tiene, el color y el grafismo de su marca.
 - Publicar en Meta o medir los resultados de cada anuncio.
 - Leer el kit de marca de un PDF: hace falta el `kit.json` del sistema «Kit de marca IA» o los colores, letras y logo a mano.

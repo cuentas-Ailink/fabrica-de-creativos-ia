@@ -27,5 +27,6 @@
 ## Botones habituales
 Reservar · Pedir ahora · Ver menú · Llamar.
 
-## Formas para los huecos de foto
-arcos, ventana, esfera.
+## Fotos que pedir al cliente
+La barra con alguien trabajando, el plato o la taza recién servidos desde arriba, las manos haciendo, el local lleno a su hora, la fachada. Grafismo que suele encajar: patron (azulejo, mantel) o bandas (toldo).
+Sin fotos, las piezas salen con un campo de color y el grafismo del kit (nunca dibujos de línea ni fotos de banco).

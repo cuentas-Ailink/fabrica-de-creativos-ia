@@ -61,5 +61,6 @@ La voz está en `kit/kit.json` → «voz». En resumen:
 - Urgencia solo con datos reales (plazas de verdad, con fecha). Nada de «¡¡últimas plazas!!».
 
 ## Fotos
-- Ahora mismo no hay fotos del estudio en `fotos/`: las piezas usan huecos de foto con las formas de la marca.
-- Cuando el cliente mande fotos (luz natural, madera y cal, cuerpos reales en movimiento, sin caras si no hay permiso), se dejan en `fotos/` y se citan en el lote por su nombre.
+- Hay 10 fotos del estudio en `fotos/`, apuntadas en `kit/kit.json → fotos` con su id: `sala`, `grupo`, `correccion`, `correccion_2`, `espalda_sana`, `manos`, `muelles`, `detalle`, `fachada` y `recepcion`. En el lote se citan por el id (`"foto": "grupo"`).
+- **Son fotos de ejemplo** (negocio ficticio), generadas por el equipo con permiso para esta demo: ver `fotos/CREDITOS.md`. Con un cliente real se usan sus fotos, con permiso de quien sale.
+- Luz natural, madera y cal, cuerpos reales en movimiento. Nada de fotos de banco.

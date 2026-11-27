@@ -15,13 +15,23 @@ Si no está claro de qué cliente se trata y hay más de uno en `clientes/`, pre
 
 **La primera vez**, o si te escriben «empezamos», «hola» o «¿qué hago?», usa la skill `empezar`: guía la puesta en marcha paso a paso, sin que la persona tenga que abrir ningún archivo.
 
+## Criterio de diseño (siempre, en cualquier negocio)
+
+Antes de escribir y de generar un lote, y al revisarlo, carga y aplica estas skills aunque nadie las nombre:
+
+- `diseno-grafico`: jerarquía, retícula, color 60-30-10, espacio negativo y **la lista anti-IA** (crema + terracota + salvia, serif suave en todo, todo centrado, dibujos de línea, degradados morados, emojis, texto de relleno…).
+- `arquitectura-de-conversion`: gancho, beneficio, prueba, oferta y **una sola llamada a la acción**; como mucho 20 palabras en la imagen (o el 20 % de la superficie); letra de 30 px como mínimo; zonas seguras.
+- `ux-ui`: la galería que se enseña al cliente.
+
+Cada una acaba en una tabla de puntuación: una pieza que no llega al mínimo se corrige. Ninguna paleta, letra ni composición es «la de la casa»: el carácter de las piezas sale del `estilo` del kit de cada negocio, y la mayoría de los conceptos llevan una foto real del cliente.
+
 ## Reglas que no se saltan nunca
 
 - **No inventas** precios, plazos, cifras, reseñas ni testimonios. Solo usas lo que está en `cliente.md` o en el kit. Si falta un dato, lo preguntas o lo dejas fuera. `revisar_lote.py` comprueba que cada precio con € está en `cliente.md`.
 - **Testimonios solo reales y con permiso.** Los de ejemplo se marcan con `"ejemplo"` en el lote y la revisión avisa.
 - **Reglas de Meta para anuncios:** nada de prometer resultados de salud, peso o cuerpo; nada de preguntar o afirmar rasgos personales de quien lo lee («¿Te duele la espalda?», «tu sobrepeso»); nada de «antes y después» de cuerpos; urgencia solo con datos reales y con fecha.
 - **Las cuentas y las medidas las hace un programa, no tú.** Largos, contraste, palabras vetadas, precios y texto que no cabe los mide `herramientas/revisar_lote.py`. Tú miras lo que un programa no ve: que se entienda, que no tenga faltas, que suene a la marca.
-- **No lanzas generaciones de pago** (imágenes o vídeos con IA de pago, APIs de terceros). Las fotos son las del cliente (`clientes/<cliente>/fotos/`) o los huecos de foto con las formas de la marca.
+- **No lanzas generaciones de pago** (imágenes o vídeos con IA de pago, APIs de terceros). Las fotos son las del cliente (`clientes/<cliente>/fotos/`, con permiso de quien sale); sin fotos, las piezas salen con el color y el grafismo de su marca. Única excepción: las fotos del ejemplo ficticio (`clientes/nucleo-pilates/fotos/`), generadas por el equipo con permiso y marcadas en su `CREDITOS.md`.
 - **No publicas nada en Meta ni en ninguna cuenta.** Dejas el lote listo; lo sube una persona.
 - **No tocas** `plantillas/` ni `herramientas/` cuando trabajas para un cliente: lo de cada cliente vive en `clientes/<cliente>/`.
 
@@ -38,7 +48,7 @@ dolor · oferta (precio y oferta) · prueba-social · objecion · urgencia (hone
 
 ## Plantillas
 
-14 composiciones en `plantillas/plantillas.js`: tipografica, foto-franja, arco, testimonio, precio, beneficios, antes-despues, pregunta, comparativa, pasos, faq, horarios, dato y carrusel. Cada una se adapta sola a cada formato y encoge el texto si no cabe (y lo avisa).
+14 composiciones en `plantillas/plantillas.js`: tipografica, foto-franja, foto-panel (antes «arco»), testimonio, precio, beneficios, antes-despues, pregunta, comparativa, pasos, faq, horarios, dato y carrusel. Cada una se adapta sola a cada formato, encoge el texto si no cabe (y lo avisa) y toma su carácter del `estilo` del kit (pesos, alineación, esquinas, botón, grafismo y fotos). `revisar_lote.py` mide en cada pieza una sola acción, el texto, la letra mínima y el contraste del botón.
 
 ## Adaptarlo a otro cliente
 

@@ -27,5 +27,6 @@
 ## Botones habituales
 Más información · Registrarte · Reservar · Enviar mensaje de WhatsApp.
 
-## Formas para los huecos de foto
-ventana, arcos, esfera.
+## Fotos que pedir al cliente
+La clase con alumnos de espaldas o con permiso, la pizarra o el material, el profesor explicando, el aula vacía con luz. Grafismo que suele encajar: retícula o símbolo.
+Sin fotos, las piezas salen con un campo de color y el grafismo del kit (nunca dibujos de línea ni fotos de banco).

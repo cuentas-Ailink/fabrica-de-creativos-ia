@@ -5,6 +5,8 @@ description: Genera el lote completo de creativos de un cliente (galería, PNG p
 
 # Generar el lote
 
+Antes de generar, y al mirar el resultado, aplica las skills `diseno-grafico`, `arquitectura-de-conversion` y `ux-ui` (esta, para la galería que se enseña al cliente), aunque nadie las nombre.
+
 1. **Cliente.** Si hay más de uno en `clientes/` y no lo han dicho, pregunta cuál (con botones).
 2. **Textos.** Si no hay `lote.json` con fecha de hoy, usa antes la skill `angulos-y-textos`.
 3. **Generar.** Ejecuta:

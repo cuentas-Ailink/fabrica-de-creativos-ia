@@ -12,8 +12,10 @@
 
   function fuentesListas() {
     var fams = [kit.fuentes.titulares, kit.fuentes.texto];
+    var pt = (kit.estilo && kit.estilo.titulares && kit.estilo.titulares.peso) || 700;
     var cargas = fams.map(function (f) { return document.fonts.load('400 40px ' + f).catch(function () {}); });
-    cargas.push(document.fonts.load('500 40px ' + kit.fuentes.texto).catch(function () {}));
+    cargas.push(document.fonts.load(pt + ' 40px ' + kit.fuentes.titulares).catch(function () {}));
+    cargas.push(document.fonts.load('600 40px ' + kit.fuentes.texto).catch(function () {}));
     return Promise.all(cargas).then(function () { return document.fonts.ready; });
   }
 
@@ -25,14 +27,15 @@
     var el = F.crear(c, f, +l || 0);
     solo.appendChild(el);
     var aj = F.ajustar(el);
-    return { ajustes: aj, zona: F.zonasHistoria(el) };
+    return { ajustes: aj, zona: F.zonasHistoria(el), medida: F.medir(el) };
   }
   function medirTodo() {
     var out = {}, taller = $('#taller');
     F.piezas(lote).forEach(function (p) {
       var el = F.crear(p.creativo, p.formato, p.lamina);
       taller.appendChild(el);
-      out[p.creativo.id + '|' + p.formato + '|' + p.lamina] = { ajustes: F.ajustar(el), zona: F.zonasHistoria(el) };
+      var aj = F.ajustar(el);
+      out[p.creativo.id + '|' + p.formato + '|' + p.lamina] = { ajustes: aj, zona: F.zonasHistoria(el), medida: F.medir(el) };
       taller.removeChild(el);
     });
     return out;

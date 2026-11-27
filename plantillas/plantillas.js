@@ -1,5 +1,7 @@
 /* Fábrica de creativos · las plantillas.
-   Cada plantilla es una composición distinta que se adapta a cada formato.
+   Cada plantilla es una composición distinta que se adapta a cada formato y al «estilo» del kit de marca
+   (pesos, alineación, esquinas, botón, grafismo y tratamiento de foto): así las piezas de una barbería no se
+   parecen a las de un estudio de pilates aunque usen la misma plantilla.
    Lo usan la galería, la demo y el render a PNG (el mismo código en los tres sitios).
    Uso: Fabrica.preparar(datos) y después Fabrica.crear(creativo, formato, lamina) → elemento. */
 (function () {
@@ -25,13 +27,17 @@
     'faq': 'Preguntas frecuentes'
   };
 
-  var D = { kit: null, temas: null, fotos: {}, grano: '', logo: '' };
+  // Medidas de arquitectura-de-conversion (las mismas que mira revisar_lote.py).
+  var REGLAS = { texto_min_px: 30, palabras: 20, area: 0.20, zona_arriba: 250, zona_abajo: 340 };
+
+  var D = { kit: null, temas: null, fotos: {}, focos: {}, alts: {}, logo: '', simbolo: '' };
+  var UID = 0;
 
   /* ---------- utilidades ---------- */
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  // *palabra* → color de acento (nunca cursiva). Salto de línea con \n.
+  // *palabra* → color de marca (nunca cursiva). Salto de línea con \n.
   function t(s) { return esc(s).replace(/\*([^*]+)\*/g, '<span class="m">$1</span>').replace(/\n/g, '<br>'); }
   function hex(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function mezcla(a, b, k) {
@@ -43,163 +49,179 @@
     if (Array.isArray(v)) return mezcla(c[v[0]], c[v[1]], v[2]);
     return c[v];
   }
-  function lum(h) { return hex(h).map(function (x) { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }).reduce(function (s, x, i) { return s + x * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+  function lumRGB(x) { return x.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (s, v, i) { return s + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+  function lum(h) { return lumRGB(hex(h)); }
   function contraste(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
-  function mejor(fondo, roles) { var c = D.kit.colores; return roles.map(function (r) { return c[r]; }).sort(function (a, b) { return contraste(b, fondo) - contraste(a, fondo); })[0]; }
+  function mejor(fondo, roles) { var c = D.kit.colores; return roles.map(function (r) { return c[r]; }).filter(Boolean).sort(function (a, b) { return contraste(b, fondo) - contraste(a, fondo); })[0]; }
+  function elige(fondo, cand, minimo, distinto) {
+    var c = D.kit.colores, ok = cand.filter(function (k) { return c[k] && c[k] !== distinto && contraste(c[k], fondo) >= minimo; });
+    return ok.length ? c[ok[0]] : mejor(fondo, cand);
+  }
   // Mismas reglas que revisar_lote.py: el texto siempre elige el color que más contraste da.
   function tema(nombre) {
-    var r = D.temas[nombre] || D.temas.claro, c = D.kit.colores, o = {};
+    var r = D.temas[nombre] || D.temas.claro, o = {};
     o.bg = color(r.bg);
     o.tx = r.tx === 'auto' ? mejor(o.bg, ['claro', 'texto']) : color(r.tx);
     o.sub = Array.isArray(r.sub) && r.sub[0] === 'auto' ? mezcla(o.tx, o.bg, r.sub[1]) : color(r.sub);
-    if (Array.isArray(r.ac) && r.ac[0] === 'elige') {
-      var cand = r.ac.slice(1), ok = cand.filter(function (k) { return contraste(c[k], o.bg) >= 3; });
-      o.ac = ok.length ? c[ok[0]] : mejor(o.bg, cand);
-    } else o.ac = color(r.ac);
+    o.ac = Array.isArray(r.ac) && r.ac[0] === 'elige' ? elige(o.bg, r.ac.slice(1), 3) : color(r.ac);
     o.sac = r.sac === 'auto' ? mejor(o.ac, ['claro', 'texto']) : color(r.sac);
+    o.mk = Array.isArray(r.mk) && r.mk[0] === 'elige' ? elige(o.bg, r.mk.slice(1), 3, o.ac) : o.tx;
     o.ln = Array.isArray(r.ln) && r.ln[0] === 'auto' ? mezcla(o.tx, o.bg, r.ln[1]) : color(r.ln);
     o.sf = color(r.sf);
     return o;
   }
+  function E() { return D.kit.estilo; }
 
   var I = {
-    flecha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.4l3 3 6-6.4"/></svg>',
-    mas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 7.5v9M7.5 12h9"/></svg>',
-    si: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-    no: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+    flecha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
+    si: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    no: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><path d="M6 12h12"/></svg>',
     estrella: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.4l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>'
   };
-  function estrellas(n) { var s = ''; for (var i = 0; i < (n || 5); i++) s += I.estrella; return '<div class="estrellas">' + s + '</div>'; }
+  function estrellas(n) { if (!n) return ''; var s = ''; for (var i = 0; i < n; i++) s += I.estrella; return '<div class="estrellas">' + s + '</div>'; }
   function logo() { return '<div class="logo">' + D.logo + '</div>'; }
-  function cta(texto, linea) {
+  // La única llamada a la acción de la pieza (data-cta: la cuenta la revisión).
+  function cta(texto) {
     if (!texto) return '';
-    return '<span class="' + (linea ? 'cta-linea' : 'cta') + '" data-campo="cta">' + esc(texto) + I.flecha + '</span>';
+    return '<span class="cta" data-cta="1" data-campo="cta"><span>' + esc(texto) + '</span>' + (E().boton === 'subrayado' ? '' : I.flecha) + '</span>';
   }
   function fit(etiqueta, clase, campo, max, html, min) {
+    /* ¿ y ¡ bajan de la línea: con interlineados muy cerrados chocan con la línea de abajo */
+    if (/[¿¡]/.test(html)) clase += ' signos';
     return '<' + etiqueta + ' class="' + clase + '" data-campo="' + campo + '" data-fit="' + max + '"' + (min ? ' data-min="' + min + '"' : '') + '>' + html + '</' + etiqueta + '>';
   }
+  function fijo(etiqueta, clase, campo, html) { return '<' + etiqueta + ' class="' + clase + '" data-campo="' + campo + '">' + html + '</' + etiqueta + '>'; }
+  function ante(d) { return d.antetitulo ? '<p class="ante" data-campo="antetitulo">' + esc(d.antetitulo) + '</p>' : ''; }
+  function sub(d, campo) { campo = campo || 'subtitulo'; return d[campo] ? '<p class="sub" data-campo="' + campo + '">' + t(d[campo]) + '</p>' : ''; }
 
-  /* ---------- huecos de foto: foto real del cliente o ilustración con la marca ---------- */
-  function motivo(nombre) {
-    var c = D.kit.colores, tx = c.texto, cl = c.claro, sf = c.superficie, fo = c.fondo, pr = c.primario, se = c.secundario, ac = c.acento;
-    var a = '<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">';
-    switch (nombre) {
-      case 'reformer':
-        return a + '<rect width="1000" height="1000" fill="' + sf + '"/>' +
-          '<path d="M560 520V250a150 150 0 0 1 300 0v270z" fill="' + cl + '" opacity=".75"/>' +
-          '<path d="M560 520L420 1000h560L860 520z" fill="' + cl + '" opacity=".28"/>' +
-          '<rect y="700" width="1000" height="300" fill="' + mezcla(sf, tx, .9) + '"/>' +
-          '<ellipse cx="500" cy="712" rx="420" ry="16" fill="' + tx + '" opacity=".14"/>' +
-          '<g fill="none" stroke="' + tx + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' +
-          '<rect x="110" y="590" width="780" height="34" rx="17"/>' +
-          '<path d="M150 624v76M850 624v76M500 624v76"/>' +
-          '<rect x="340" y="546" width="250" height="44" rx="10" fill="' + cl + '"/>' +
-          '<path d="M350 546c-4-30 6-48 34-52h34"/><path d="M560 546v-52M590 546v-52"/>' +
-          '<path d="M190 590L232 410"/><path d="M200 410h64"/>' +
-          '<path d="M232 604l12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12"/>' +
-          '<path d="M860 590V400M860 420L600 512M860 440L612 520"/></g>' +
-          '<circle cx="232" cy="410" r="13" fill="' + pr + '"/></svg>';
-      case 'esfera':
-        return a + '<rect width="1000" height="1000" fill="' + ac + '"/>' +
-          '<rect y="690" width="1000" height="310" fill="' + mezcla(ac, tx, .86) + '"/>' +
-          '<ellipse cx="520" cy="704" rx="250" ry="22" fill="' + tx + '" opacity=".18"/>' +
-          '<circle cx="520" cy="470" r="236" fill="' + pr + '"/>' +
-          '<path d="M300 420c120 60 320 60 440 0" fill="none" stroke="' + cl + '" stroke-width="4" opacity=".55"/>' +
-          '<circle cx="806" cy="642" r="52" fill="' + se + '"/>' +
-          '<circle cx="180" cy="260" r="90" fill="none" stroke="' + tx + '" stroke-width="4" opacity=".5"/></svg>';
-      case 'ondas':
-        var o = ''; for (var i = 0; i < 8; i++) { var r = 90 + i * 62; o += '<path d="M' + (500 - r) + ' 1000V' + (980 - r * .2) + 'a' + r + ' ' + r + ' 0 0 1 ' + (2 * r) + ' 0V1000" fill="none" stroke="' + cl + '" stroke-width="4" opacity="' + (0.9 - i * 0.09).toFixed(2) + '"/>'; }
-        return a + '<rect width="1000" height="1000" fill="' + se + '"/>' + o +
-          '<circle cx="500" cy="300" r="70" fill="' + ac + '"/></svg>';
-      case 'ventana':
-        return a + '<rect width="1000" height="1000" fill="' + fo + '"/>' +
-          '<path d="M310 640V300a190 190 0 0 1 380 0v340z" fill="' + cl + '"/>' +
-          '<path d="M310 640L120 1000h840L690 640z" fill="' + cl + '" opacity=".55"/>' +
-          '<g stroke="' + tx + '" stroke-width="4" fill="none" opacity=".75"><path d="M310 640V300a190 190 0 0 1 380 0v340z"/><path d="M500 110v530M310 420h380"/></g>' +
-          '<rect y="640" width="1000" height="6" fill="' + tx + '" opacity=".35"/>' +
-          '<path d="M210 640c-10-90 10-160 60-220M230 520c-40-30-80-30-110-10M250 470c30-40 70-50 110-40" fill="none" stroke="' + se + '" stroke-width="6" stroke-linecap="round"/>' +
-          '<rect x="180" y="600" width="90" height="70" rx="8" fill="' + pr + '"/></svg>';
-      case 'arcos':
-      default:
-        return a + '<rect width="1000" height="1000" fill="' + sf + '"/>' +
-          '<path d="M180 1000V470a320 320 0 0 1 640 0v530z" fill="' + fo + '"/>' +
-          '<path d="M290 1000V520a210 210 0 0 1 420 0v480z" fill="' + cl + '"/>' +
-          '<circle cx="500" cy="560" r="120" fill="' + pr + '"/>' +
-          '<rect y="800" width="1000" height="200" fill="' + mezcla(sf, tx, .9) + '"/>' +
-          '<path d="M180 470a320 320 0 0 1 640 0" fill="none" stroke="' + tx + '" stroke-width="4" opacity=".4"/></svg>';
+  /* ---------- grafismo de la marca (sale del kit: plazas, patron, reticula, bandas, simbolo o ninguno) ---------- */
+  function barras(n, llenas, w, h, gap) {
+    var bw = (w - gap * (n - 1)) / n, s = '';
+    for (var i = 0; i < n; i++) {
+      var x = (i * (bw + gap)).toFixed(1);
+      s += i < llenas ? '<rect x="' + x + '" y="0" width="' + bw.toFixed(1) + '" height="' + h + '" fill="currentColor"/>'
+        : '<rect x="' + (+x + 2) + '" y="2" width="' + (bw - 4).toFixed(1) + '" height="' + (h - 4) + '" fill="none" stroke="currentColor" stroke-width="4"/>';
     }
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '">' + s + '</svg>';
   }
-  function hueco(cre, clase, estilo) {
-    var dentro;
-    var f = cre.foto && D.fotos[cre.foto];
-    if (f) dentro = '<img alt="" src="' + f + '">';
-    else dentro = motivo(cre.motivo || 'arcos');
-    return '<div class="' + (clase || 'foto') + '"' + (estilo ? ' style="' + estilo + '"' : '') + '>' + dentro +
-      (D.grano ? '<div class="grano" style="background-image:url(' + D.grano + ')"></div>' : '') + '</div>';
+  function patron(tipo, tam) {
+    var id = 'gp' + (++UID), p;
+    if (tipo === 'patron') p = '<path d="M0 0h' + tam / 2 + 'v' + tam / 2 + 'H0z" fill="currentColor"/><path d="M' + tam + ' ' + tam / 2 + 'a' + tam / 2 + ' ' + tam / 2 + ' 0 0 0-' + tam / 2 + ' ' + tam / 2 + 'h' + tam / 2 + 'z" fill="currentColor"/>';
+    else if (tipo === 'reticula') p = '<path d="M0 .75H' + tam + 'M.75 0V' + tam + '" stroke="currentColor" stroke-width="1.5" fill="none"/>';
+    else p = '<rect width="' + tam + '" height="' + tam / 2 + '" fill="currentColor"/>';
+    return '<defs><pattern id="' + id + '" width="' + tam + '" height="' + tam + '" patternUnits="userSpaceOnUse">' + p + '</pattern></defs><rect width="100%" height="100%" fill="url(#' + id + ')"/>';
+  }
+  // Pequeña firma junto al logo (plazas o símbolo).
+  function firma() {
+    var g = E().grafismo;
+    if (g === 'plazas') return '<span class="firma">' + barras(5, 5, 118, 46, 8) + '</span>';
+    return '';
+  }
+  // Capa de grafismo para las piezas de texto sobre color.
+  function capa() {
+    var g = E().grafismo;
+    if (g === 'patron') return '<svg class="gr gr-banda" preserveAspectRatio="none">' + patron('patron', 72) + '</svg>';
+    if (g === 'bandas') return '<svg class="gr gr-banda" preserveAspectRatio="none">' + patron('bandas', 24) + '</svg>';
+    if (g === 'reticula') return '<svg class="gr gr-reticula">' + patron('reticula', 90) + '</svg>';
+    if (g === 'simbolo' && D.simbolo) return '<div class="gr gr-simbolo">' + D.simbolo + '</div>';
+    return '';
+  }
+  function cabecera(d) { return '<div class="fila cab">' + logo() + firma() + '</div>' + ante(d); }
+
+  /* ---------- fotos: las del cliente; si no hay, un campo de color con el grafismo (nunca dibujos de línea) ---------- */
+  function campo() {
+    var g = E().grafismo, s = '';
+    if (g === 'plazas') {
+      for (var i = 0; i < 5; i++) s += i < 4 ? '<rect x="' + (70 + i * 176) + '" y="380" width="150" height="700" fill="currentColor"/>'
+        : '<rect x="' + (74 + i * 176) + '" y="384" width="142" height="700" fill="none" stroke="currentColor" stroke-width="8"/>';
+      s = '<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMax slice">' + s + '</svg>';
+    } else if (g === 'patron' || g === 'bandas' || g === 'reticula') {
+      s = '<svg class="campo-p" preserveAspectRatio="none">' + patron(g, g === 'patron' ? 160 : (g === 'bandas' ? 64 : 120)) + '</svg>';
+    } else if (g === 'simbolo' && D.simbolo) {
+      s = '<div class="campo-s">' + D.simbolo + '</div>';
+    }
+    return '<div class="campo">' + s + '</div>';
+  }
+  function hayFoto(cre, d) { var id = (d && d.foto) || cre.foto; return !!(id && D.fotos[id]); }
+  function foto(cre, d, clase) {
+    var id = (d && d.foto) || cre.foto, src = id && D.fotos[id], dentro;
+    if (src) {
+      var fo = (d && d.foco) || cre.foco || D.focos[id] || [0.5, 0.5];   // el lote puede mover el encuadre de una foto
+      dentro = '<img alt="' + esc(D.alts[id] || '') + '" src="' + src + '" style="object-position:' + Math.round(fo[0] * 100) + '% ' + Math.round(fo[1] * 100) + '%">';
+    } else dentro = campo();
+    return '<div class="foto ' + (clase || '') + '">' + dentro + '</div>';
   }
 
   /* ---------- las composiciones ---------- */
   var P = {};
 
-  P['tipografica'] = function (d, f, tm) {
-    return '<svg class="deco anillo" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="49.6" stroke="' + tm.ln + '" stroke-width=".25"/><circle cx="50" cy="50" r="34" stroke="' + tm.ln + '" stroke-width=".25"/></svg>' +
-      '<div class="pad"><div class="fila">' + logo() + (d.antetitulo ? '<span class="ante" data-campo="antetitulo">' + esc(d.antetitulo) + '</span>' : '') + '</div>' +
-      '<div class="fitbox fin">' + fit('h1', 'serif tit', 'titular', f === 'historia' ? 190 : 168, t(d.titular)) + '</div>' +
-      '<div class="regla"></div><div class="fila base">' + (d.subtitulo ? '<p class="sub" data-campo="subtitulo">' + t(d.subtitulo) + '</p>' : '<span></span>') + cta(d.cta, true) + '</div></div>';
+  // Titular grande sobre el color de la marca. Para ganchos que se sostienen solos.
+  P['tipografica'] = function (d, f) {
+    return capa() + '<div class="pad">' + cabecera(d) +
+      '<div class="fitbox fin">' + fit('h1', 'tit', 'titular', { cuadrado: 150, vertical: 160, historia: 172 }[f], t(d.titular), 84) + '</div>' +
+      sub(d) + cta(d.cta) + '</div>';
   };
 
+  // Foto arriba, texto y acción debajo.
   P['foto-franja'] = function (d, f, tm, cre) {
-    return hueco(cre) + '<div class="sello">' + logo() + '</div>' +
-      '<div class="franja"><div class="fitbox fin">' + fit('h1', 'serif tit', 'titular', f === 'historia' ? 118 : 96, t(d.titular)) + '</div>' +
-      '<div class="fila" style="align-items:flex-end">' + (d.subtitulo ? '<p class="sub" data-campo="subtitulo" style="max-width:560px">' + t(d.subtitulo) + '</p>' : '<span></span>') + cta(d.cta) + '</div></div>';
+    return foto(cre, d, 'arriba') + '<div class="franja"><div class="fila cab">' + ante(d) + logo() + '</div>' +
+      '<div class="fitbox fin">' + fit('h1', 'tit', 'titular', { cuadrado: 92, vertical: 104, historia: 112 }[f], t(d.titular), 60) + '</div>' +
+      sub(d) + cta(d.cta) + '</div>';
   };
 
-  P['arco'] = function (d, f, tm, cre) {
-    var linea = f === 'cuadrado' ? 'left:64px;top:60px;bottom:-20px;width:470px' : (f === 'vertical' ? 'left:50%;transform:translateX(-50%);top:72px;height:660px;width:680px' : 'left:50%;transform:translateX(-50%);top:228px;height:804px;width:744px');
-    return '<div class="arco-linea" style="' + linea + '"></div>' + hueco(cre, 'arco') +
-      '<div class="pad">' + (f === 'cuadrado' ? logo() : '') + (d.antetitulo ? '<span class="ante" data-campo="antetitulo" style="margin-top:' + (f === 'cuadrado' ? '56px' : '0') + '">' + esc(d.antetitulo) + '</span>' : '') +
-      '<div class="fitbox ' + (f === 'cuadrado' ? 'medio' : 'ini') + '">' + fit('h1', 'serif tit', 'titular', f === 'cuadrado' ? 100 : 104, t(d.titular)) + '</div>' +
-      (d.subtitulo ? '<p class="sub" data-campo="subtitulo" style="margin-bottom:40px">' + t(d.subtitulo) + '</p>' : '') + cta(d.cta) +
-      (f !== 'cuadrado' ? '<div style="margin-top:56px">' + logo() + '</div>' : '') + '</div>';
+  // Foto a sangre con un bloque de color que lleva el titular y la acción.
+  P['foto-panel'] = function (d, f, tm, cre) {
+    return foto(cre, d, 'sangre') + '<div class="bloque">' + '<div class="fila cab">' + logo() + firma() + '</div>' +
+      '<div class="fitbox fin">' + fit('h1', 'tit', 'titular', { cuadrado: 88, vertical: 100, historia: 108 }[f], t(d.titular), 58) + '</div>' +
+      sub(d) + cta(d.cta) + '</div>';
+  };
+  P['arco'] = P['foto-panel'];   // nombre antiguo
+
+  // Opinión real (con permiso): la foto pone la cara del sitio, la cita va en grande.
+  P['testimonio'] = function (d, f, tm, cre) {
+    var conFoto = hayFoto(cre, d) || f !== 'cuadrado';
+    return (conFoto ? foto(cre, d, 'arriba') : capa()) + '<div class="' + (conFoto ? 'franja' : 'pad') + '">' +
+      (conFoto ? '' : cabecera({})) + estrellas(d.estrellas) +
+      '<div class="fitbox ' + (conFoto ? 'fin' : 'medio') + '">' + fit('p', 'tit cita', 'cita', { cuadrado: conFoto ? 60 : 84, vertical: 70, historia: 80 }[f], '«' + t(d.cita) + '»', 40) + '</div>' +
+      '<div class="autor"><span class="nombre" data-campo="nombre">' + esc(d.nombre) + '</span>' + (d.detalle ? '<span class="detalle" data-campo="detalle">' + esc(d.detalle) + '</span>' : '') + '</div>' +
+      cta(d.cta) + '</div>';
   };
 
-  P['testimonio'] = function (d, f) {
-    var ini = (d.nombre || '?').trim().charAt(0).toUpperCase();
-    return '<div class="comillas">«</div><div class="pad">' + estrellas(d.estrellas) +
-      '<div class="fitbox ini">' + fit('p', 'serif cita', 'cita', f === 'historia' ? 96 : 84, t(d.cita)) + '</div>' +
-      '<div class="fila"><div class="autor"><div class="inicial">' + esc(ini) + '</div><div><div class="nombre" data-campo="nombre">' + esc(d.nombre) + '</div><div class="detalle" data-campo="detalle">' + esc(d.detalle || '') + '</div></div></div>' + logo() + '</div></div>';
-  };
-
-  P['precio'] = function (d, f) {
-    var partes = String(d.precio).split(' ');
-    return '<div class="disco"></div><div class="pad">' + '<div class="fila">' + logo() + '</div>' +
-      '<p class="ante" data-campo="antetitulo" style="margin-top:' + (f === 'cuadrado' ? 36 : 56) + 'px">' + esc(d.antetitulo || '') + '</p>' +
-      fit('h2', 'serif producto', 'producto', 76, t(d.producto)).replace('data-fit', 'data-nofit') +
-      '<div class="fitbox medio">' + fit('div', 'precio', 'precio', f === 'historia' ? 560 : (f === 'vertical' ? 440 : 400), '<span class="n">' + esc(partes[0]) + '</span><span class="u">' + esc(d.unidad || '€') + '</span>', 180) + '</div>' +
+  // El precio, grande y sin letra pequeña escondida.
+  P['precio'] = function (d, f, tm, cre) {
+    var conFoto = hayFoto(cre, d), partes = String(d.precio).split(' ');
+    return (conFoto ? foto(cre, d, f === 'cuadrado' ? 'izquierda' : 'arriba') : capa()) +
+      '<div class="' + (conFoto ? 'franja' : 'pad') + '">' + (conFoto ? '<div class="fila cab">' + ante(d) + '</div>' : cabecera(d)) +
+      fijo('h2', 'tit producto', 'producto', t(d.producto)) +
+      '<div class="fitbox medio">' + fit('div', 'precio', 'precio', { cuadrado: conFoto ? 260 : 340, vertical: conFoto ? 300 : 400, historia: 420 }[f], '<span class="n">' + esc(partes[0]) + '</span><span class="u">' + esc(d.unidad || '€') + '</span>', 150) + '</div>' +
       (d.detalle ? '<p class="detalle" data-campo="detalle">' + t(d.detalle) + '</p>' : '') +
       (d.condiciones ? '<p class="cond" data-campo="condiciones">' + t(d.condiciones) + '</p>' : '') + cta(d.cta) + '</div>';
   };
 
-  P['beneficios'] = function (d, f) {
-    var items = (d.puntos || []).map(function (p) { return '<div class="item">' + I.check + '<span>' + t(p) + '</span></div>'; }).join('');
-    return '<div class="pad"><div class="fila">' + logo() + (d.antetitulo ? '<span class="ante" data-campo="antetitulo">' + esc(d.antetitulo) + '</span>' : '') + '</div>' +
-      '<div class="cab">' + fit('h1', 'serif tit', 'titular', f === 'historia' ? 120 : 104, t(d.titular)).replace('data-fit', 'data-nofit') + '</div>' +
-      '<div class="fitbox medio">' + fit('div', 'lista', 'puntos', f === 'historia' ? 52 : 40, items, 26) + '</div>' + cta(d.cta) + '</div>';
+  P['beneficios'] = function (d, f, tm, cre) {
+    var conFoto = hayFoto(cre, d) && f !== 'cuadrado';
+    var items = (d.puntos || []).map(function (p) { return '<div class="item"><i class="mk"></i><span>' + t(p) + '</span></div>'; }).join('');
+    return (conFoto ? foto(cre, d, 'arriba corta') : capa()) + '<div class="' + (conFoto ? 'franja larga' : 'pad') + '">' + (conFoto ? ante(d) : cabecera(d)) +
+      fijo('h1', 'tit', 'titular', t(d.titular)) +
+      '<div class="fitbox medio">' + fit('div', 'lista', 'puntos', f === 'historia' ? 46 : 40, items, 30) + '</div>' + cta(d.cta) + '</div>';
   };
 
+  // Antes y después de la rutina (nunca del cuerpo).
   P['antes-despues'] = function (d, f) {
     function lado(x, cl) {
       var l = (x.puntos || []).map(function (p) { return '<div>' + t(p) + '</div>'; }).join('');
-      return '<div class="mitad ' + cl + '"><div class="et">' + esc(x.etiqueta) + '</div><div class="h" data-campo="' + cl + '-titulo">' + t(x.titulo) + '</div>' +
-        '<div class="fitbox ini">' + fit('div', 'lis', cl + '-puntos', f === 'cuadrado' ? 34 : 42, l, 24) + '</div></div>';
+      return '<div class="mitad ' + cl + '"><div class="et">' + esc(x.etiqueta) + '</div>' + fijo('div', 'tit h', cl + '-titulo', t(x.titulo)) +
+        fijo('div', 'lis', cl + '-puntos', l) + '</div>';
     }
-    return lado(d.antes, 'a') + lado(d.despues, 'b') + '<div class="bisagra">' + I.flecha + '</div><div class="marca">' + logo() + '</div>';
+    return capa() + '<div class="pad">' + cabecera({}) + '<div class="dos">' + lado(d.antes, 'a') + lado(d.despues, 'b') + '</div>' + cta(d.cta) + '</div>';
   };
 
-  P['pregunta'] = function (d, f) {
-    return '<div class="interrogacion">?</div><div class="pad">' + logo() +
-      '<div class="fitbox fin">' + fit('h1', 'serif tit', 'pregunta', f === 'historia' ? 124 : 112, t(d.pregunta)) + '</div>' +
+  // La pregunta que se hace quien duda, y la respuesta corta.
+  P['pregunta'] = function (d, f, tm, cre) {
+    var conFoto = hayFoto(cre, d);
+    return (conFoto ? foto(cre, d, f === 'cuadrado' ? 'derecha' : 'arriba') : capa()) +
+      '<div class="' + (conFoto ? 'franja' : 'pad') + '">' + (conFoto ? '' : cabecera({})) +
+      '<div class="fitbox fin">' + fit('h1', 'tit', 'pregunta', { cuadrado: conFoto ? 84 : 116, vertical: 104, historia: 116 }[f], t(d.pregunta), 56) + '</div>' +
       '<p class="resp" data-campo="respuesta">' + t(d.respuesta) + '</p>' + cta(d.cta) + '</div>';
   };
 
@@ -207,84 +229,99 @@
     var c = d.columnas || ['Nosotros', 'Otros'];
     var filas = '<div class="fila-t cabecera"><div></div><div class="yo">' + esc(c[0]) + '</div><div class="otro">' + esc(c[1]) + '</div></div>' +
       (d.filas || []).map(function (r) {
-        return '<div class="fila-t"><div class="crit">' + t(r[0]) + '</div><div class="yo">' + I.si + t(r[1]) + '</div><div class="otro">' + I.no + t(r[2]) + '</div></div>';
+        return '<div class="fila-t"><div class="crit">' + t(r[0]) + '</div><div class="yo">' + I.si + '<span>' + t(r[1]) + '</span></div><div class="otro">' + I.no + '<span>' + t(r[2]) + '</span></div></div>';
       }).join('');
-    return '<div class="pad"><div class="fila">' + logo() + '</div><div class="cab">' + fit('h1', 'serif tit', 'titular', f === 'historia' ? 104 : 88, t(d.titular)).replace('data-fit', 'data-nofit') + '</div>' +
-      '<div class="fitbox medio">' + fit('div', 'tabla', 'filas', f === 'historia' ? 40 : 35, '<div class="columna"></div>' + filas, 22) + '</div>' +
-      (d.nota ? '<p class="sub" style="font-size:26px;margin-bottom:34px" data-campo="nota">' + t(d.nota) + '</p>' : '') + cta(d.cta) + '</div>';
-  };
-
-  P['pasos'] = function (d, f) {
-    var ps = (d.pasos || []).map(function (p, i) { return '<div class="paso"><div class="num">0' + (i + 1) + '</div><div><div class="pt">' + t(p.titulo) + '</div><div class="px">' + t(p.texto) + '</div></div></div>'; }).join('');
-    return '<div class="pad"><div class="fila">' + logo() + (d.antetitulo ? '<span class="ante" data-campo="antetitulo">' + esc(d.antetitulo) + '</span>' : '') + '</div>' +
-      '<div class="cab">' + fit('h1', 'serif tit', 'titular', f === 'historia' ? 112 : 96, t(d.titular)).replace('data-fit', 'data-nofit') + '</div>' +
-      '<div class="fitbox medio">' + fit('div', 'pasos', 'pasos', f === 'historia' ? 46 : 36, ps, 22) + '</div>' + cta(d.cta) + '</div>';
-  };
-
-  P['faq'] = function (d, f) {
-    var qs = (d.preguntas || []).map(function (q) { return '<div class="q"><div class="qp">' + I.mas + '<span>' + t(q.p) + '</span></div><div class="qr">' + t(q.r) + '</div></div>'; }).join('');
-    return '<div class="pad"><div class="fila">' + logo() + '</div><div class="cab">' + fit('h1', 'serif tit', 'titular', f === 'historia' ? 110 : 92, t(d.titular)).replace('data-fit', 'data-nofit') + '</div>' +
-      '<div class="fitbox medio">' + fit('div', 'qs', 'preguntas', f === 'historia' ? 44 : 36, qs, 22) + '</div>' + cta(d.cta) + '</div>';
-  };
-
-  P['horarios'] = function (d, f) {
-    var gs = (d.grupos || []).map(function (g) {
-      var p = '', tot = g.total || 6;
-      for (var i = 0; i < tot; i++) p += '<i class="' + (i < tot - g.quedan ? 'o' : 'l') + '"></i>';
-      return '<div class="slot"><div class="izq"><div class="dia">' + esc(g.dias) + ' · ' + esc(g.tipo) + '</div><div class="hora">' + esc(g.hora) + '</div></div>' +
-        '<div class="plazas"><span class="puntos">' + p + '</span><span>' + (g.quedan === 1 ? 'Queda 1' : 'Quedan ' + g.quedan) + '</span></div></div>';
-    }).join('');
-    return '<div class="pad"><div class="fila">' + logo() + (d.antetitulo ? '<span class="ante" data-campo="antetitulo">' + esc(d.antetitulo) + '</span>' : '') + '</div>' +
-      '<div class="cab">' + fit('h1', 'serif tit', 'titular', f === 'cuadrado' ? 88 : 100, t(d.titular)).replace('data-fit', 'data-nofit') + '</div>' +
-      '<div class="fitbox medio">' + fit('div', 'grid', 'grupos', f === 'historia' ? 44 : 34, gs, 20) + '</div>' +
+    return capa() + '<div class="pad">' + cabecera({}) + fijo('h1', 'tit', 'titular', t(d.titular)) +
+      '<div class="fitbox medio">' + fit('div', 'tabla', 'filas', { cuadrado: 38, vertical: 44, historia: 44 }[f], '<div class="columna"></div>' + filas, 30) + '</div>' +
       (d.nota ? '<p class="nota" data-campo="nota">' + t(d.nota) + '</p>' : '') + cta(d.cta) + '</div>';
   };
 
-  P['dato'] = function (d, f, tm) {
-    return '<svg class="deco anillos" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="49.7" stroke="' + tm.ln + '" stroke-width=".3"/><circle cx="50" cy="50" r="36" stroke="' + tm.ln + '" stroke-width=".3"/><circle cx="50" cy="50" r="22" stroke="' + tm.ln + '" stroke-width=".3"/></svg>' +
-      '<div class="pad"><div class="fila">' + logo() + (d.antetitulo ? '<span class="ante" data-campo="antetitulo">' + esc(d.antetitulo) + '</span>' : '') + '</div>' +
-      '<div class="fitbox fin"><div class="cifra" data-campo="cifra">' + esc(d.cifra) + (d.de ? '<span class="de">' + esc(d.de) + '</span>' : '') + '</div>' +
-      fit('h1', 'serif tit', 'titular', 70, t(d.titular)).replace('data-fit', 'data-nofit') + '</div>' +
-      (d.estrellas ? estrellas(d.estrellas) : '') + (d.texto ? '<p class="txt" data-campo="texto">' + t(d.texto) + '</p>' : '') + cta(d.cta) + '</div>';
+  P['pasos'] = function (d, f, tm, cre) {
+    var conFoto = hayFoto(cre, d) && f !== 'cuadrado';
+    var ps = (d.pasos || []).map(function (p, i) { return '<div class="paso"><div class="num">' + (i + 1) + '</div><div><div class="pt">' + t(p.titulo) + '</div><div class="px">' + t(p.texto) + '</div></div></div>'; }).join('');
+    return (conFoto ? foto(cre, d, 'arriba corta') : capa()) + '<div class="' + (conFoto ? 'franja larga' : 'pad') + '">' + (conFoto ? ante(d) : cabecera(d)) +
+      fijo('h1', 'tit', 'titular', t(d.titular)) +
+      '<div class="fitbox medio">' + fit('div', 'pasos', 'pasos', f === 'historia' ? 44 : 38, ps, 30) + '</div>' + cta(d.cta) + '</div>';
   };
 
+  P['faq'] = function (d, f, tm, cre) {
+    var conFoto = hayFoto(cre, d) && f !== 'cuadrado';
+    var qs = (d.preguntas || []).map(function (q) { return '<div class="q"><div class="qp">' + t(q.p) + '</div><div class="qr">' + t(q.r) + '</div></div>'; }).join('');
+    return (conFoto ? foto(cre, d, 'arriba corta') : capa()) + '<div class="' + (conFoto ? 'franja larga' : 'pad') + '">' + (conFoto ? '' : cabecera({})) +
+      fijo('h1', 'tit', 'titular', t(d.titular)) +
+      '<div class="fitbox medio">' + fit('div', 'qs', 'preguntas', f === 'historia' ? 44 : 40, qs, 30) + '</div>' + cta(d.cta) + '</div>';
+  };
+
+  // Plazas que quedan, con fecha (urgencia honesta). Las plazas se dibujan con barras: las libres, llenas.
+  P['horarios'] = function (d, f) {
+    var gs = (d.grupos || []).map(function (g) {
+      var tot = g.total || 5, libres = Math.min(g.quedan, tot), b = '';
+      for (var i = 0; i < tot; i++) b += '<i class="' + (i >= tot - libres ? 'l' : 'o') + '"></i>';
+      return '<div class="slot"><div class="izq"><div class="dia">' + esc(g.dias) + (g.tipo ? ' · ' + esc(g.tipo) : '') + '</div><div class="hora">' + esc(g.hora) + '</div></div>' +
+        '<div class="plazas"><span class="barras">' + b + '</span><span>' + (g.quedan === 1 ? 'Queda 1' : 'Quedan ' + g.quedan) + '</span></div></div>';
+    }).join('');
+    return capa() + '<div class="pad">' + cabecera(d) + fijo('h1', 'tit', 'titular', t(d.titular)) +
+      '<div class="fitbox medio">' + fit('div', 'grid', 'grupos', f === 'historia' ? 40 : 34, gs, 32) + '</div>' +
+      (d.nota ? '<p class="nota" data-campo="nota">' + t(d.nota) + '</p>' : '') + cta(d.cta) + '</div>';
+  };
+
+  // Un número verdadero, muy grande.
+  P['dato'] = function (d, f, tm, cre) {
+    var conFoto = hayFoto(cre, d);
+    return (conFoto ? foto(cre, d, f === 'cuadrado' ? 'derecha' : 'abajo') : capa()) +
+      '<div class="' + (conFoto ? 'pad con-foto' : 'pad') + '">' + cabecera(d) +
+      '<div class="fitbox fin">' + fit('div', 'cifra', 'cifra', { cuadrado: conFoto ? 300 : 400, vertical: conFoto ? 340 : 440, historia: conFoto ? 400 : 520 }[f], esc(d.cifra) + (d.de ? '<span class="de">' + esc(d.de) + '</span>' : ''), 160) + '</div>' +
+      fijo('h2', 'tit', 'titular', t(d.titular)) + estrellas(d.estrellas) + (d.texto ? '<p class="txt" data-campo="texto">' + t(d.texto) + '</p>' : '') + cta(d.cta) + '</div>';
+  };
+
+  // Carrusel: portada con foto, láminas con un paso cada una y cierre con la acción. Las barras de abajo dicen por dónde vas.
   P['carrusel'] = function (d, f, tm, cre, lam) {
-    var L = d.laminas || [], x = L[lam] || {}, n = L.length || 5;
-    var pano = '<svg class="panorama" style="left:' + (-lam * 1080) + 'px" viewBox="0 0 5400 1080" fill="none">' +
-      '<path d="M-20 470C700 470 820 190 1500 190S2400 520 3000 520 3900 170 4500 170 5100 430 5420 430" stroke="' + tm.ac + '" stroke-width="3"/>' +
-      '<circle cx="1500" cy="190" r="16" fill="' + tm.ac + '"/><circle cx="3000" cy="520" r="16" fill="' + tm.ac + '"/><circle cx="4500" cy="170" r="16" fill="' + tm.ac + '"/>' +
-      '<circle cx="760" cy="200" r="150" stroke="' + tm.ln + '" stroke-width="2"/><circle cx="5040" cy="880" r="230" stroke="' + tm.ln + '" stroke-width="2"/></svg>';
-    var pag = '<span class="pag">' + (lam + 1) + ' / ' + n + '</span>';
-    var cuerpo;
+    var L = d.laminas || [], x = L[lam] || {}, n = L.length || 5, prog = '';
+    for (var i = 0; i < n; i++) prog += '<i class="' + (i <= lam ? 'on' : '') + '"></i>';
+    prog = '<div class="prog">' + prog + '</div>';
     if (x.tipo === 'portada') {
-      cuerpo = '<div class="fila">' + logo() + pag + '</div><div class="fitbox fin">' + fit('h1', 'serif tit', 'titular', 132, t(x.titular)) + '</div>' +
-        '<div class="fila"><p class="sub" data-campo="subtitulo" style="max-width:600px">' + t(x.subtitulo || '') + '</p><span class="desliza">Desliza' + I.flecha + '</span></div>';
-    } else if (x.tipo === 'cierre') {
-      cuerpo = '<div class="fila">' + logo() + pag + '</div><div class="fitbox medio">' + fit('h1', 'serif tit', 'titular', 120, t(x.titular)) + '</div>' +
-        (x.texto ? '<p class="lx" data-campo="texto" style="margin-bottom:44px">' + t(x.texto) + '</p>' : '') + cta(x.cta);
-    } else {
-      cuerpo = '<div class="fila"><span class="num">' + esc(x.numero || ('0' + lam)) + '</span>' + pag + '</div><div class="fitbox fin">' + fit('h2', 'serif lt', 'titular', 92, t(x.titular)) + '</div>' +
-        '<p class="lx" data-campo="texto">' + t(x.texto || '') + '</p>';
+      if (hayFoto(cre, x)) {
+        return foto(cre, x, 'sangre') + '<div class="bloque">' + '<div class="fila cab">' + logo() + firma() + '</div>' +
+          '<div class="fitbox fin">' + fit('h1', 'tit', 'titular', 96, t(x.titular), 60) + '</div>' + sub(x) +
+          '<span class="desliza">Desliza' + I.flecha + '</span>' + prog + '</div>';
+      }
+      return capa() + '<div class="pad">' + cabecera({}) + '<div class="fitbox fin">' + fit('h1', 'tit', 'titular', 130, t(x.titular), 70) + '</div>' + sub(x) +
+        '<span class="desliza">Desliza' + I.flecha + '</span></div>' + prog;
     }
-    return pano + '<div class="pad">' + cuerpo + '</div>';
+    if (x.tipo === 'cierre') {
+      return capa() + '<div class="pad">' + cabecera({}) + '<div class="fitbox fin">' + fit('h1', 'tit', 'titular', 116, t(x.titular), 64) + '</div>' +
+        (x.texto ? '<p class="sub" data-campo="texto">' + t(x.texto) + '</p>' : '') + cta(x.cta) + '</div>' + prog;
+    }
+    var conFoto = hayFoto(cre, x) && x.foto;
+    return (conFoto ? foto(cre, x, 'arriba media') : '') + '<div class="' + (conFoto ? 'franja media' : 'pad') + '">' +
+      '<div class="num' + (conFoto ? '' : ' grande') + '">' + esc(x.numero || String(lam)) + '</div><div class="fitbox fin">' + fit('h2', 'tit', 'titular', conFoto ? 72 : 92, t(x.titular), 50) + '</div>' +
+      '<p class="sub" data-campo="texto">' + t(x.texto || '') + '</p></div>' + prog;
   };
 
-  var FONDO_POR_DEFECTO = { 'tipografica': 'primario', 'foto-franja': 'lino', 'arco': 'claro', 'testimonio': 'secundario', 'precio': 'claro', 'beneficios': 'oscuro',
-    'antes-despues': 'claro', 'pregunta': 'claro', 'comparativa': 'lino', 'pasos': 'secundario', 'faq': 'oscuro', 'horarios': 'lino', 'dato': 'primario', 'carrusel': 'claro' };
+  var FONDO_POR_DEFECTO = { 'tipografica': 'claro', 'foto-franja': 'claro', 'foto-panel': 'destacado', 'arco': 'destacado', 'testimonio': 'lino', 'precio': 'claro',
+    'beneficios': 'lino', 'antes-despues': 'claro', 'pregunta': 'claro', 'comparativa': 'lino', 'pasos': 'claro', 'faq': 'destacado', 'horarios': 'claro', 'dato': 'destacado', 'carrusel': 'claro' };
 
-  var NOMBRES = { 'tipografica': 'Tipográfica grande', 'foto-franja': 'Foto + franja', 'arco': 'Foto en arco', 'testimonio': 'Testimonio con estrellas', 'precio': 'Oferta con precio',
-    'beneficios': 'Lista de beneficios', 'antes-despues': 'Antes / después', 'pregunta': 'Pregunta', 'comparativa': 'Comparativa', 'pasos': '3 pasos', 'faq': 'Preguntas frecuentes',
+  var NOMBRES = { 'tipografica': 'Titular grande', 'foto-franja': 'Foto + franja', 'foto-panel': 'Foto a sangre + bloque', 'arco': 'Foto a sangre + bloque',
+    'testimonio': 'Opinión con foto', 'precio': 'Oferta con precio', 'beneficios': 'Lista de beneficios', 'antes-despues': 'Antes / después de la rutina',
+    'pregunta': 'Pregunta y respuesta', 'comparativa': 'Comparativa', 'pasos': '3 pasos', 'faq': 'Preguntas frecuentes',
     'horarios': 'Horarios con plazas', 'dato': 'Dato grande', 'carrusel': 'Carrusel de 5 láminas' };
 
   /* ---------- crear y ajustar ---------- */
   function crear(cre, formato, lamina) {
-    var F = FORMATOS[formato], tm = tema(cre.fondo || FONDO_POR_DEFECTO[cre.plantilla] || 'claro');
+    var F = FORMATOS[formato], tm = tema(cre.fondo || FONDO_POR_DEFECTO[cre.plantilla] || 'claro'), e = E();
     var el = document.createElement('div');
-    el.className = 'pz f-' + (formato === 'carrusel' ? 'lamina' : formato) + ' p-' + cre.plantilla;
-    el.style.cssText = 'width:' + F.w + 'px;height:' + F.h + 'px;--bg:' + tm.bg + ';--tx:' + tm.tx + ';--sub:' + tm.sub + ';--ac:' + tm.ac + ';--sac:' + tm.sac + ';--ln:' + tm.ln + ';--sf:' + tm.sf +
-      ';--f-tit:' + D.kit.fuentes.titulares + ';--f-txt:' + D.kit.fuentes.texto + ';--fv-tit:' + (D.kit.fuentes.ajustes_titulares || '"opsz" 144');
+    el.className = 'pz f-' + (formato === 'carrusel' ? 'lamina' : formato) + ' p-' + (cre.plantilla === 'arco' ? 'foto-panel' : cre.plantilla) +
+      ' al-' + (e.alineacion === 'centro' ? 'centro' : 'izq') + ' b-' + (e.boton || 'bloque') + ' fo-' + (e.fotos || 'a-sangre') + ' g-' + (e.grafismo || 'ninguno');
+    var rad = Math.min(48, Math.round((+e.esquinas || 0) * 2));
+    el.style.cssText = 'width:' + F.w + 'px;height:' + F.h + 'px;--bg:' + tm.bg + ';--tx:' + tm.tx + ';--sub:' + tm.sub + ';--ac:' + tm.ac + ';--sac:' + tm.sac +
+      ';--mk:' + tm.mk + ';--ln:' + tm.ln + ';--sf:' + tm.sf + ';--f-tit:' + D.kit.fuentes.titulares + ';--f-txt:' + D.kit.fuentes.texto +
+      ';--fv-tit:' + (D.kit.fuentes.ajustes_titulares || 'normal') + ';--tw:' + e.titulares.peso + ';--tlh:' + e.titulares.interlineado +
+      ';--tls:' + e.titulares.espaciado_em + 'em;--ttt:' + (e.titulares.mayusculas ? 'uppercase' : 'none') + ';--ew:' + e.etiquetas.peso +
+      ';--els:' + e.etiquetas.espaciado_em + 'em;--ett:' + (e.etiquetas.mayusculas ? 'uppercase' : 'none') + ';--rad:' + rad + 'px;--fil:' + Math.max(2, Math.round((+e.filete || 2) * 1.5)) + 'px';
     var fn = P[cre.plantilla];
-    el.innerHTML = fn ? fn(cre.imagen || {}, formato, tm, cre, lamina || 0) : '<div class="pad"><h1 class="serif">Plantilla desconocida: ' + esc(cre.plantilla) + '</h1></div>';
+    el.innerHTML = fn ? fn(cre.imagen || {}, formato, tm, cre, lamina || 0) : '<div class="pad"><h1 class="tit">Plantilla desconocida: ' + esc(cre.plantilla) + '</h1></div>';
+    // En las historias, la franja de abajo (la tapan el botón y la barra de respuesta) no se deja vacía: lleva la foto o el grafismo.
+    if (formato === 'historia' && !el.querySelector('.foto')) el.insertAdjacentHTML('beforeend', '<div class="pie-h">' + campo() + '</div>');
     el.dataset.id = cre.id; el.dataset.formato = formato; el.dataset.lamina = lamina || 0;
     return el;
   }
@@ -319,9 +356,51 @@
     el.querySelectorAll('[data-campo]').forEach(function (n) {
       var r = n.getBoundingClientRect(); if (!r.height) return;
       var top = (r.top - r0.top) / k, bot = (r.bottom - r0.top) / k;
-      if (top < 230 || bot > 1920 - 320) malos.push(n.dataset.campo);
+      if (top < REGLAS.zona_arriba - 20 || bot > 1920 - REGLAS.zona_abajo + 20) malos.push(n.dataset.campo);
     });
     return malos;
+  }
+
+  function rgb(s) { var m = String(s).match(/[\d.]+/g) || [0, 0, 0, 0]; return { c: [+m[0], +m[1], +m[2]], a: m.length > 3 ? +m[3] : 1 }; }
+  function fondoDe(n, pieza) {
+    for (; n && n !== pieza.parentElement; n = n.parentElement) {
+      var b = rgb(getComputedStyle(n).backgroundColor);
+      if (b.a > 0.5) return b.c;
+    }
+    return rgb(getComputedStyle(pieza).backgroundColor).c;
+  }
+  function ratio(a, b) { var x = lumRGB(a), y = lumRGB(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+
+  // Lo que mide la revisión (arquitectura-de-conversion): cuántas acciones hay, cuánto texto, la letra más pequeña
+  // a tamaño real y el contraste del botón.
+  function medir(el) {
+    var r0 = el.getBoundingClientRect(), k = r0.width / el.offsetWidth, W = el.offsetWidth, H = el.offsetHeight;
+    var area = 0, palabras = 0, minpx = 999, minTexto = '', rango = document.createRange();
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodo;
+    while ((nodo = w.nextNode())) {
+      var txt = nodo.textContent.trim(); if (!txt) continue;
+      var padre = nodo.parentElement; if (padre.closest('svg')) continue;
+      var cs = getComputedStyle(padre); if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+      rango.selectNodeContents(nodo);
+      var rects = rango.getClientRects(), vis = 0;
+      for (var i = 0; i < rects.length; i++) {
+        var r = rects[i], x1 = Math.max(r.left, r0.left), x2 = Math.min(r.right, r0.right), y1 = Math.max(r.top, r0.top), y2 = Math.min(r.bottom, r0.bottom);
+        if (x2 > x1 && y2 > y1) { vis += (x2 - x1) * (y2 - y1) / (k * k); }
+      }
+      if (!vis) continue;
+      area += vis;
+      palabras += txt.split(/\s+/).filter(function (p) { return /[\wáéíóúñü€%]/i.test(p); }).length;
+      var px = parseFloat(cs.fontSize);
+      if (px < minpx) { minpx = px; minTexto = txt.slice(0, 40); }
+    }
+    var ctas = el.querySelectorAll('[data-cta]'), boton = null;
+    if (ctas.length) {
+      var c = ctas[0], cs2 = getComputedStyle(c), bgc = rgb(cs2.backgroundColor), detras = fondoDe(c.parentElement, el);
+      var fondoBoton = bgc.a > 0.5 ? bgc.c : detras;
+      boton = { texto: +ratio(rgb(cs2.color).c, fondoBoton).toFixed(2), contra_fondo: bgc.a > 0.5 ? +ratio(bgc.c, detras).toFixed(2) : null,
+        alto: Math.round(c.getBoundingClientRect().height / k) };
+    }
+    return { ctas: ctas.length, palabras: palabras, area: +(area / (W * H)).toFixed(3), min_px: minpx === 999 ? null : Math.round(minpx * 10) / 10, min_texto: minTexto, boton: boton };
   }
 
   function piezas(lote) {
@@ -337,8 +416,11 @@
   function archivo(c, f, l, n) { return f + '/' + c.id + '_' + c.angulo + (n > 1 ? '_' + (l + 1) : '') + '.png'; }
 
   window.Fabrica = {
-    FORMATOS: FORMATOS, ANGULOS: ANGULOS, NOMBRES: NOMBRES, PLANTILLAS: Object.keys(P),
-    preparar: function (datos) { D.kit = datos.kit; D.temas = datos.temas; D.fotos = datos.fotos || {}; D.grano = datos.grano || ''; D.logo = datos.logo || ''; },
-    crear: crear, ajustar: ajustar, zonasHistoria: zonasHistoria, piezas: piezas, archivo: archivo, tema: tema, motivo: motivo, esc: esc
+    FORMATOS: FORMATOS, ANGULOS: ANGULOS, NOMBRES: NOMBRES, REGLAS: REGLAS, PLANTILLAS: Object.keys(P).filter(function (p) { return p !== 'arco'; }),
+    preparar: function (datos) {
+      D.kit = datos.kit; D.temas = datos.temas; D.fotos = datos.fotos || {}; D.focos = datos.focos || {}; D.alts = datos.alts || {};
+      D.logo = datos.logo || ''; D.simbolo = (datos.kit && datos.kit.simbolo) || '';
+    },
+    crear: crear, ajustar: ajustar, zonasHistoria: zonasHistoria, medir: medir, piezas: piezas, archivo: archivo, tema: tema, esc: esc
   };
 })();

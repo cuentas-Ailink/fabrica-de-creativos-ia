@@ -58,30 +58,72 @@ def piezas(lote):
     return out
 
 
-def png_grano(tam=256, semilla=7):
-    """Textura de grano (para los huecos de foto), hecha aquí: sin archivos de fuera."""
-    rnd = random.Random(semilla)
-    filas = b"".join(b"\x00" + bytes(rnd.randint(170, 255) for _ in range(tam)) for _ in range(tam))
-    def trozo(t, d):
-        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
-    png = b"\x89PNG\r\n\x1a\n" + trozo(b"IHDR", struct.pack(">IIBBBBB", tam, tam, 8, 0, 0, 0, 0)) + trozo(b"IDAT", zlib.compress(filas, 9)) + trozo(b"IEND", b"")
-    return "data:image/png;base64," + base64.b64encode(png).decode()
+def comprimir_jpg(origen, destino, lado, calidad):
+    """Copia reducida en JPG (sips en Mac, ImageMagick o ffmpeg). Devuelve True si la ha hecho."""
+    pruebas = []
+    if shutil.which("sips"):
+        pruebas.append(["sips", "-s", "format", "jpeg", "-Z", str(lado), "-s", "formatOptions", str(calidad), origen, "--out", destino])
+    for im in ("magick", "convert"):
+        if shutil.which(im):
+            pruebas.append([im, origen, "-resize", f"{lado}x{lado}>", "-strip", "-quality", str(calidad), destino])
+    if shutil.which("ffmpeg"):
+        q = max(2, min(12, round((100 - calidad) / 6)))
+        pruebas.append(["ffmpeg", "-y", "-loglevel", "error", "-i", origen, "-vf",
+                        f"scale='if(gt(iw,ih),min({lado},iw),-2)':'if(gt(iw,ih),-2,min({lado},ih))'", "-q:v", str(q), destino])
+    for cmd in pruebas:
+        try:
+            if subprocess.run(cmd, capture_output=True, timeout=60).returncode == 0 and os.path.exists(destino):
+                return True
+        except Exception:
+            pass
+    return False
 
 
-def fotos(lote, carpeta_cliente):
-    out = {}
-    tipos = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
+def foto_ligera(ruta, lado=1400, calidad=80):
+    """Copia reducida de la foto para la galería (fotos/.ligeras/, no se sube al repositorio). Sin herramienta, la original."""
+    if os.path.splitext(ruta)[1].lower() not in (".jpg", ".jpeg", ".png", ".webp"):
+        return ruta
+    carpeta = os.path.join(os.path.dirname(ruta), ".ligeras")
+    destino = os.path.join(carpeta, f"{lado}-{os.path.splitext(os.path.basename(ruta))[0]}.jpg")
+    if os.path.exists(destino) and os.path.getmtime(destino) >= os.path.getmtime(ruta):
+        return destino
+    os.makedirs(carpeta, exist_ok=True)
+    return destino if comprimir_jpg(ruta, destino, lado, calidad) else ruta
+
+
+def resolver_foto(clave, carpeta_cliente, kit):
+    """Una foto del lote se cita por su id del kit («grupo») o por su ruta («fotos/grupo.jpg»). Devuelve (ruta, foco, alt)."""
+    f = (kit.get("fotos") or {}).get(clave)
+    if f:
+        return f["ruta"], f["foco"], f["alt"]
+    for ruta in (os.path.join(carpeta_cliente, clave), os.path.join(carpeta_cliente, "fotos", clave)):
+        if os.path.isfile(ruta):
+            return ruta, [0.5, 0.5], ""
+    return None, None, None
+
+
+def claves_de_fotos(lote):
+    out = []
     for c in lote.get("creativos", []):
-        f = c.get("foto")
-        if not f or f in out:
-            continue
-        ruta = os.path.join(carpeta_cliente, f)
-        ext = os.path.splitext(f)[1].lower()
-        if os.path.exists(ruta) and ext in tipos:
-            out[f] = f"data:{tipos[ext]};base64," + base64.b64encode(open(ruta, "rb").read()).decode()
-        else:
-            print(f"  aviso: {c['id']} pide la foto «{f}», que no está en {carpeta_cliente}/fotos. Se usa el hueco de foto.")
+        for x in [c, c.get("imagen") or {}] + list((c.get("imagen") or {}).get("laminas") or []):
+            if isinstance(x, dict) and x.get("foto") and x["foto"] not in out:
+                out.append(x["foto"])
     return out
+
+
+def fotos(lote, carpeta_cliente, kit, lado=1400, calidad=80):
+    datos, focos, alts = {}, {}, {}
+    tipos = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
+    for clave in claves_de_fotos(lote):
+        ruta, foco, alt = resolver_foto(clave, carpeta_cliente, kit)
+        if not ruta:
+            print(f"  aviso: el lote pide la foto «{clave}», que no está en el kit ni en {os.path.relpath(carpeta_cliente, RAIZ)}/fotos. Sale el campo de color de la marca.")
+            continue
+        ligera = foto_ligera(ruta, lado, calidad)
+        ext = os.path.splitext(ligera)[1].lower()
+        datos[clave] = f"data:{tipos.get(ext, 'image/jpeg')};base64," + base64.b64encode(open(ligera, "rb").read()).decode()
+        focos[clave], alts[clave] = foco, alt
+    return datos, focos, alts
 
 
 def utm(url, lote, c):
@@ -125,9 +167,11 @@ def montar_galeria(carpeta_lote, destino, demo=False, tiempos=None):
     if os.path.exists(pr):
         rev = json.load(open(pr, encoding="utf-8"))
     ui = [("Geist", os.path.join(PLANT, "fuentes", "geist.woff2")), ("Geist Mono", os.path.join(PLANT, "fuentes", "geistmono.woff2"))]
-    kit_js = {x: k[x] for x in ("nombre", "nombre_corto", "usuario", "web", "colores", "nombres_colores", "fuentes", "logo", "avatar", "tono", "lema", "ejemplo")}
+    kit_js = {x: k[x] for x in ("nombre", "nombre_corto", "usuario", "web", "colores", "nombres_colores", "fuentes", "logo", "avatar", "tono", "lema", "ejemplo",
+                                "estilo", "estilo_del_kit", "simbolo")}
+    fs, focos, alts = fotos(lote, carpeta_cliente, k, *((1080, 72) if demo else (1400, 80)))
     datos = {"lote": lote, "kit": kit_js, "temas": json.load(open(os.path.join(PLANT, "temas.json"), encoding="utf-8")),
-             "fotos": fotos(lote, carpeta_cliente), "grano": png_grano(), "logo": k["logo"], "revision": rev,
+             "fotos": fs, "focos": focos, "alts": alts, "logo": k["logo"], "revision": rev,
              "csv": hacer_csv(lote, k), "tiempos": tiempos, "demo": demo, "mediciones": mediciones(carpeta_lote)}
     leer = lambda n: open(os.path.join(PLANT, n), encoding="utf-8").read()
     trozos = {

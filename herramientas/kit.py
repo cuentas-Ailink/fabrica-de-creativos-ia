@@ -2,13 +2,16 @@
 """Lee el kit de marca de un cliente (kit.json) y lo deja en la forma que usan las plantillas.
 
 Busca el kit en clientes/<cliente>/kit.json o en clientes/<cliente>/kit/kit.json (la carpeta «kit» tal cual
-la entrega el sistema «Kit de marca IA», formato kit-de-marca/1: roles, tipografias, logo.archivos, voz).
+la entrega el sistema «Kit de marca IA», formato kit-de-marca/1 o /2: roles, tipografias con su archivo, logo.archivos,
+voz y, en /2, «estilo» (pesos, alineación, esquinas, botón, grafismo, fotos) y «fotos» (id, archivo, foco, alt)).
+El «estilo» es lo que hace que las piezas de un negocio no se parezcan a las de otro: sin él salen con un estilo
+neutro y la revisión lo avisa.
 También acepta kits hechos a mano: colores como {"rol": "#hex"}, {"rol": {"hex": …}} o una lista
 [{"nombre", "hex", "rol"}]; nombres de rol en español o en inglés. Si falta un color, lo saca de los que hay.
 Uso suelto:
     python3 herramientas/kit.py clientes/nucleo-pilates     → enseña el kit ya normalizado
 """
-import base64, json, os, re, sys
+import base64, glob, json, os, re, sys, urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTES = os.path.join(RAIZ, "plantillas", "fuentes")
@@ -23,15 +26,56 @@ ROLES = {
     "acento": ["acento_claro", "acento", "accent", "destacado", "highlight", "tercero", "terciario"],
 }
 
-# Fuentes que trae la fábrica (libres, licencia OFL). Si el kit pide otra y no trae el archivo, se usa la más parecida.
+# Fuentes que trae la fábrica (libres, licencia OFL), solo de respaldo. Lo normal es que la fuente venga en el kit
+# («archivo») o que se descargue de Google Fonts la primera vez (se guarda en plantillas/fuentes/).
 INCLUIDAS = {
-    "fraunces": ("Fraunces", "fraunces.woff2", "serif"),
     "dm sans": ("DM Sans", "dmsans.woff2", "sans"),
     "instrument sans": ("Instrument Sans", "instrumentsans.woff2", "sans"),
     "geist": ("Geist", "geist.woff2", "sans"),
     "geist mono": ("Geist Mono", "geistmono.woff2", "mono"),
 }
-SERIF_POR_DEFECTO, SANS_POR_DEFECTO = "fraunces", "dm sans"
+SANS_POR_DEFECTO = "dm sans"
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+
+# Estilo neutro, solo si el kit no trae «estilo». Cada negocio debería traer el suyo (ver skill adaptar-negocio).
+ESTILO_NEUTRO = {
+    "titulares": {"peso": 700, "interlineado": 1.0, "espaciado_em": -0.02, "mayusculas": False},
+    "etiquetas": {"peso": 600, "espaciado_em": 0.08, "mayusculas": True},
+    "alineacion": "izquierda", "esquinas": 6, "boton": "bloque", "grafismo": "ninguno",
+    "fotos": "a-sangre", "filete": 2, "fondo_destacado": "profundo",
+}
+
+
+def descargar_fuente(familia, ejes=None):
+    """Baja de Google Fonts el subconjunto latino de una familia (todos los pesos, o los ejes que pida el kit).
+    Devuelve la lista de archivos o [] (sin internet, o si la familia no está en Google Fonts)."""
+    nombre = familia.replace(" ", "")
+    ya = sorted(glob.glob(os.path.join(FUENTES, f"{nombre}-*.woff2")))
+    if ya:
+        return ya
+    fam = familia.replace(" ", "+")
+    urls = ([f"https://fonts.googleapis.com/css2?family={fam}:{ejes}&display=swap"] if ejes else []) + [
+        f"https://fonts.googleapis.com/css2?family={fam}:wght@100..900&display=swap",
+        f"https://fonts.googleapis.com/css2?family={fam}:wght@400;500;600;700;800;900&display=swap",
+        f"https://fonts.googleapis.com/css2?family={fam}:wght@400;500;600;700&display=swap",
+        f"https://fonts.googleapis.com/css2?family={fam}&display=swap"]
+    for url in urls:
+        try:
+            css = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=15).read().decode()
+            bloques = re.findall(r"/\* latin \*/\s*@font-face \{(.*?)\}", css, re.S)
+            if not bloques:
+                continue
+            hechos = []
+            for bloque in bloques:
+                src = re.search(r"url\((.*?)\)", bloque).group(1)
+                peso = re.search(r"font-weight: ([^;]+);", bloque).group(1).replace(" ", "-")
+                destino = os.path.join(FUENTES, f"{nombre}-{peso}.woff2")
+                urllib.request.urlretrieve(src, destino)
+                hechos.append(destino)
+            return hechos
+        except Exception:
+            continue
+    return []
 
 
 def _hex(v):
@@ -122,17 +166,23 @@ def _fuente(cfg, tipo, carpeta):
         cfg = {"familia": cfg}
     cfg = cfg or {}
     familia = (cfg.get("familia") or cfg.get("family") or cfg.get("nombre") or "").strip()
-    respaldo = cfg.get("respaldo") or cfg.get("fallback") or ("Georgia, serif" if tipo == "titulares" else "Helvetica, Arial, sans-serif")
+    respaldo = cfg.get("respaldo") or cfg.get("fallback") or "Helvetica, Arial, sans-serif"
     caras = []
     archivo = cfg.get("archivo") or cfg.get("file") or cfg.get("woff2")
-    for base in (carpeta, RAIZ):
-        if archivo and os.path.exists(os.path.join(base, archivo)):
-            caras.append((familia or "Marca " + tipo, os.path.join(base, archivo)))
-            break
+    # Todos los archivos del kit (una familia estática trae uno por peso: «Barlow-400.woff2», «Barlow-700.woff2»).
+    for nombre_arch in [archivo] + list(cfg.get("archivos") or []):
+        for base in (carpeta, RAIZ):
+            ruta = nombre_arch and os.path.join(base, nombre_arch)
+            if ruta and os.path.exists(ruta) and (familia or "Marca " + tipo, ruta) not in caras:
+                caras.append((familia or "Marca " + tipo, ruta))
+                break
+    if not caras and familia and familia.lower() not in INCLUIDAS:
+        for bajada in descargar_fuente(familia, cfg.get("ejes")) or []:
+            caras.append((familia, bajada))
     if not caras:
         clave = familia.lower()
         if clave not in INCLUIDAS:
-            clave = SERIF_POR_DEFECTO if tipo == "titulares" and "sans" not in clave else SANS_POR_DEFECTO
+            clave = SANS_POR_DEFECTO
         nombre, fichero, _ = INCLUIDAS[clave]
         if familia and familia.lower() != clave:
             respaldo = f"'{nombre}', {respaldo}"   # la pedida primero (por si está instalada), la incluida detrás
@@ -230,6 +280,17 @@ def cargar(carpeta_cliente):
     usuario = marca.get("usuario_instagram") or marca.get("instagram") or contacto.get("instagram") or re.sub(r"[^a-z0-9]", "", (marca.get("nombre") or "marca").lower())[:20]
     lg = kit.get("logo") if isinstance(kit.get("logo"), dict) else {}
     avatar = _svg_de(lg, carpeta_kit, ("avatar",))
+    simbolo = _svg_de(lg, carpeta_kit, ("simbolo",))
+    estilo = _estilo(kit.get("estilo"))
+    roles = kit.get("roles") if isinstance(kit.get("roles"), dict) else {}
+    destacado = _hex(roles.get(estilo["fondo_destacado"])) or colores.get(estilo["fondo_destacado"]) or colores["texto"]
+    colores["destacado"] = destacado
+    fotos = {}
+    for f in kit.get("fotos") or []:
+        if isinstance(f, dict) and f.get("id") and f.get("archivo"):
+            ruta = os.path.normpath(os.path.join(carpeta_kit, f["archivo"]))
+            if os.path.exists(ruta):
+                fotos[f["id"]] = {"ruta": ruta, "foco": f.get("foco") or [0.5, 0.5], "alt": f.get("alt", "")}
     return {
         "nombre": marca.get("nombre") or kit.get("nombre") or os.path.basename(carpeta_cliente),
         "nombre_corto": marca.get("nombre_corto") or marca.get("nombre") or kit.get("nombre"),
@@ -237,7 +298,11 @@ def cargar(carpeta_cliente):
         "web": marca.get("web") or contacto.get("web", ""),
         "colores": colores,
         "nombres_colores": nombres,
-        "fuentes": {"titulares": tit, "texto": txt, "ajustes_titulares": ajustes or '"opsz" 144'},
+        "fuentes": {"titulares": tit, "texto": txt, "ajustes_titulares": ajustes or "normal"},
+        "estilo": estilo,
+        "estilo_del_kit": bool(kit.get("estilo")),
+        "fotos": fotos,
+        "simbolo": _monocromo(simbolo) if simbolo else "",
         "caras": caras_t + [c for c in caras_x if c not in caras_t],
         "logo": _logo(kit, carpeta_kit),
         "avatar": re.sub(r"<title>.*?</title>", "", avatar, flags=re.S) if avatar else "",
@@ -247,6 +312,17 @@ def cargar(carpeta_cliente):
         "ejemplo": bool(kit.get("ejemplo")) or "ejemplo" in json.dumps(kit.get("marca", ""), ensure_ascii=False).lower(),
         "ruta": os.path.relpath(ruta, RAIZ),
     }
+
+
+def _estilo(e):
+    """El estilo del kit encima del neutro (los dos niveles: titulares y etiquetas, y el resto)."""
+    out = json.loads(json.dumps(ESTILO_NEUTRO))
+    for k, v in (e or {}).items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k].update(v)
+        elif k in out:
+            out[k] = v
+    return out
 
 
 def ruta_kit(carpeta_cliente):
@@ -265,8 +341,11 @@ def font_face_css(caras, extra=()):
             continue
         vistos.add((familia, ruta))
         b64 = base64.b64encode(open(ruta, "rb").read()).decode()
+        # El peso sale del nombre: «Familia-700.woff2» es un peso; «Familia-100-900.woff2», variable; sin número, todos.
+        m = re.search(r"-(\d{3})(?:-(\d{3}))?\.woff2$", os.path.basename(ruta))
+        peso = f"{m.group(1)} {m.group(2)}" if m and m.group(2) else (m.group(1) if m else "100 900")
         css.append(f"@font-face{{font-family:'{familia}';src:url(data:font/woff2;base64,{b64}) format('woff2');"
-                   f"font-weight:100 900;font-style:normal;font-display:block}}")
+                   f"font-weight:{peso};font-style:normal;font-display:block}}")
     return "\n".join(css)
 
 
@@ -274,5 +353,7 @@ if __name__ == "__main__":
     carpeta = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RAIZ, "clientes", "nucleo-pilates")
     k = cargar(carpeta)
     k["logo"] = k["logo"][:80] + "…"
+    k["simbolo"] = k["simbolo"][:60] + "…"
+    k["fotos"] = {i: dict(f, ruta=os.path.relpath(f["ruta"], RAIZ)) for i, f in k["fotos"].items()}
     k["caras"] = [(f, os.path.relpath(r, RAIZ)) for f, r in k["caras"]]
     print(json.dumps(k, ensure_ascii=False, indent=2))
