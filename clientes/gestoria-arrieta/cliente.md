@@ -1,3 +1,4 @@
+<!-- Ejemplo: negocio ficticio para enseñar la fábrica. Ningún dato es de una empresa real: las cifras, las opiniones y los precios son de ejemplo. -->
 # Cliente · Arrieta Asesoras
 
 ## El negocio

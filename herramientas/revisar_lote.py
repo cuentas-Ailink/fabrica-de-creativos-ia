@@ -15,6 +15,7 @@ import datetime, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit as kitmod
+import seguro
 
 RAIZ = kitmod.RAIZ
 ANGULOS = ["dolor", "oferta", "prueba-social", "objecion", "urgencia", "antes-despues", "testimonio", "comparativa", "como-funciona", "faq"]
@@ -129,8 +130,13 @@ def revisar_contraste(lote, kit, medidas=None):
     return out
 
 
-def revisar(carpeta_lote):
-    lote = json.load(open(os.path.join(carpeta_lote, "lote.json"), encoding="utf-8"))
+def revisar(carpeta_lote, usar_medidas=True, guardar=True):
+    """Revisa el lote. usar_medidas=False ignora las medidas de un render anterior (la revisión rápida de antes de
+    generar); guardar=False no escribe revision.json. Si los datos están rotos, lanza seguro.DatosRotos."""
+    import validar
+    lote, rotos = validar.validar_lote(carpeta_lote)
+    if rotos:
+        raise seguro.DatosRotos("\n".join(rotos))
     carpeta_cliente = os.path.dirname(os.path.dirname(os.path.abspath(carpeta_lote)))
     kit = kitmod.cargar(carpeta_cliente)
     ruta_cliente = os.path.join(carpeta_cliente, "cliente.md")
@@ -138,8 +144,8 @@ def revisar(carpeta_lote):
     precios_ok = set(re.findall(r"(\d+(?:[.,]\d+)?)\s*€", cliente_txt))
     medidas = {}
     pm = os.path.join(carpeta_lote, "medidas.json")
-    if os.path.exists(pm):
-        medidas = json.load(open(pm, encoding="utf-8"))
+    if usar_medidas and os.path.exists(pm):
+        medidas = seguro.leer_json(pm)
     vetadas_cliente = [w.lower() for w in (kit.get("tono") or {}).get("palabras_no", [])]
 
     por, n = {}, 0
@@ -147,7 +153,7 @@ def revisar(carpeta_lote):
     recortes_dir = os.path.join(carpeta_cliente, "fotos", "recortes")
     calidad = {}
     if os.path.exists(os.path.join(recortes_dir, "calidad.json")):
-        calidad = json.load(open(os.path.join(recortes_dir, "calidad.json"), encoding="utf-8"))
+        calidad = seguro.leer_json(os.path.join(recortes_dir, "calidad.json"), "fotos/recortes/calidad.json")
     creditos_banco = ""
     pb = os.path.join(carpeta_cliente, "fotos", "banco", "CREDITOS.md")
     if os.path.exists(pb):
@@ -343,8 +349,11 @@ def revisar(carpeta_lote):
             elif total == 0:
                 nota(cid, "aviso", "cta", "El carrusel no lleva llamada a la acción: ponla en la última lámina.")
         for clave in [c.get("foto")] + [b.get("foto") for b in ([img] + list(img.get("laminas") or [])) if isinstance(b, dict)]:
-            if clave and clave not in (kit.get("fotos") or {}) and not os.path.isfile(os.path.join(carpeta_cliente, clave)) and not os.path.isfile(os.path.join(carpeta_cliente, "fotos", clave)):
-                nota(cid, "aviso", "foto", f"La foto «{clave}» no está en el kit ni en fotos/: sale el campo de color de la marca.")
+            n += 1 if clave else 0
+            if clave and clave not in (kit.get("fotos") or {}) and not any(
+                    os.path.isfile(p) and seguro.dentro_de(p, carpeta_cliente) for p in (os.path.join(carpeta_cliente, clave), os.path.join(carpeta_cliente, "fotos", clave))):
+                nota(cid, "error", "foto", f"Falta la foto «{clave}»: no está en el kit ni en clientes/{os.path.basename(carpeta_cliente)}/fotos/. "
+                                          f"Ponla ahí (con ese nombre) o quita «foto» de este concepto.")
 
     for t, ids in titulares.items():
         if len(ids) > 1:
@@ -385,7 +394,8 @@ def revisar(carpeta_lote):
            "totales": {"comprobaciones": n, "errores": errores, "avisos": avisos, "creativos": len(lote.get("creativos", []))},
            "por_creativo": por, "contraste": contraste, "generales": generales,
            "cobertura": {"angulos": angulos, "formatos": formatos, "lenguajes": sorted(usados), "juegos": {c.get("id"): c.get("juego") for c in lote.get("creativos", []) if c.get("juego")}}, "medido": bool(medidas)}
-    json.dump(res, open(os.path.join(carpeta_lote, "revision.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if guardar:
+        seguro.escribir_json(os.path.join(carpeta_lote, "revision.json"), res)
     return res
 
 
@@ -408,6 +418,12 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(2)
-    r = revisar(sys.argv[1])
+    try:
+        r = revisar(sys.argv[1])
+    except seguro.DatosRotos as e:
+        print("No puedo revisar el lote: los datos están rotos.")
+        for linea in str(e).splitlines():
+            print(f"  - {linea}")
+        sys.exit(2)
     imprimir(r)
     sys.exit(1 if r["totales"]["errores"] else 0)

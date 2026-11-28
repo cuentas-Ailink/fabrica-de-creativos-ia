@@ -12,3 +12,9 @@ clientes/*/fotos/recortes/.ligeras/
 # fuentes de Google Fonts que se bajan solas la primera vez (cada kit las pide)
 plantillas/fuentes/*-*.woff2
 clientes/*/fotos/banco/.vistas/
+# la tanda de la noche (resúmenes) y los restos de una generación cortada
+tandas/
+clientes/*/lotes/*/.generando*
+clientes/*/lotes/*/.anterior-*
+.*.tmp
+clientes/*/fotos/*/.ligeras/

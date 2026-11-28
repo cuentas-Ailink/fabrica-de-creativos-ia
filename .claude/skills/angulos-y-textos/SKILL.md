@@ -7,7 +7,7 @@ description: Escribe los ángulos y los textos de un lote de creativos (texto de
 
 Antes de escribir, carga las skills `arquitectura-de-conversion` (gancho, beneficio, prueba, oferta y una sola acción; ≤ 20 palabras en la imagen), `diseno-grafico` (la lista anti-IA) y `creativos-que-funcionan` (las 10 reglas y qué lenguaje visual toca a cada pieza: con foto, A, B, C, D o E). Valen para cualquier negocio.
 
-Escribes `clientes/<cliente>/lotes/AAAA-MM-DD/lote.json` (la fecha de hoy o la que te digan). No haces imágenes: eso lo hace `generar-lote`.
+Escribes `clientes/<cliente>/lotes/AAAA-MM-DD/lote.json` (la fecha de hoy o la que te digan), con `"cliente": "<cliente>"` (el nombre de su carpeta: la fábrica comprueba que el lote está en la carpeta de su cliente). Si ya hay un lote con esa fecha y es otro, no lo pises: usa `AAAA-MM-DD-2`. Con varios clientes, cada uno con lo suyo: nunca uses en un lote las fotos, los precios ni los testimonios de otro cliente. No haces imágenes: eso lo hace `generar-lote`.
 
 ## 1. Lee antes de escribir
 - `clientes/<cliente>/cliente.md`: precios, la oferta de este lote, los datos que se pueden decir, testimonios, reglas.
@@ -69,4 +69,4 @@ Cómo se ven (pesos, alineación, esquinas, botón, grafismo, tratamiento de fot
 El lote de ejemplo (`clientes/nucleo-pilates/lotes/2026-11-30/lote.json`) tiene uno de cada (12 de 16 conceptos con foto).
 
 ## 4. Comprueba
-`python3 herramientas/revisar_lote.py clientes/<cliente>/lotes/<fecha>`. Arregla todos los errores antes de pasar a `generar-lote`.
+`python3 herramientas/revisar_lote.py clientes/<cliente>/lotes/<fecha>`. Arregla todos los errores antes de pasar a `generar-lote`. Si dice que los datos están rotos (una coma de más, un formato que no existe, un id repetido), te dice el concepto y la línea: corrígelo ahí.

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Comprueba que la fábrica está bien montada. Uso: python3 herramientas/comprobar.py
-Sale una lista de OK / ERROR (y algún AVISO). Cada ERROR dice qué hacer."""
+"""Comprueba que la fábrica está bien montada. Uso: python3 herramientas/comprobar.py [--sin-prueba]
+Sale una lista de OK / ERROR (y algún AVISO). Cada ERROR dice qué hacer.
+Al final pasa la prueba con varios clientes (pruebas/prueba_varios_clientes.py --rapida, en una copia: no toca nada);
+--sin-prueba se la salta (lo usa estado.py para ir rápido)."""
 import glob, json, os, shutil, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit as kitmod
 import revisar_lote
 import generar_lote
+import validar
 
 RAIZ = kitmod.RAIZ
 fallos = 0
@@ -24,6 +27,7 @@ def error(msg, que_hacer):
 for ruta in ["CLAUDE.md", "README.md", "INSTALAR.md", "contrato-de-tarea.md", "DEMO.html", ".claude/settings.json", "perfiles/generico.md", "plantillas/fuentes/LICENCIAS.txt", "plantillas/plantillas.js", "plantillas/piezas.css", "plantillas/galeria.html",
              "plantillas/galeria.js", "plantillas/galeria.css", "plantillas/temas.json", "herramientas/generar_lote.py", "herramientas/render.cjs",
              "herramientas/revisar_lote.py", "herramientas/kit.py", "herramientas/estado.py", "herramientas/recortar.py", "herramientas/banco.py",
+             "herramientas/seguro.py", "herramientas/validar.py", "herramientas/noche.py", "herramientas/nuevo_cliente.py", "pruebas/prueba_varios_clientes.py",
              ".claude/skills/creativos-que-funcionan/references/fuentes.md", ".claude/skills/creativos-que-funcionan/references/metaforas-y-fotos.md"] + \
             [f".claude/skills/{s}/SKILL.md" for s in ("empezar", "angulos-y-textos", "generar-lote", "revisar-lote", "adaptar-negocio",
                                                        "diseno-grafico", "arquitectura-de-conversion", "ux-ui", "creativos-que-funcionan")] + \
@@ -110,11 +114,16 @@ for c in clientes:
     if os.path.exists(cal):
         malos = [k_ for k_, v in json.load(open(cal, encoding="utf-8")).items() if v.get("nivel") == "repasar"]
         (ok(f"{n}: recortes con el borde bien") if not malos else aviso(f"{n}: repasar en Photoroom los recortes {', '.join(malos)}"))
+    _, rotos = validar.validar_cliente(c)
+    for e in rotos:
+        if "huecos" not in e and "falta cliente.md" not in e and "el kit no se puede usar" not in e:   # esos ya salen arriba
+            error(e, "Corrígelo en la carpeta del cliente (o pide a Claude «revisa los datos de <cliente>»).")
     for lj in sorted(glob.glob(os.path.join(c, "lotes", "*", "lote.json"))):
-        try:
-            json.load(open(lj, encoding="utf-8"))
-        except Exception as e:
-            error(f"{os.path.relpath(lj, RAIZ)} no es válido: {e}", "Pide a Claude que lo arregle (skill revisar-lote).")
+        _, rotos = validar.validar_lote(os.path.dirname(lj))
+        if not rotos:
+            ok(f"{os.path.relpath(os.path.dirname(lj), RAIZ)}: los datos del lote se pueden usar")
+        for e in rotos:
+            error(e, "Pide a Claude que lo arregle (skill revisar-lote).")
 
 # 4. La revisión automática pilla lo que tiene que pillar (casos conocidos)
 tmp = tempfile.mkdtemp()
@@ -136,6 +145,7 @@ try:
         ("falta el titular", {"imagen": {"subtitulo": "Hola"}}, "titular"),
         ("recorte que no está", {"plantilla": "producto", "imagen": {"recorte": "nada", "palabra": "Hola"}}, "recorte"),
         ("foto de banco sin crédito", {"origen": "banco libre", "foto": "fotos/banco/llave.jpg"}, "banco"),
+        ("foto que no está", {"foto": "fotos/no-existe.jpg"}, "foto"),
         ("foto de banco presentada como del cliente", {"origen": "banco libre", "imagen": {"titular": "Así es nuestro taller por dentro"}}, "banco"),
         ("juego con el logo desconocido", {"juego": "bailar"}, "juego"),
         ("juego con el símbolo y el kit sin símbolo", {"juego": "gigante"}, "juego"),
@@ -191,7 +201,7 @@ malas = [k for k, v in lic.items() if bool(banco.licencia_valida(k)) != v]
 # 5. El lote de ejemplo pasa la revisión
 ej = os.path.join(RAIZ, "clientes", "nucleo-pilates", "lotes", "2026-11-30")
 if os.path.exists(os.path.join(ej, "lote.json")):
-    r = revisar_lote.revisar(ej)
+    r = revisar_lote.revisar(ej, guardar=False)   # comprobar no cambia nada
     (ok(f"Lote de ejemplo: {r['totales']['comprobaciones']} comprobaciones, 0 errores") if not r["totales"]["errores"]
      else error(f"El lote de ejemplo tiene {r['totales']['errores']} errores", "Ejecuta python3 herramientas/revisar_lote.py clientes/nucleo-pilates/lotes/2026-11-30."))
 
@@ -202,6 +212,33 @@ if os.path.exists(d):
     (ok(f"DEMO.html autocontenida ({len(t) // 1024} KB, sin enlaces de fuera)") if "window.DATOS" in t and "https://fonts" not in t and "<script src" not in t
      else error("DEMO.html no está completa o carga cosas de internet", "Regenérala: python3 herramientas/generar_lote.py clientes/nucleo-pilates --demo"))
 
+# 6b. Datos rotos: mensajes claros, sin que el programa se caiga
+tmp = tempfile.mkdtemp()
+try:
+    lf = os.path.join(tmp, "clientes", "prueba", "lotes", "2099-01-01")
+    os.makedirs(lf)
+    rotos = [
+        ("JSON mal escrito", '{"creativos": [{"id": "C01",, }]}', "línea 1"),
+        ("concepto sin formatos", json.dumps({"creativos": [{"id": "C01", "angulo": "oferta", "plantilla": "precio"}]}), "formatos"),
+        ("formato que no existe", json.dumps({"creativos": [{"id": "C01", "angulo": "oferta", "plantilla": "precio", "formatos": ["cuadradito"]}]}), "cuadradito"),
+        ("ids repetidos", json.dumps({"creativos": [{"id": "C01", "angulo": "oferta", "plantilla": "precio", "formatos": ["cuadrado"]},
+                                                     {"id": "c01", "angulo": "dolor", "plantilla": "tipografica", "formatos": ["cuadrado"]}]}), "se repite"),
+        ("foto de otra carpeta", json.dumps({"creativos": [{"id": "C01", "angulo": "oferta", "plantilla": "precio", "formatos": ["cuadrado"],
+                                                           "foto": "../../otro-cliente/fotos/a.jpg"}]}), "fuera de la carpeta"),
+        ("lote en la carpeta de otro cliente", json.dumps({"cliente": "otro", "creativos": [{"id": "C01", "angulo": "oferta", "plantilla": "precio", "formatos": ["cuadrado"]}]}), "carpeta de"),
+        ("imagen que no es un objeto", json.dumps({"creativos": [{"id": "C01", "angulo": "oferta", "plantilla": "precio", "formatos": ["cuadrado"], "imagen": "hola"}]}), "imagen"),
+    ]
+    for nombre, texto, clave in rotos:
+        open(os.path.join(lf, "lote.json"), "w", encoding="utf-8").write(texto)
+        try:
+            _, errs = validar.validar_lote(lf)
+            (ok(f"Datos rotos: {nombre} → mensaje claro") if any(clave in e for e in errs)
+             else error(f"Datos rotos: {nombre} no se detecta ({errs})", "Revisa herramientas/validar.py."))
+        except Exception as e:
+            error(f"Datos rotos: {nombre} hace caer el programa ({e})", "Revisa herramientas/validar.py.")
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
 # 7. Cómo se harán los PNG aquí (informativo)
 if generar_lote.hay_playwright():
     ok("PNG: Playwright disponible (el más rápido)")
@@ -209,6 +246,19 @@ elif generar_lote.buscar_chrome():
     ok(f"PNG: Chrome sin ventana ({generar_lote.buscar_chrome()})")
 else:
     aviso("PNG: no hay Chrome, Edge ni Brave. Las piezas se descargan desde la galería con «Descargar PNG».")
+
+# 8. Varios clientes a la vez (en una copia: no toca nada de aquí)
+if "--sin-prueba" not in sys.argv:
+    r = subprocess.run([sys.executable, os.path.join(RAIZ, "pruebas", "prueba_varios_clientes.py"), "--rapida"], capture_output=True, text=True, timeout=600)
+    pasos = [l for l in r.stdout.splitlines() if l.startswith("  ok")]
+    if r.returncode == 0:
+        ok(f"Varios clientes a la vez: {len(pasos)} comprobaciones (alta sin pisar, noche con clientes rotos, cada uno con lo suyo, demo)")
+    else:
+        for l in r.stdout.splitlines():
+            if l.startswith("  FALLO"):
+                error(f"Varios clientes: {l[9:]}", "Ejecuta python3 pruebas/prueba_varios_clientes.py para ver el detalle.")
+        if "FALLO" not in r.stdout:
+            error(f"La prueba con varios clientes no ha terminado: {(r.stdout + r.stderr)[-300:]}", "Ejecuta python3 pruebas/prueba_varios_clientes.py.")
 
 print()
 print("Sin errores." if not fallos else f"{fallos} error(es). Arregla lo que dice cada ERROR y vuelve a ejecutarlo.")

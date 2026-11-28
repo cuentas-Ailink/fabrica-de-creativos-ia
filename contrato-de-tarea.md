@@ -34,4 +34,6 @@ Antes de cada lote, la fábrica se compromete a esto. Si algo no se cumple, lo d
 ## Fallos
 - Si falta el kit o `cliente.md`, para y dice qué falta y cómo conseguirlo.
 - Si no hay forma de hacer los PNG en ese ordenador, deja la galería y explica cómo descargarlos desde ella.
-- Si algo se queda a medias, el resumen dice qué piezas faltan.
+- Si los datos de un cliente están rotos (un JSON mal escrito, un formato que no existe, una foto que falta), para con ese cliente y dice qué es y en qué línea.
+- Las piezas nuevas se hacen aparte y solo se colocan cuando están todas: si el render se corta, el lote anterior queda entero. Nunca se entrega un lote a medias.
+- Con varios clientes, si uno falla los demás siguen, y el resumen dice cuál ha fallado y por qué. Un cliente nunca usa ni pisa lo de otro.

@@ -2,9 +2,9 @@
 
 Cada semana prepara, para cada cliente, entre 20 y 30 anuncios para Instagram y Facebook con sus textos, listos para subir a Meta Ads: en cuadrado, vertical, historia o reel y carrusel, ordenados por ángulo y revisados. Funciona desde la app de Claude, sin programar y sin pagar generaciones de imagen.
 
-Viene montada con un estudio de pilates de ejemplo (Núcleo Pilates Estudio, Ruzafa, València; ficticio) y se adapta a cualquier cliente con una frase: «nuevo cliente: una cafetería de especialidad en Gràcia».
+Viene montada con un estudio de pilates de ejemplo (Núcleo Pilates Estudio, Ruzafa, València; ficticio) y tres ejemplos ficticios más (Taller Bielas, Peluquería Melena y Gestoría Arrieta), y se adapta a cualquier cliente con una frase: «nuevo cliente: una cafetería de especialidad en Gràcia». Lleva todos los clientes que quieras a la vez: cada uno en su carpeta, sin mezclarse.
 
-Para verla sin instalar nada, abre **`DEMO.html`** con doble clic: un lote real de 30 creativos (38 PNG) que se va llenando solo.
+Para verla sin instalar nada, abre **`DEMO.html`** con doble clic: el último lote de cada cliente de ejemplo, que se va llenando solo. Se cambia de cliente en la columna de la izquierda.
 
 ## Que no parezca hecho con IA
 
@@ -18,7 +18,7 @@ La fábrica aplica siempre, en cualquier negocio, tres skills de diseño (`.clau
 - **Revisa antes de entregar.** Un programa comprueba más de 1.000 cosas por lote, midiendo cada pieza renderizada: **una sola llamada a la acción**, **como mucho 20 palabras o el 20 % de la imagen**, **ninguna letra por debajo de 30 px** (11 px en el móvil), el contraste del botón (4,5 : 1 el texto, 3 : 1 contra el fondo), largos de Meta, contraste de cada fondo, promesas de salud o de peso, preguntas sobre rasgos personales («¿Te duele…?»), palabras que la marca no usa, precios que no están en la ficha, texto que no cabe y lo que tapan el nombre y el botón en las historias. Después Claude mira cada pieza (que se entienda en 2 segundos, faltas, coherencia, voz de la marca) y apunta cada corrección con el antes, el después y el motivo.
 - **Deja el CSV para Meta.** `textos-del-anuncio.csv`, una fila por anuncio, con las columnas de la importación masiva de Meta Ads, el botón ya traducido (Reservar → `BOOK_TRAVEL`), el enlace con UTM por anuncio y el nombre de cada PNG.
 - **Te lo enseña en una galería.** Filtros por formato y ángulo, vista ampliada, vista en el móvil (feed e historia, con las zonas que tapa Instagram), tabla de textos y la revisión. Es un archivo que se abre con doble clic y se puede mandar al cliente.
-- **Trabaja de noche.** Con una tarea programada en la app de Claude, el domingo por la noche deja el lote hecho; el lunes por la mañana una persona lo revisa y lo entrega.
+- **Trabaja de noche, con todos tus clientes.** Con una tarea programada en la app de Claude, el domingo por la noche deja hechos los lotes de todos los clientes, varios a la vez y cada uno con lo suyo; el lunes por la mañana una persona los revisa y los entrega. Si un cliente falla (una ficha mal escrita, una foto que falta), los demás salen igual, el que falla se queda como estaba y el resumen dice cuál y por qué.
 
 ## Cuánto tarda (medido)
 
@@ -31,6 +31,7 @@ Lote de ejemplo: 30 creativos, 38 PNG, en un ordenador de 4 núcleos con Linux.
 | PNG con Chrome sin ventana (lo que usa un Mac con Chrome) | 7,7 a 8,7 s |
 | PNG desde la galería («Descargar PNG», en el navegador) | 3,7 s, ZIP con los 38 PNG y el CSV |
 | Revisión automática | menos de 0,1 s (1.053 comprobaciones) |
+| Tanda de la noche con los 4 clientes de ejemplo a la vez (136 PNG, Playwright) | 5,3 s en total |
 
 Lo que de verdad lleva tiempo es la revisión de una persona: unos 10 o 15 minutos por lote. En un Mac los tiempos de Chrome serán parecidos; la galería enseña los de cada lote, medidos en ese ordenador.
 
@@ -58,7 +59,12 @@ Lo que de verdad lleva tiempo es la revisión de una persona: unos 10 o 15 minut
 | `herramientas/kit.py` | Lee el kit de marca (el del sistema «Kit de marca IA» o uno hecho a mano). |
 | `herramientas/recortar.py` | Quita el fondo de una foto (para el lenguaje E), gratis y en el ordenador, y avisa si el borde hay que repasarlo a mano. |
 | `herramientas/banco.py` | Busca fotos de banco libre (Openverse y, si no responde, Wikimedia Commons) con licencia que permita un anuncio (CC0, dominio público o CC BY), las baja y apunta su crédito. |
-| `herramientas/comprobar.py` | Comprueba que todo está bien montado. |
+| `herramientas/noche.py` | La tanda de la noche: genera los lotes pendientes de todos los clientes, varios a la vez, sigue aunque uno falle y deja el resumen en `tandas/`. |
+| `herramientas/nuevo_cliente.py` | Da de alta la carpeta de un cliente nuevo sin pisar nunca la de otro (avisa si ya existe, también con otras mayúsculas o tildes). |
+| `herramientas/validar.py` | Comprueba antes de generar que los datos de un cliente se pueden usar y, si no, dice en claro qué falla y en qué línea. |
+| `herramientas/seguro.py` | Escrituras seguras (cada archivo se escribe aparte y se cambia de golpe: nunca queda uno a medias) y el aviso de «ya se está generando». |
+| `herramientas/comprobar.py` | Comprueba que todo está bien montado, y pasa la prueba con varios clientes. |
+| `pruebas/prueba_varios_clientes.py` | La prueba con varios clientes: en una copia, da de alta uno nuevo, mete dos rotos, genera todos a la vez y comprueba que ninguno pisa a otro. |
 | `herramientas/estado.py` | Dice qué pasos de la puesta en marcha están hechos. |
 
 Solo usa Python 3 (el que trae el Mac) y el Chrome, Edge o Brave del ordenador. Nada que instalar aparte.

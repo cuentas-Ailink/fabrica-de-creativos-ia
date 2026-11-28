@@ -2,6 +2,7 @@
  "cliente": "peluqueria-melena",
  "fecha": "2026-12-07",
  "nombre": "Lote semana 50 · diagnóstico de color y corte",
+ "ejemplo": true,
  "url": "https://melena.es/cita",
  "oferta": "Diagnóstico de color gratis (15 min) · Corte 28 €",
  "creativos": [

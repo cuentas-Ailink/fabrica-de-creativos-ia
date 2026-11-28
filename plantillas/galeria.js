@@ -103,6 +103,15 @@
     $('#kit-fuentes').innerHTML = '<div><b style="font-family:' + esc(kit.fuentes.titulares) + '">Aa</b><span>' + esc(fam(kit.fuentes.titulares)) + ' · titulares</span></div>' +
       '<div><b style="font-family:' + esc(kit.fuentes.texto) + '">Aa</b><span>' + esc(fam(kit.fuentes.texto)) + ' · textos</span></div>';
     if (lote.ejemplo || kit.ejemplo) $('#nota-ejemplo').hidden = false;
+    // La demo lleva varios clientes de ejemplo: uno cada vez, con sus datos, su kit y sus fotos.
+    var CL = window.CLIENTES;
+    if (CL && CL.length > 1) {
+      $('#clientes-demo').hidden = false;
+      $('#f-clientes').innerHTML = CL.map(function (x, j) {
+        return '<button data-cliente="' + esc(x.id) + '" class="' + (j === window.CLIENTE ? 'on' : '') + '"' + (j === window.CLIENTE ? ' aria-current="true"' : '') +
+          '><span>' + esc(x.nombre) + '</span><span class="n">' + esc(String(x.png)) + '</span></button>';
+      }).join('');
+    }
     var t = DATOS.tiempos || {};
     var ngs = {}; lote.creativos.forEach(function (c) { ngs[c.angulo] = 1; });
     var cif = [['Creativos', tarjetas.length], ['Archivos PNG', piezas.length], ['Ángulos', Object.keys(ngs).length], ['Plantillas', uniq(lote.creativos.map(function (c) { return c.plantilla; })).length]];
@@ -134,6 +143,10 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.filtros button');
     if (!b) return;
+    if (b.dataset.cliente) {   // demo con varios clientes: se cambia por la dirección (#cliente) y se recarga
+      if (b.dataset.cliente !== window.CLIENTES[window.CLIENTE].id) location.hash = b.dataset.cliente;
+      return;
+    }
     filtro[b.dataset.k] = b.dataset.v;
     pintarFiltros(); colocar();
     if (vistaActual !== 'creativos') cambiarVista('creativos');
@@ -192,6 +205,7 @@
     rejilla.style.height = Math.max.apply(null, alt) + 'px';
     ancho = W;
   }
+  if (window.CLIENTES) window.addEventListener('hashchange', function () { location.reload(); });
   window.addEventListener('resize', function () { if (rejilla.clientWidth !== ancho) colocar(); escalarTelefonos(); });
   setInterval(function () {   // los carruseles pasan solos
     tarjetas.forEach(function (t) {
@@ -295,6 +309,7 @@
     if (e.key === 'ArrowRight') mover(1);
     if (e.key === 'ArrowLeft') mover(-1);
   });
+  if (window.CLIENTES) window.addEventListener('hashchange', function () { location.reload(); });
   window.addEventListener('resize', function () { if (actual) pintarCaja(); });
 
   /* ---------- Pestañas ---------- */

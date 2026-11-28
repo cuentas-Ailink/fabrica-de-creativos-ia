@@ -24,16 +24,19 @@ def es_ejemplo(c):
 def main():
     cs = clientes()
     propios = [c for c in cs if not es_ejemplo(c)]
-    activo = propios[0] if propios else (cs[0] if cs else None)
+    ejemplos = [c for c in cs if es_ejemplo(c)]
+    principal = next((c for c in ejemplos if os.path.basename(c) == "nucleo-pilates"), ejemplos[0] if ejemplos else None)
+    activo = propios[0] if propios else (principal or (cs[0] if cs else None))
     nombre = os.path.basename(activo) if activo else "—"
     pasos = []
 
     if not cs:
         pasos.append(("Tu cliente", "falta", "No hay ningún cliente. Dime a qué se dedica en una frase y lo preparo."))
     elif propios:
-        pasos.append(("Tu cliente", "hecho", ", ".join(os.path.basename(c) for c in propios)))
+        pasos.append(("Tu cliente", "hecho", ", ".join(os.path.basename(c) for c in propios) + (f" (el estado de abajo es de {os.path.basename(activo)}; la tanda de la noche hace todos)" if len(propios) > 1 else "")))
     else:
-        pasos.append(("Tu cliente", "ejemplo", "Núcleo Pilates (el de ejemplo). Falta elegir: probar con él o con un cliente tuyo."))
+        otros = f" y {len(ejemplos) - 1} más de ejemplo ({', '.join(os.path.basename(c) for c in ejemplos if c != principal)})" if len(ejemplos) > 1 else ""
+        pasos.append(("Tu cliente", "ejemplo", f"{os.path.basename(activo)} (el de ejemplo){otros}. Falta elegir: probar con él o con un cliente tuyo."))
 
     if activo:
         try:
@@ -78,7 +81,17 @@ def main():
     print()
     motor = "Playwright" if hay_playwright() else ("Chrome sin ventana" if buscar_chrome() else "ninguno: los PNG se descargan desde la galería")
     print(f"Cómo se hacen los PNG en este ordenador: {motor}.")
-    r = subprocess.run([sys.executable, os.path.join(RAIZ, "herramientas", "comprobar.py")], capture_output=True, text=True)
+    tandas = sorted(glob.glob(os.path.join(RAIZ, "tandas", "*.json")))
+    if tandas:
+        try:
+            t = json.load(open(tandas[-1], encoding="utf-8"))
+            cuenta = t.get("cuenta", {})
+            mal = cuenta.get("fallo", []) + cuenta.get("con errores", [])
+            print(f"Última tanda de la noche ({t['inicio'][:16].replace('T', ' ')}): {len(cuenta.get('bien', []))} lotes hechos"
+                  + (f", necesitan a una persona: {', '.join(mal)}." if mal else ", sin fallos."))
+        except Exception:
+            pass
+    r = subprocess.run([sys.executable, os.path.join(RAIZ, "herramientas", "comprobar.py"), "--sin-prueba"], capture_output=True, text=True)
     print("Todo bien montado." if "Sin errores" in r.stdout else "Hay algo mal montado: ejecuta python3 herramientas/comprobar.py.")
 
 

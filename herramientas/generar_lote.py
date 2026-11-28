@@ -13,14 +13,25 @@ Motores para los PNG, de más rápido a más sencillo:
   playwright  si Node y Playwright ya están instalados (la nube de Claude los trae).
   chrome      Google Chrome, Chromium, Edge o Brave instalados: los usa sin ventana. Nada que instalar.
   ninguno     solo la galería: los PNG se descargan desde ella con «Descargar PNG» (en Chrome).
+
+Seguro con varios clientes: antes de nada valida los datos (validar.py) y, si algo está roto, para y dice qué.
+Las piezas se hacen en una carpeta de trabajo dentro del lote y solo se colocan cuando están todas: si el render
+falla a mitad, el lote anterior queda como estaba. Cada archivo se escribe con un temporal que luego se renombra.
+Un cerrojo impide generar el mismo lote dos veces a la vez. Solo toca la carpeta de su cliente.
+
+Sale con: 0 listo · 1 la revisión encuentra errores · 2 datos rotos · 3 ese lote ya se está generando · 4 otro fallo.
 """
-import base64, csv, datetime, glob, html, io, json, os, platform, random, re, shutil, struct, subprocess, sys, tempfile, time, zlib
+import base64, csv, datetime, glob, hashlib, html, io, json, os, platform, random, re, shutil, struct, subprocess, sys, tempfile, time, traceback, zlib
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit as kitmod
 import revisar_lote
+import seguro
+import validar
+
+LISTO, CON_ERRORES, DATOS_ROTOS, OCUPADO, FALLO = 0, 1, 2, 3, 4
 
 RAIZ = kitmod.RAIZ
 PLANT = os.path.join(RAIZ, "plantillas")
@@ -37,13 +48,19 @@ CHROMES = [
 
 
 def carpeta_del_lote(arg):
+    """clientes/<cliente> → su lote más reciente; clientes/<cliente>/lotes/<fecha> → ese. Siempre dentro de clientes/."""
     p = os.path.abspath(arg if os.path.exists(arg) else os.path.join(RAIZ, "clientes", arg))
-    if os.path.exists(os.path.join(p, "lote.json")):
-        return p
-    lotes = sorted(glob.glob(os.path.join(p, "lotes", "*", "lote.json")))
-    if not lotes:
-        sys.exit(f"No encuentro ningún lote en {p}. Primero escribe los ángulos y textos (skill angulos-y-textos).")
-    return os.path.dirname(lotes[-1])
+    if not os.path.isdir(p):
+        raise seguro.DatosRotos(f"No existe {arg}. Los clientes están en clientes/<nombre> (por ejemplo clientes/nucleo-pilates).")
+    if not os.path.exists(os.path.join(p, "lote.json")):
+        lotes = sorted(glob.glob(os.path.join(p, "lotes", "*", "lote.json")))
+        if not lotes:
+            raise seguro.DatosRotos(f"No encuentro ningún lote en {os.path.relpath(p, RAIZ)}. Primero escribe los ángulos y textos (skill angulos-y-textos).")
+        p = os.path.dirname(lotes[-1])
+    # El cliente se deduce de la ruta (clientes/<cliente>/lotes/<fecha>): fuera de ahí se mezclarían kit, fotos y lote.
+    if os.path.basename(os.path.dirname(p)) != "lotes" or not os.path.isdir(os.path.dirname(os.path.dirname(p))):
+        raise seguro.DatosRotos(f"El lote tiene que estar en clientes/<cliente>/lotes/<fecha>/, y está en {p}.")
+    return p
 
 
 def piezas(lote):
@@ -88,7 +105,15 @@ def foto_ligera(ruta, lado=1400, calidad=80):
     if os.path.exists(destino) and os.path.getmtime(destino) >= os.path.getmtime(ruta):
         return destino
     os.makedirs(carpeta, exist_ok=True)
-    return destino if comprimir_jpg(ruta, destino, lado, calidad) else ruta
+    tmp = seguro.ruta_temporal(destino)   # el programa escribe el temporal y luego se renombra: nunca una foto a medias
+    try:
+        if comprimir_jpg(ruta, tmp, lado, calidad):
+            os.replace(tmp, destino)
+            return destino
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+    return ruta
 
 
 def resolver_foto(clave, carpeta_cliente, kit):
@@ -97,7 +122,7 @@ def resolver_foto(clave, carpeta_cliente, kit):
     if f:
         return f["ruta"], f["foco"], f["alt"]
     for ruta in (os.path.join(carpeta_cliente, clave), os.path.join(carpeta_cliente, "fotos", clave)):
-        if os.path.isfile(ruta):
+        if os.path.isfile(ruta) and seguro.dentro_de(ruta, carpeta_cliente):   # nunca la foto de otro cliente
             return ruta, [0.5, 0.5], ""
     return None, None, None
 
@@ -159,7 +184,9 @@ def recortes(lote, carpeta_cliente):
                     from PIL import Image
                     import recortar
                     os.makedirs(os.path.dirname(ligera), exist_ok=True)
-                    recortar.guardar(recortar.ajustar(Image.open(ruta)), ligera)
+                    tmp = seguro.ruta_temporal(ligera)
+                    recortar.guardar(recortar.ajustar(Image.open(ruta)), tmp)
+                    os.replace(tmp, ligera)
                 ruta = ligera
             except Exception:
                 pass
@@ -197,38 +224,103 @@ def hacer_csv(lote, kit):
 def mediciones(carpeta_lote):
     """Tiempos medidos con otros motores (los apunta Claude al probar el lote: [[«qué», segundos], …])."""
     p = os.path.join(carpeta_lote, "mediciones.json")
-    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+    return seguro.leer_json(p) if os.path.exists(p) else []
 
 
-def montar_galeria(carpeta_lote, destino, demo=False, tiempos=None):
-    lote = json.load(open(os.path.join(carpeta_lote, "lote.json"), encoding="utf-8"))
-    carpeta_cliente = os.path.dirname(os.path.dirname(carpeta_lote))
+UI = [("Geist", os.path.join(PLANT, "fuentes", "geist.woff2")), ("Geist Mono", os.path.join(PLANT, "fuentes", "geistmono.woff2"))]
+
+
+def datos_galeria(carpeta_lote, demo=False, tiempos=None):
+    """Lo que lleva dentro la galería de un lote: solo su lote, su kit y sus fotos (nunca los de otro cliente)."""
+    lote = seguro.leer_json(os.path.join(carpeta_lote, "lote.json"))
+    carpeta_cliente = os.path.dirname(os.path.dirname(os.path.abspath(carpeta_lote)))
     k = kitmod.cargar(carpeta_cliente)
     rev = None
     pr = os.path.join(carpeta_lote, "revision.json")
     if os.path.exists(pr):
-        rev = json.load(open(pr, encoding="utf-8"))
-    ui = [("Geist", os.path.join(PLANT, "fuentes", "geist.woff2")), ("Geist Mono", os.path.join(PLANT, "fuentes", "geistmono.woff2"))]
+        try:
+            rev = seguro.leer_json(pr)
+        except seguro.DatosRotos:
+            rev = None   # se rehace al revisar
     kit_js = {x: k[x] for x in ("nombre", "nombre_corto", "usuario", "web", "colores", "nombres_colores", "fuentes", "logo", "avatar", "tono", "lema", "ejemplo",
                                 "estilo", "estilo_del_kit", "simbolo")}
     fs, focos, alts = fotos(lote, carpeta_cliente, k, *((1080, 72) if demo else (1400, 80)))
-    datos = {"lote": lote, "kit": kit_js, "temas": json.load(open(os.path.join(PLANT, "temas.json"), encoding="utf-8")),
+    datos = {"lote": lote, "kit": kit_js, "temas": seguro.leer_json(os.path.join(PLANT, "temas.json")),
              "fotos": fs, "focos": focos, "alts": alts, "recortes": recortes(lote, carpeta_cliente), "logo": k["logo"], "revision": rev,
              "csv": hacer_csv(lote, k), "tiempos": tiempos, "demo": demo, "mediciones": mediciones(carpeta_lote)}
+    return datos, k, lote
+
+
+def _html(titulo, caras, datos_js):
     leer = lambda n: open(os.path.join(PLANT, n), encoding="utf-8").read()
     trozos = {
-        "__TITULO__": html.escape(f"{k['nombre']} · {lote.get('nombre', 'Lote')}"),
-        "__CSS_FUENTES__": kitmod.font_face_css(k["caras"], ui),
+        "__TITULO__": html.escape(titulo),
+        "__CSS_FUENTES__": kitmod.font_face_css(caras, UI),
         "__CSS_PIEZAS__": leer("piezas.css"),
         "__CSS_GALERIA__": leer("galeria.css"),
-        "__DATOS__": json.dumps(datos, ensure_ascii=False).replace("</", "<\\/"),
+        "__DATOS__": datos_js,
         "__JS_PLANTILLAS__": leer("plantillas.js"),
         "__JS_GALERIA__": leer("galeria.js"),
     }
-    plantilla = leer("galeria.html")
-    salida = re.sub("|".join(trozos), lambda m: trozos[m.group(0)], plantilla)
-    open(destino, "w", encoding="utf-8").write(salida)
+    return re.sub("|".join(trozos), lambda m: trozos[m.group(0)], leer("galeria.html"))
+
+
+def _js(datos):
+    return json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
+
+
+def montar_galeria(carpeta_lote, destino, demo=False, tiempos=None):
+    datos, k, lote = datos_galeria(carpeta_lote, demo, tiempos)
+    seguro.escribir(destino, _html(f"{k['nombre']} · {lote.get('nombre', 'Lote')}", k["caras"], _js(datos)))
     return lote, k
+
+
+def es_ejemplo(carpeta_cliente):
+    """Un cliente de ejemplo (ficticio) lleva «<!-- Ejemplo» en su cliente.md. Solo esos entran en DEMO.html."""
+    p = os.path.join(carpeta_cliente, "cliente.md")
+    try:
+        return "<!-- ejemplo" in open(p, encoding="utf-8").read().lower()
+    except OSError:
+        return False
+
+
+def lotes_para_la_demo(primero):
+    """El lote pedido y el último lote generado de cada otro cliente de ejemplo. Los clientes reales nunca entran:
+    la demo se enseña y se comparte, y no debe llevar datos de nadie."""
+    out = [os.path.abspath(primero)]
+    for c in sorted(glob.glob(os.path.join(RAIZ, "clientes", "*"))):
+        if not os.path.isdir(c) or not es_ejemplo(c) or os.path.abspath(c) == os.path.dirname(os.path.dirname(out[0])):
+            continue
+        hechos = [os.path.dirname(p) for p in sorted(glob.glob(os.path.join(c, "lotes", "*", "tiempos.json")))]
+        if hechos and not validar.validar(c, hechos[-1])[2]:
+            out.append(hechos[-1])
+    return out
+
+
+def montar_demo(primero, destino=None):
+    """DEMO.html: los lotes de todos los clientes de ejemplo en un solo archivo (doble clic, sin internet), con un
+    selector de cliente. Cada cliente sale con sus datos, su kit y sus fotos, como en su propia galería."""
+    destino = destino or os.path.join(RAIZ, "DEMO.html")
+    paquetes, caras = [], []
+    for carpeta in lotes_para_la_demo(primero):
+        pt = os.path.join(carpeta, "tiempos.json")
+        tiempos = seguro.leer_json(pt) if os.path.exists(pt) else None
+        datos, k, lote = datos_galeria(carpeta, demo=True, tiempos=tiempos)
+        datos["cliente"] = {"id": os.path.basename(os.path.dirname(os.path.dirname(carpeta))), "nombre": k["nombre"],
+                            "lote": lote.get("nombre", ""), "png": (tiempos or {}).get("png") or len(piezas(lote))}
+        paquetes.append(datos)
+        caras += [c for c in k["caras"] if c not in caras]
+    if len(paquetes) == 1:
+        js = _js(paquetes[0])
+    else:   # se elige el cliente con #<id> en la dirección (el selector de la demo la cambia y recarga)
+        js = ("(function () { var T = " + _js(paquetes) + ";\n"
+              "  var h = decodeURIComponent((location.hash || '').slice(1)), i = 0;\n"
+              "  T.forEach(function (d, j) { if (d.cliente.id === h) i = j; });\n"
+              "  window.CLIENTES = T.map(function (d) { return d.cliente; }); window.CLIENTE = i;\n"
+              "  return T[i]; })()")
+    k0 = paquetes[0]["kit"]
+    seguro.escribir(destino, _html(f"{k0['nombre']} · {paquetes[0]['lote'].get('nombre', 'Lote')}", caras, js))
+    return [p["cliente"]["id"] for p in paquetes]
 
 
 def hay_playwright():
@@ -270,79 +362,124 @@ def render_chrome(chrome, galeria, trabajos, salida, paralelo):
             raise RuntimeError(f"Chrome no hizo {t['archivo']}: {r.stderr[-400:]}")
     # Cada hilo usa su propio perfil de Chrome; el reparto por i % paralelo evita que dos compartan perfil a la vez.
     grupos = [[(i, t) for i, t in enumerate(trabajos) if i % paralelo == g] for g in range(paralelo)]
-    with ThreadPoolExecutor(paralelo) as ex:
-        list(ex.map(lambda g: [uno(x) for x in g], grupos))
-    # Medidas (si el texto cabe), con una pasada que mide todas las piezas.
-    t0 = time.time()
-    r = subprocess.run(_chrome_args(chrome, os.path.join(tmp, "medir")) + ["--virtual-time-budget=15000", "--dump-dom", url + "?medir=1"],
-                       capture_output=True, text=True, timeout=300)
-    m = re.search(r'<pre id="medidas"[^>]*>(.*?)</pre>', r.stdout, re.S)
-    medidas = json.loads(html.unescape(m.group(1))) if m and m.group(1).strip() else {}
-    json.dump(medidas, open(os.path.join(salida, "medidas.json"), "w"), indent=1)
-    shutil.rmtree(tmp, ignore_errors=True)
-    return time.time() - t0
+    try:
+        with ThreadPoolExecutor(paralelo) as ex:
+            list(ex.map(lambda g: [uno(x) for x in g], grupos))
+        # Medidas (si el texto cabe), con una pasada que mide todas las piezas.
+        t0 = time.time()
+        r = subprocess.run(_chrome_args(chrome, os.path.join(tmp, "medir")) + ["--virtual-time-budget=15000", "--dump-dom", url + "?medir=1"],
+                           capture_output=True, text=True, timeout=300)
+        m = re.search(r'<pre id="medidas"[^>]*>(.*?)</pre>', r.stdout, re.S)
+        medidas = json.loads(html.unescape(m.group(1))) if m and m.group(1).strip() else {}
+        seguro.escribir_json(os.path.join(salida, "medidas.json"), medidas)
+        return time.time() - t0
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
-def main():
-    args = sys.argv[1:]
-    if not args or args[0] in ("-h", "--help"):
-        print(__doc__)
-        return 0
-    motor = "auto"
-    demo = "--demo" in args
-    paralelo = 4
-    if "--motor" in args:
-        motor = args[args.index("--motor") + 1]
-    if "--paralelo" in args:
-        paralelo = int(args[args.index("--paralelo") + 1])
-    carpeta = carpeta_del_lote(args[0])
+def huella(carpeta_lote):
+    """Resumen de lo que entra en el lote (lote.json, cliente.md y kit): si no cambia, no hace falta volver a generarlo."""
+    carpeta_cliente = os.path.dirname(os.path.dirname(os.path.abspath(carpeta_lote)))
+    h = hashlib.sha256()
+    for p in (os.path.join(carpeta_lote, "lote.json"), os.path.join(carpeta_cliente, "cliente.md"), kitmod.ruta_kit(carpeta_cliente)):
+        if p and os.path.exists(p):
+            h.update(open(p, "rb").read())
+        h.update(b"\0")
+    return h.hexdigest()[:16]
+
+
+def colocar(obra, carpeta):
+    """Pone las piezas nuevas en su sitio de golpe: aparta las anteriores, mete las nuevas y, si algo falla a mitad,
+    devuelve las anteriores. Así nunca queda un lote con unas piezas viejas y otras nuevas."""
+    apartado = tempfile.mkdtemp(prefix=".anterior-", dir=carpeta)
+    movidos, puestos = [], []
+    try:
+        for nombre in list(FORMATOS) + ["medidas.json"]:
+            actual = os.path.join(carpeta, nombre)
+            if os.path.exists(actual):
+                os.replace(actual, os.path.join(apartado, nombre))
+                movidos.append(nombre)
+        for nombre in list(FORMATOS) + ["medidas.json"]:
+            nuevo = os.path.join(obra, nombre)
+            if os.path.exists(nuevo):
+                os.replace(nuevo, os.path.join(carpeta, nombre))
+                puestos.append(nombre)
+    except BaseException:
+        for nombre in puestos:
+            ruta = os.path.join(carpeta, nombre)
+            if os.path.isdir(ruta):
+                shutil.rmtree(ruta, ignore_errors=True)
+            elif os.path.exists(ruta):
+                os.remove(ruta)
+        for nombre in movidos:
+            os.replace(os.path.join(apartado, nombre), os.path.join(carpeta, nombre))
+        raise
+    finally:
+        shutil.rmtree(apartado, ignore_errors=True)
+
+
+def limpiar_restos(carpeta):
+    """Carpetas de trabajo de una generación que se cortó de golpe (se apagó el ordenador): fuera."""
+    for resto in glob.glob(os.path.join(carpeta, ".generando-*")) + glob.glob(os.path.join(carpeta, ".anterior-*")):
+        shutil.rmtree(resto, ignore_errors=True)
+    for resto in glob.glob(os.path.join(carpeta, ".*.tmp")):
+        try:
+            os.remove(resto)
+        except OSError:
+            pass
+
+
+def generar(carpeta, lote, motor, paralelo, demo):
     pasos, T0 = [], time.time()
-
     t = time.time()
-    lote = json.load(open(os.path.join(carpeta, "lote.json"), encoding="utf-8"))
     trabajos = piezas(lote)
-    for f in FORMATOS:   # limpia los PNG de una pasada anterior
-        shutil.rmtree(os.path.join(carpeta, f), ignore_errors=True)
-    for viejo in ("medidas.json", "revision.json"):
-        if os.path.exists(os.path.join(carpeta, viejo)):
-            os.remove(os.path.join(carpeta, viejo))
-    pre = revisar_lote.revisar(carpeta)   # revisión rápida antes de gastar tiempo en el render
+    # Revisión rápida antes de gastar tiempo en el render (sin las medidas del render anterior y sin tocar nada).
+    pre = revisar_lote.revisar(carpeta, usar_medidas=False, guardar=False)
     if pre["totales"]["errores"]:
         revisar_lote.imprimir(pre)
-        print("\nHay errores en el lote: corrígelos en lote.json antes de generar (o pide a Claude «revisa el lote»).")
-        return 1
+        print("\nHay errores en el lote: corrígelos en lote.json antes de generar (o pide a Claude «revisa el lote»). "
+              "No he tocado nada: el lote anterior sigue como estaba.")
+        return CON_ERRORES
+    limpiar_restos(carpeta)
     galeria = os.path.join(carpeta, "galeria.html")
-    montar_galeria(carpeta, galeria)
-    pasos.append(["Leer kit y lote, montar la galería", time.time() - t])
+    obra = tempfile.mkdtemp(prefix=".generando-", dir=carpeta)   # carpeta de trabajo: las piezas se hacen aquí
+    try:
+        galeria_obra = os.path.join(obra, "galeria.html")
+        montar_galeria(carpeta, galeria_obra)
+        pasos.append(["Leer kit y lote, montar la galería", time.time() - t])
 
-    if motor == "auto":
-        motor = "playwright" if hay_playwright() else ("chrome" if buscar_chrome() else "ninguno")
-    nombres = {"playwright": "Playwright", "chrome": "Chrome sin ventana", "ninguno": "sin render"}
-    print(f"Lote {os.path.relpath(carpeta, RAIZ)} · {len(lote['creativos'])} conceptos · {len(trabajos)} PNG · motor: {nombres.get(motor, motor)}")
+        if motor == "auto":
+            motor = "playwright" if hay_playwright() else ("chrome" if buscar_chrome() else "ninguno")
+        nombres = {"playwright": "Playwright", "chrome": "Chrome sin ventana", "ninguno": "sin render"}
+        print(f"Lote {os.path.relpath(carpeta, RAIZ)} · {len(lote['creativos'])} conceptos · {len(trabajos)} PNG · motor: {nombres.get(motor, motor)}")
+
+        t = time.time()
+        if motor == "playwright":
+            tj = os.path.join(obra, ".trabajos.json")
+            seguro.escribir_json(tj, trabajos)
+            r = subprocess.run(["node", os.path.join(RAIZ, "herramientas", "render.cjs"), galeria_obra, tj, obra, str(paralelo)], cwd=RAIZ)
+            if r.returncode:
+                raise RuntimeError("el render con Playwright ha fallado (prueba con: --motor chrome)")
+            pasos.append([f"Render de {len(trabajos)} PNG y medidas", time.time() - t])
+        elif motor == "chrome":
+            chrome = buscar_chrome()
+            if not chrome:
+                raise RuntimeError("no encuentro Chrome, Chromium, Edge ni Brave (abre galeria.html y usa «Descargar PNG»)")
+            tm = render_chrome(chrome, galeria_obra, trabajos, obra, paralelo)
+            pasos.append([f"Render de {len(trabajos)} PNG", time.time() - t - tm])
+            pasos.append(["Medir que todo el texto cabe", tm])
+        else:
+            print("Sin motor de render: abre galeria.html en Chrome y pulsa «Descargar PNG».")
+        if motor != "ninguno":
+            hechos = len(glob.glob(os.path.join(obra, "*", "*.png")))
+            if hechos != len(trabajos):
+                raise RuntimeError(f"el render ha hecho {hechos} de {len(trabajos)} PNG")
+        colocar(obra, carpeta)   # todas las piezas nuevas a la vez (con motor «ninguno», quita las viejas, que ya no valen)
+    finally:
+        shutil.rmtree(obra, ignore_errors=True)
 
     t = time.time()
-    if motor == "playwright":
-        tj = os.path.join(carpeta, ".trabajos.json")
-        json.dump(trabajos, open(tj, "w"))
-        r = subprocess.run(["node", os.path.join(RAIZ, "herramientas", "render.cjs"), galeria, tj, carpeta, str(paralelo)], cwd=RAIZ)
-        os.remove(tj)
-        if r.returncode:
-            print("El render con Playwright ha fallado. Prueba con: --motor chrome")
-            return 1
-        pasos.append([f"Render de {len(trabajos)} PNG y medidas", time.time() - t])
-    elif motor == "chrome":
-        chrome = buscar_chrome()
-        if not chrome:
-            print("No encuentro Chrome, Chromium, Edge ni Brave. Abre galeria.html y usa «Descargar PNG».")
-            return 1
-        tm = render_chrome(chrome, galeria, trabajos, carpeta, paralelo)
-        pasos.append([f"Render de {len(trabajos)} PNG", time.time() - t - tm])
-        pasos.append(["Medir que todo el texto cabe", tm])
-    else:
-        print("Sin motor de render: abre galeria.html en Chrome y pulsa «Descargar PNG».")
-
-    t = time.time()
-    open(os.path.join(carpeta, "textos-del-anuncio.csv"), "w", encoding="utf-8-sig").write(hacer_csv(lote, None))
+    seguro.escribir(os.path.join(carpeta, "textos-del-anuncio.csv"), "\ufeff" + hacer_csv(lote, None))
     res = revisar_lote.revisar(carpeta)
     pasos.append(["CSV para Meta y revisión automática", time.time() - t])
 
@@ -350,11 +487,11 @@ def main():
     hechos = len(glob.glob(os.path.join(carpeta, "*", "*.png")))
     maquina = f"{platform.system().replace('Darwin', 'macOS')} · {os.cpu_count()} núcleos"
     tiempos = {"pasos": [[p, round(s, 2)] for p, s in pasos], "total": round(total, 2), "motor": motor, "motor_nombre": nombres.get(motor, motor),
-               "png": hechos, "maquina": maquina, "fecha": datetime.datetime.now().isoformat(timespec="seconds")}
-    json.dump(tiempos, open(os.path.join(carpeta, "tiempos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+               "png": hechos, "maquina": maquina, "fecha": datetime.datetime.now().isoformat(timespec="seconds"), "huella": huella(carpeta)}
     montar_galeria(carpeta, galeria, tiempos=tiempos)   # la galería final ya lleva la revisión y los tiempos
+    seguro.escribir_json(os.path.join(carpeta, "tiempos.json"), tiempos)   # el último: si está, el lote está completo
     if demo:
-        montar_galeria(carpeta, os.path.join(RAIZ, "DEMO.html"), demo=True, tiempos=tiempos)
+        en_demo = montar_demo(carpeta)
 
     print()
     for p, s in pasos:
@@ -362,8 +499,62 @@ def main():
     print(f"  {total:6.1f} s  Total ({hechos} PNG, {maquina})")
     print()
     revisar_lote.imprimir(res)
-    print(f"\nListo: {os.path.relpath(galeria, RAIZ)}" + (" y DEMO.html" if demo else ""))
-    return 1 if res["totales"]["errores"] else 0
+    print(f"\nListo: {os.path.relpath(galeria, RAIZ)}" + (f" y DEMO.html ({len(en_demo)} clientes de ejemplo: {', '.join(en_demo)})" if demo else ""))
+    return CON_ERRORES if res["totales"]["errores"] else LISTO
+
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    motor, paralelo = "auto", 4
+    demo = "--demo" in args
+    try:
+        if "--motor" in args:
+            motor = args[args.index("--motor") + 1]
+            if motor not in ("auto", "playwright", "chrome", "ninguno"):
+                raise ValueError(f"--motor tiene que ser auto, playwright, chrome o ninguno (no «{motor}»).")
+        if "--paralelo" in args:
+            paralelo = int(args[args.index("--paralelo") + 1])
+            if not 1 <= paralelo <= 32:
+                raise ValueError
+    except IndexError:
+        print("Falta el valor después de --motor o --paralelo.")
+        return DATOS_ROTOS
+    except ValueError as e:
+        print(str(e) or "--paralelo tiene que ser un número entre 1 y 32.")
+        return DATOS_ROTOS
+    try:
+        carpeta = carpeta_del_lote(args[0])
+    except seguro.DatosRotos as e:
+        print(e)
+        return DATOS_ROTOS
+    carpeta_cliente = os.path.dirname(os.path.dirname(carpeta))
+    nombre = os.path.basename(carpeta_cliente)
+    _, lote, errores = validar.validar(carpeta_cliente, carpeta)
+    if errores:
+        print(f"No genero el lote de {nombre}: hay datos que no se pueden usar.")
+        for e in errores:
+            print(f"  - {e}")
+        print("No he tocado nada (ni este lote ni los de otros clientes). Corrígelo y vuelve a lanzarlo.")
+        return DATOS_ROTOS
+    try:
+        with seguro.Cerrojo(carpeta):
+            return generar(carpeta, lote, motor, paralelo, demo)
+    except seguro.Ocupado as e:
+        print(e)
+        return OCUPADO
+    except seguro.DatosRotos as e:
+        print(f"No genero el lote de {nombre}: {e}")
+        return DATOS_ROTOS
+    except KeyboardInterrupt:
+        print(f"\nParado. El lote de {nombre} sigue como estaba antes.")
+        return FALLO
+    except Exception as e:
+        print(f"Algo ha fallado al generar el lote de {nombre}: {e}. El lote anterior sigue como estaba.")
+        print("".join(traceback.format_exception(type(e), e, e.__traceback__)[-3:]), file=sys.stderr)
+        return FALLO
 
 
 if __name__ == "__main__":

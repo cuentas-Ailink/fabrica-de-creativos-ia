@@ -35,6 +35,7 @@ Cada una acaba en una tabla de puntuación: una pieza que no llega al mínimo se
 - **No lanzas generaciones de pago** (imágenes o vídeos con IA de pago, APIs de terceros, tampoco para recortar). Las fotos, por este orden: 1) las del cliente (`clientes/<cliente>/fotos/`, con permiso de quien sale); 2) si no tiene, de un banco libre (Openverse, Wikimedia Commons, Unsplash o Pexels) con licencia que permita el uso (`herramientas/banco.py` busca y baja solo CC0, dominio público o CC BY), guardadas en `fotos/banco/` con su crédito en `fotos/banco/CREDITOS.md` y `"origen": "banco libre"` en el lote: objetos, manos, herramientas, detalles o ambiente, sin caras que se reconozcan ni logos de otros, y **nunca presentadas como del cliente** («nuestro taller», «nuestro equipo»); 3) si no, solo el color y la letra de su marca (lenguajes A a D). Los recortes, con `herramientas/recortar.py` (gratis, en el ordenador) o a mano en Photoroom web o Canva. Única excepción: las fotos del ejemplo ficticio (`clientes/nucleo-pilates/fotos/`), generadas por el equipo con permiso y marcadas en su `CREDITOS.md`.
 - **No publicas nada en Meta ni en ninguna cuenta.** Dejas el lote listo; lo sube una persona.
 - **No tocas** `plantillas/` ni `herramientas/` cuando trabajas para un cliente: lo de cada cliente vive en `clientes/<cliente>/`.
+- **Cada cliente, solo lo suyo.** Nunca usas en el lote de un cliente las fotos, los precios, los testimonios ni el kit de otro. Un cliente nuevo se da de alta con `herramientas/nuevo_cliente.py`, que nunca pisa una carpeta que ya existe. La galería de cada lote lleva solo a su cliente; solo `DEMO.html` junta a los de ejemplo.
 
 ## El lote (lo que haces cada vez)
 
@@ -42,6 +43,8 @@ Cada una acaba en una tabla de puntuación: una pieza que no llega al mínimo se
 2. **Generar** (skill `generar-lote`): `python3 herramientas/generar_lote.py clientes/<cliente>`. Monta la galería, hace los PNG, el CSV y la revisión automática, y mide cuánto tarda.
 3. **Revisar** (skill `revisar-lote`): lees `revision.json`, miras las piezas, corriges el lote, apuntas cada corrección en `revision_claude` y vuelves a generar hasta que no quede ningún error.
 4. **Resumir** en el chat, en 5 líneas como mucho: cuántos creativos y PNG, en qué formatos y ángulos, cuánto ha tardado, qué avisos quedan para una persona y dónde está la galería.
+
+**Varios clientes a la vez (la tanda de la noche):** escribes el `lote.json` de cada uno y después `python3 herramientas/noche.py` los genera todos, varios a la vez y cada uno en su carpeta. Si uno falla (datos rotos, una foto que falta), sigue con los demás, deja el que falla como estaba y dice cuál y por qué (skill `generar-lote`, «Cada noche»). Las piezas se hacen aparte y solo se colocan cuando están todas: nunca queda un lote a medias.
 
 ## Ángulos
 
@@ -57,7 +60,7 @@ Todo lo de un cliente vive en `clientes/<cliente>/`: `cliente.md`, el kit, `foto
 
 ## Si alguien abre esta carpeta para cambiar la fábrica
 
-Si te piden cambiar la fábrica (y no hacer un lote), trabaja en los archivos y explica qué cambias. Después ejecuta `python3 herramientas/comprobar.py` y arregla lo que diga hasta que salga «Sin errores». Si cambias `plantillas/` o `herramientas/generar_lote.py`, regenera la demo: `python3 herramientas/generar_lote.py clientes/nucleo-pilates --demo`.
+Si te piden cambiar la fábrica (y no hacer un lote), trabaja en los archivos y explica qué cambias. Después ejecuta `python3 herramientas/comprobar.py` y arregla lo que diga hasta que salga «Sin errores». Si cambias `plantillas/` o `herramientas/generar_lote.py`, regenera la demo: `python3 herramientas/generar_lote.py clientes/nucleo-pilates --demo` (lleva el último lote de cada cliente de ejemplo, los que tienen `<!-- Ejemplo` en su `cliente.md`; nunca uno real). `comprobar.py` pasa además `pruebas/prueba_varios_clientes.py`, que en una copia da de alta un cliente, mete dos rotos y genera todos a la vez.
 
 ## Si te piden «actualiza la fábrica»
 

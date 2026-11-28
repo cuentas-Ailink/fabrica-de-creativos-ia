@@ -11,7 +11,10 @@ También acepta kits hechos a mano: colores como {"rol": "#hex"}, {"rol": {"hex"
 Uso suelto:
     python3 herramientas/kit.py clientes/nucleo-pilates     → enseña el kit ya normalizado
 """
-import base64, glob, json, os, re, sys, urllib.request
+import base64, glob, json, os, re, shutil, sys, tempfile, urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seguro
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTES = os.path.join(RAIZ, "plantillas", "fuentes")
@@ -65,14 +68,25 @@ def descargar_fuente(familia, ejes=None):
             bloques = re.findall(r"/\* latin \*/\s*@font-face \{(.*?)\}", css, re.S)
             if not bloques:
                 continue
-            hechos = []
-            for bloque in bloques:
-                src = re.search(r"url\((.*?)\)", bloque).group(1)
-                peso = re.search(r"font-weight: ([^;]+);", bloque).group(1).replace(" ", "-")
-                destino = os.path.join(FUENTES, f"{nombre}-{peso}.woff2")
-                urllib.request.urlretrieve(src, destino)
-                hechos.append(destino)
-            return hechos
+            # Se bajan todas a una carpeta temporal y solo después se colocan (renombrando): si dos clientes piden
+            # la misma letra a la vez, o se corta la conexión, nunca queda una fuente a medias.
+            tmp = tempfile.mkdtemp(prefix=".bajando-", dir=FUENTES)
+            try:
+                bajadas = []
+                for bloque in bloques:
+                    src = re.search(r"url\((.*?)\)", bloque).group(1)
+                    peso = re.search(r"font-weight: ([^;]+);", bloque).group(1).replace(" ", "-")
+                    parcial = os.path.join(tmp, f"{nombre}-{peso}.woff2")
+                    urllib.request.urlretrieve(src, parcial)
+                    bajadas.append(parcial)
+                hechos = []
+                for parcial in bajadas:
+                    destino = os.path.join(FUENTES, os.path.basename(parcial))
+                    os.replace(parcial, destino)
+                    hechos.append(destino)
+                return hechos
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
         except Exception:
             continue
     return []
@@ -160,6 +174,12 @@ def _completar(out, hexes):
     return out
 
 
+def _ajeno(ruta, carpeta):
+    """True si «ruta» es de la carpeta de otro cliente: un kit nunca usa el logo, las letras o las fotos de otro."""
+    cliente = os.path.dirname(carpeta) if os.path.basename(os.path.normpath(carpeta)) == "kit" else carpeta
+    return seguro.dentro_de(ruta, os.path.join(RAIZ, "clientes")) and not seguro.dentro_de(ruta, cliente)
+
+
 def _fuente(cfg, tipo, carpeta):
     """Devuelve (pila CSS, [(familia, ruta_woff2)])."""
     if isinstance(cfg, str):
@@ -172,8 +192,8 @@ def _fuente(cfg, tipo, carpeta):
     # Todos los archivos del kit (una familia estática trae uno por peso: «Barlow-400.woff2», «Barlow-700.woff2»).
     for nombre_arch in [archivo] + list(cfg.get("archivos") or []):
         for base in (carpeta, RAIZ):
-            ruta = nombre_arch and os.path.join(base, nombre_arch)
-            if ruta and os.path.exists(ruta) and (familia or "Marca " + tipo, ruta) not in caras:
+            ruta = nombre_arch and os.path.join(base, str(nombre_arch))
+            if ruta and os.path.isfile(ruta) and not _ajeno(ruta, carpeta) and (familia or "Marca " + tipo, ruta) not in caras:
                 caras.append((familia or "Marca " + tipo, ruta))
                 break
     if not caras and familia and familia.lower() not in INCLUIDAS:
@@ -235,7 +255,7 @@ def _svg_de(lg, carpeta, claves):
         if isinstance(ruta, str) and ruta.endswith(".svg"):
             for base in (carpeta, RAIZ):
                 p = os.path.join(base, ruta)
-                if os.path.exists(p):
+                if os.path.isfile(p) and not _ajeno(p, carpeta):
                     return open(p, encoding="utf-8").read()
     return None
 
@@ -289,7 +309,9 @@ def cargar(carpeta_cliente):
     if not ruta:
         raise FileNotFoundError(f"Falta el kit de marca en {carpeta_cliente} (kit.json o kit/kit.json). Pide a Claude «prepara el kit de marca» o copia la carpeta «kit» del sistema Kit de marca IA.")
     carpeta_kit = os.path.dirname(ruta)
-    kit = json.load(open(ruta, encoding="utf-8"))
+    kit = seguro.leer_json(ruta, f"el kit de {os.path.basename(os.path.abspath(carpeta_cliente))} ({os.path.relpath(ruta, carpeta_cliente)})")
+    if not isinstance(kit, dict):
+        raise seguro.DatosRotos(f"El kit de {os.path.basename(os.path.abspath(carpeta_cliente))} tiene que ser un objeto {{…}} con marca, colores y tipografía.")
     marca = kit.get("marca") or {}
     if isinstance(marca, str):
         marca = {"nombre": marca}
@@ -324,9 +346,9 @@ def cargar(carpeta_cliente):
     fotos = {}
     for f in kit.get("fotos") or []:
         if isinstance(f, dict) and f.get("id") and f.get("archivo"):
-            ruta = os.path.normpath(os.path.join(carpeta_kit, f["archivo"]))
-            if os.path.exists(ruta):
-                fotos[f["id"]] = {"ruta": ruta, "foco": f.get("foco") or [0.5, 0.5], "alt": f.get("alt", "")}
+            ruta_foto = os.path.normpath(os.path.join(carpeta_kit, str(f["archivo"])))   # (no «ruta»: esa es la del kit)
+            if os.path.isfile(ruta_foto) and seguro.dentro_de(ruta_foto, carpeta_cliente):   # cada cliente, solo sus fotos
+                fotos[f["id"]] = {"ruta": ruta_foto, "foco": f.get("foco") or [0.5, 0.5], "alt": f.get("alt", "")}
     return {
         "nombre": marca.get("nombre") or kit.get("nombre") or os.path.basename(carpeta_cliente),
         "nombre_corto": marca.get("nombre_corto") or marca.get("nombre") or kit.get("nombre"),

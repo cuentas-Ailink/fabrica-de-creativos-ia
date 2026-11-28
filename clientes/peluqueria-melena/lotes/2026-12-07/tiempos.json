@@ -6,17 +6,18 @@
   ],
   [
    "Render de 32 PNG y medidas",
-   1.16
+   2.81
   ],
   [
    "CSV para Meta y revisión automática",
-   0.0
+   0.01
   ]
  ],
- "total": 1.33,
+ "total": 3.04,
  "motor": "playwright",
  "motor_nombre": "Playwright",
  "png": 32,
  "maquina": "Linux · 4 núcleos",
- "fecha": "2026-11-27T16:59:27"
+ "fecha": "2026-11-28T11:09:49",
+ "huella": "4360532232546243"
 }

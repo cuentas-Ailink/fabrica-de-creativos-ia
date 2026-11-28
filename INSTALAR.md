@@ -31,7 +31,7 @@ La fábrica te lleva paso a paso: ves la lista de pasos en la app, cuál está h
 
 ¿Lo dejas a medias? Otro día escribe «empezamos» y sigue donde lo dejaste.
 
-**Otro cliente:** escribe «nuevo cliente» y una frase sobre el negocio.
+**Otro cliente:** escribe «nuevo cliente» y una frase sobre el negocio. Puedes tener todos los que quieras: cada uno va en su carpeta y la tarea de cada noche hace los lotes de todos.
 
 **Para actualizarla** cuando saquemos mejoras, escribe en la carpeta «actualiza la fábrica». Si la clonaste, Claude trae los cambios y respeta tu carpeta `clientes/`.
 
@@ -45,5 +45,8 @@ La fábrica te lleva paso a paso: ves la lista de pasos en la app, cuál está h
 | Un texto sale muy pequeño o cortado | La revisión lo avisa. Pide a Claude que lo acorte («acorta el titular de C05»). |
 | Una pieza no tiene los colores o el logo del cliente | Comprueba que su carpeta `kit/` está dentro de la del cliente, o escribe «revisa su marca». |
 | Meta no acepta el CSV | Su cuenta pide otras columnas: copia los textos desde «Textos del anuncio» en la galería y sube los PNG a mano. |
-| La tarea de cada noche no ha hecho nada | El ordenador estaba apagado o la app de Claude cerrada. Escribe «genera el lote de esta semana» y lo hace en el momento. |
+| La tarea de cada noche no ha hecho nada | El ordenador estaba apagado o la app de Claude cerrada. Escribe «genera los lotes de esta semana» y lo hace en el momento. |
+| La noche ha hecho todos menos un cliente | Ese cliente tiene algo mal (una ficha mal escrita, una foto que falta). Su lote anterior sigue igual. Escribe «arregla el lote de <cliente>»: Claude te dice qué era y lo vuelve a lanzar solo para él. |
+| «Ya hay un cliente con ese nombre» | No se ha tocado nada. Si es el mismo negocio, dile que siga con él; si es otro, dale otro nombre (por ejemplo, con el barrio). |
+| «Ya se está generando este lote» | Hay otra generación de ese cliente en marcha (la de la noche, por ejemplo). Espera unos minutos y vuelve a pedirlo. |
 | Algo falla sin explicación | Escribe «comprueba que todo está bien»: ejecuta `herramientas/comprobar.py` y te dice qué arreglar. |

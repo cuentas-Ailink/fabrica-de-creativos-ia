@@ -1,3 +1,4 @@
+<!-- Ejemplo: negocio ficticio para enseñar la fábrica. Ningún dato es de una empresa real: las reseñas, los testimonios y los precios son de ejemplo. -->
 # Cliente · Melena
 
 ## El negocio

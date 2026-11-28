@@ -51,11 +51,11 @@ Pregunta qué quiere anunciar esta vez (una oferta con precio y condiciones, o u
 - Para entregar: la carpeta del lote (los PNG por formato y el CSV) o el ZIP de «Descargar PNG». El CSV lleva los nombres de columna de la importación masiva de Meta Ads; si su cuenta pide otras, se copian los textos a mano desde «Textos del anuncio».
 
 ## 6. Cada noche, solo
-- Pregunta qué noche y a qué hora (propón el domingo a las 23:00) y para qué cliente.
-- Si tienes una herramienta para crear tareas programadas, créala tú **una sola vez**: en esta carpeta, con el texto «Genera el lote de esta semana de <cliente>: ángulos y textos nuevos con la oferta de cliente.md, genera, revisa y deja el resumen». Si da error, mira si se ha creado antes de repetir.
+- Pregunta qué noche y a qué hora (propón el domingo a las 23:00). Una sola tarea vale para todos sus clientes: hace los lotes de todos, cada uno por su lado.
+- Si tienes una herramienta para crear tareas programadas, créala tú **una sola vez**: en esta carpeta, con el texto «Genera los lotes de esta semana de todos mis clientes: ángulos y textos nuevos con la oferta de cada cliente.md, genera con la tanda de la noche, revisa y deja el resumen» (skill `generar-lote`, «Cada noche»). Si da error, mira si se ha creado antes de repetir.
 - Si no la tienes, dile dónde crearla en la app de Claude, con ese mismo texto.
 - Cuando esté, escribe el día y la hora en `rutina.txt` (por ejemplo `domingo 23:00`) para que el estado la marque como hecha.
-- Recuérdale que el ordenador tiene que estar encendido y con la app de Claude abierta a esa hora, y que por la mañana solo tiene que abrir la galería, revisar y entregar.
+- Recuérdale que el ordenador tiene que estar encendido y con la app de Claude abierta a esa hora, y que por la mañana solo tiene que abrir la galería de cada cliente, revisar y entregar. Si un cliente falla, los demás salen igual y el resumen dice cuál y por qué.
 
 ## Al terminar
 Ejecuta otra vez `python3 herramientas/estado.py` y cierra con 2 líneas: qué hará la fábrica cada semana y que, para otro cliente, basta con escribir «nuevo cliente».

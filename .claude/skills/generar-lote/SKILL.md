@@ -23,8 +23,13 @@ Antes de generar, y al mirar el resultado, aplica las skills `diseno-grafico`, `
 6. **Abrir.** En un Mac, `open clientes/<cliente>/lotes/<fecha>/galeria.html`. Dile qué mirar primero: «Revisión» (los avisos) y «En el móvil».
 7. **Resumen**, 5 líneas como mucho: conceptos, creativos y PNG; formatos y ángulos; el tiempo medido que da el programa (no lo redondees a tu favor); los avisos que quedan para una persona (contenido de ejemplo, datos con fecha); dónde está todo.
 
-## Cada noche
-Si la persona quiere el lote hecho de noche, la tarea programada (paso 5 de `empezar`) lanza en esta carpeta: «Genera el lote de esta semana de <cliente>». Esta skill hace el resto. Por la mañana la persona abre la galería, revisa y entrega (el ZIP o la carpeta, y el CSV).
+## Cada noche (uno o varios clientes)
+La tarea programada (paso 6 de `empezar`) lanza en esta carpeta: «Genera los lotes de esta semana». Entonces:
+1. Para cada cliente de `clientes/` que no sea de ejemplo (o los que diga la tarea), escribe su `lote.json` nuevo con `angulos-y-textos`, uno detrás de otro y cada uno con lo suyo. Si un cliente no tiene la oferta clara o le falta algo, sáltalo y apúntalo para el resumen: los demás siguen.
+2. Genera todos de una vez: `python3 herramientas/noche.py`. Hace los lotes pendientes de todos los clientes, dos a la vez (`--a-la-vez N` para más), cada uno en su carpeta y sin mezclarlos. Si uno falla (datos rotos, una foto que falta, un render que se cuelga), sigue con los demás, deja el lote que falla como estaba y al final dice cuál ha fallado y por qué. El resumen queda en `tandas/`.
+3. Con los que salgan «CON ERRORES» o «FALLO», usa `revisar-lote`, corrige y vuelve a lanzar solo esos: `python3 herramientas/noche.py <cliente>`.
+4. Resumen en 5 líneas como mucho: qué clientes están listos, cuáles necesitan a una persona y por qué, y dónde está cada galería.
+Por la mañana la persona abre cada galería, revisa y entrega (el ZIP o la carpeta, y el CSV).
 
 ## Si prefiere hacerlo en Claude Design
 También se puede montar en Claude Design, en vez de en esta carpeta:
@@ -34,6 +39,8 @@ También se puede montar en Claude Design, en vez de en esta carpeta:
 Lo que no hace Claude Design por sí solo: la revisión automática (`revisar_lote.py`), el CSV para Meta ni el ZIP ordenado. Para eso, mejor esta carpeta. Las dos vías usan los mismos textos.
 
 ## Si algo falla
-- «Hay errores en el lote»: el programa no genera si la revisión rápida encuentra errores. Corrige `lote.json` (skill `revisar-lote`) y vuelve a lanzarlo.
+- «Hay errores en el lote»: el programa no genera si la revisión rápida encuentra errores. Corrige `lote.json` (skill `revisar-lote`) y vuelve a lanzarlo. El lote anterior se queda como estaba.
+- «No genero el lote de …: hay datos que no se pueden usar»: un JSON mal escrito, un formato que no existe, un id repetido o una foto de otra carpeta. El mensaje dice cuál y en qué línea.
+- «Ya se está generando este lote»: hay otra generación de ese mismo cliente en marcha (la tarea de la noche, por ejemplo). Espera a que acabe.
 - «No encuentro Chrome…»: no hay navegador para los PNG. Abre la galería y descárgalos desde ella.
 - Una plantilla sale rara: mira la pieza en la galería (pulsa para ampliar). Si el texto no cabe, la revisión lo dice: acórtalo.

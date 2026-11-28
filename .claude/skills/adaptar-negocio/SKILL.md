@@ -5,7 +5,9 @@ description: Da de alta un cliente nuevo en la fábrica (cliente.md, kit de marc
 
 # Dar de alta un cliente
 
-La fábrica no se toca: cada cliente vive en `clientes/<nombre-corto>/` (minúsculas y guiones: `cafe-la-lonja`).
+La fábrica no se toca: cada cliente vive en `clientes/<nombre-corto>/` (minúsculas y guiones: `cafe-la-lonja`). Con varios clientes, uno nunca pisa a otro:
+
+0. **Reserva su carpeta** con `python3 herramientas/nuevo_cliente.py "<Nombre del negocio>"`. Crea `clientes/<nombre-corto>/` con `fotos/`, `lotes/` y un `cliente.md` con huecos por rellenar. Si dice «Ya hay un cliente en clientes/…», no escribas nada ahí: pregunta con botones «¿Es el mismo cliente?» («Sí, cambiar sus datos» / «No, es otro negocio»). Si es otro, vuelve a lanzarlo con `--carpeta <nombre-corto>-<barrio>`. Si es el mismo, sigue con su carpeta (y lee antes lo que ya tiene).
 
 1. **Entiende el negocio.** Si solo te han dado una frase, pregunta lo que falte, como mucho 5 preguntas y de una en una (con botones cuando haya opciones):
    1. Nombre del negocio, ciudad y barrio.
@@ -33,5 +35,5 @@ La fábrica no se toca: cada cliente vive en `clientes/<nombre-corto>/` (minúsc
      El `primario` es el color de la acción (el botón). El `estilo` es lo que hace que sus piezas no se parezcan a las de otro cliente: `alineacion` izquierda o centro; `esquinas` en px (0 recto, 6 suave, 20 redondo); `boton` bloque, pildora o subrayado; `grafismo` plazas, patron, reticula, bandas, simbolo o ninguno; `fotos` a-sangre o recuadro. Si falta, sale un estilo neutro y la revisión lo avisa.
      Fuentes: cualquier familia de Google Fonts (licencia libre). La fábrica la descarga la primera vez y la guarda en `plantillas/fuentes/`; sin internet, que te pase el .woff2 y ponlo en `"archivo"`. Si no hay logo en SVG, deja `logo.svg` con el nombre en texto y avísalo.
 4. **Fotos.** Crea `clientes/<nombre>/fotos/`. Si tiene fotos, que las deje ahí (suyas, con permiso de quien sale) y apúntalas en `kit.json → fotos` con un id corto. Son el mejor gancho de un anuncio: pide al menos 5 (el sitio, las manos trabajando, el equipo, un detalle, la fachada). Si no tiene, apúntalo en la sección «Fotos» de `cliente.md` («Ninguna todavía») y las piezas saldrán en los lenguajes sin foto (skill `creativos-que-funcionan`); si alguna pieza necesita un objeto (un producto para recortar), se puede usar una foto de banco libre con su crédito en `fotos/banco/CREDITOS.md`, nunca presentada como suya. Dilo en el resumen. Si su letra de titulares tiene una hermana estrecha en Google Fonts, la fábrica la usa sola para la letra enorme; si quiere otra, `"tipografia": {"display": {"familia": "…"}}` en el kit.
-5. **Comprueba:** `python3 herramientas/comprobar.py`, y arregla hasta que salga «Sin errores». Mira en la salida el contraste de su paleta: si algún fondo no llega, propón el cambio de color.
+5. **Comprueba:** `python3 herramientas/validar.py clientes/<nombre>` (dice en claro si falta algo o hay un dato roto) y `python3 herramientas/comprobar.py`, y arregla hasta que salga «Sin errores». Mira en la salida el contraste de su paleta: si algún fondo no llega, propón el cambio de color.
 6. **Resume** en 3 líneas: el cliente, la oferta que se va a anunciar y el siguiente paso («¿Escribo los ángulos y textos del primer lote?»).
