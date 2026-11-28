@@ -1,0 +1,1112 @@
+{
+ "C01|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.38,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 17,
+   "area": 0.311,
+   "min_px": 36,
+   "min_texto": "Pide cita por WhatsApp",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 120,
+   "jerarquia": 3,
+   "protagonista": 0.278,
+   "titular_contraste": 11.58,
+   "juego": "gigante"
+  }
+ },
+ "C01|historia|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.33,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 17,
+   "area": 0.191,
+   "min_px": 36,
+   "min_texto": "Pide cita por WhatsApp",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 339,
+    "ancho_pct": 0.31
+   },
+   "max_px": 127,
+   "jerarquia": 3.17,
+   "protagonista": 0.173,
+   "titular_contraste": 11.58,
+   "juego": "gigante"
+  }
+ },
+ "C02|vertical|0": {
+  "ajustes": [
+   {
+    "campo": "precio",
+    "escala": 1,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 19,
+   "area": 0.377,
+   "min_px": 32,
+   "min_texto": "Antes de pasar la ITV",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 15.67,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 74,
+    "ancho": 347,
+    "ancho_pct": 0.32
+   },
+   "max_px": 677,
+   "jerarquia": 3.7,
+   "protagonista": 0.302,
+   "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C02|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "precio",
+    "escala": 0.68,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 19,
+   "area": 0.222,
+   "min_px": 32,
+   "min_texto": "Antes de pasar la ITV",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 15.67,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 419,
+   "jerarquia": 3.71,
+   "protagonista": 0.145,
+   "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C02|historia|0": {
+  "ajustes": [
+   {
+    "campo": "precio",
+    "escala": 1,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 19,
+   "area": 0.297,
+   "min_px": 32,
+   "min_texto": "Antes de pasar la ITV",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 15.67,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 339,
+    "ancho_pct": 0.31
+   },
+   "max_px": 720,
+   "jerarquia": 3.71,
+   "protagonista": 0.241,
+   "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C03|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "pregunta",
+    "escala": 0.97,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 19,
+   "area": 0.473,
+   "min_px": 36,
+   "min_texto": "Pide cita por WhatsApp",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 15.67,
+    "alto": 104
+   },
+   "lenguaje": "B",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 195,
+   "jerarquia": 4.88,
+   "protagonista": 0.426,
+   "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C03|historia|0": {
+  "ajustes": [
+   {
+    "campo": "pregunta",
+    "escala": 1,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 19,
+   "area": 0.354,
+   "min_px": 36,
+   "min_texto": "Pide cita por WhatsApp",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 15.67,
+    "alto": 104
+   },
+   "lenguaje": "B",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 339,
+    "ancho_pct": 0.31
+   },
+   "max_px": 230,
+   "jerarquia": 5.75,
+   "protagonista": 0.328,
+   "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C04|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "cifra",
+    "escala": 0.68,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 14,
+   "area": 0.337,
+   "min_px": 32,
+   "min_texto": "Benimaclet",
+   "boton": {
+    "texto": 11.58,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 419,
+   "jerarquia": 6.98,
+   "protagonista": 0.262,
+   "titular_contraste": 18.73,
+   "juego": ""
+  }
+ },
+ "C05|historia|0": {
+  "ajustes": [
+   {
+    "campo": "cifra",
+    "escala": 1,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 14,
+   "area": 0.32,
+   "min_px": 36,
+   "min_texto": "Pide cita por WhatsApp",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 18.73,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "lino",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 339,
+    "ancho_pct": 0.31
+   },
+   "max_px": 720,
+   "jerarquia": 3.71,
+   "protagonista": 0.261,
+   "titular_contraste": 18.73,
+   "juego": "trama"
+  }
+ },
+ "C04|vertical|0": {
+  "ajustes": [
+   {
+    "campo": "cifra",
+    "escala": 0.92,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 14,
+   "area": 0.532,
+   "min_px": 32,
+   "min_texto": "Benimaclet",
+   "boton": {
+    "texto": 11.58,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 74,
+    "ancho": 347,
+    "ancho_pct": 0.32
+   },
+   "max_px": 623,
+   "jerarquia": 9.44,
+   "protagonista": 0.464,
+   "titular_contraste": 18.73,
+   "juego": ""
+  }
+ },
+ "C05|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "cifra",
+    "escala": 0.79,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 14,
+   "area": 0.29,
+   "min_px": 36,
+   "min_texto": "Pide cita por WhatsApp",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 18.73,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "lino",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 491,
+   "jerarquia": 3.69,
+   "protagonista": 0.215,
+   "titular_contraste": 18.73,
+   "juego": "trama"
+  }
+ },
+ "C06|vertical|0": {
+  "ajustes": [],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 37,
+   "area": 0.12,
+   "min_px": 30,
+   "min_texto": "Lo de siempre",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "primario",
+   "llena": false,
+   "logo": {
+    "alto": 74,
+    "ancho": 391,
+    "ancho_pct": 0.36
+   },
+   "max_px": 60,
+   "jerarquia": 1.58,
+   "protagonista": 0.041,
+   "titular_contraste": 8.01,
+   "juego": ""
+  }
+ },
+ "C07|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "filas",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 30,
+   "area": 0.138,
+   "min_px": 31.2,
+   "min_texto": "Bielas",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 15.67,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": false,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 76,
+   "jerarquia": 2,
+   "protagonista": 0.055,
+   "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C08|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "pasos",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 35,
+   "area": 0.171,
+   "min_px": 32,
+   "min_texto": "Cómo trabajamos",
+   "boton": {
+    "texto": 11.58,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": false,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 80,
+   "jerarquia": 1.11,
+   "protagonista": 0.059,
+   "titular_contraste": 18.73,
+   "juego": ""
+  }
+ },
+ "C08|historia|0": {
+  "ajustes": [
+   {
+    "campo": "pasos",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 35,
+   "area": 0.127,
+   "min_px": 32,
+   "min_texto": "Cómo trabajamos",
+   "boton": {
+    "texto": 11.58,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": false,
+   "logo": {
+    "alto": 80,
+    "ancho": 412,
+    "ancho_pct": 0.38
+   },
+   "max_px": 96,
+   "jerarquia": 1.14,
+   "protagonista": 0.047,
+   "titular_contraste": 18.73,
+   "juego": ""
+  }
+ },
+ "C09|vertical|0": {
+  "ajustes": [
+   {
+    "campo": "preguntas",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 39,
+   "area": 0.171,
+   "min_px": 36,
+   "min_texto": "Pide cita por WhatsApp",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 18.73,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "lino",
+   "llena": false,
+   "logo": {
+    "alto": 74,
+    "ancho": 391,
+    "ancho_pct": 0.36
+   },
+   "max_px": 84,
+   "jerarquia": 2,
+   "protagonista": 0.055,
+   "titular_contraste": 18.73,
+   "juego": ""
+  }
+ },
+ "C10|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "cifra",
+    "escala": 0.75,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 11,
+   "area": 0.264,
+   "min_px": 36,
+   "min_texto": "Pide cita por WhatsApp",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 136,
+    "ancho": 718,
+    "ancho_pct": 0.66
+   },
+   "max_px": 462,
+   "jerarquia": 3.7,
+   "protagonista": 0.145,
+   "titular_contraste": 11.58,
+   "juego": "firma"
+  }
+ },
+ "C10|historia|0": {
+  "ajustes": [
+   {
+    "campo": "cifra",
+    "escala": 0.94,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 11,
+   "area": 0.281,
+   "min_px": 36,
+   "min_texto": "Pide cita por WhatsApp",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 143,
+    "ancho": 753,
+    "ancho_pct": 0.7
+   },
+   "max_px": 678,
+   "jerarquia": 3.7,
+   "protagonista": 0.175,
+   "titular_contraste": 11.58,
+   "juego": "firma"
+  }
+ },
+ "C11|carrusel|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.69,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 0,
+   "palabras": 6,
+   "area": 0.437,
+   "min_px": 34,
+   "min_texto": "Desliza",
+   "boton": null,
+   "lenguaje": "A",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 221,
+   "jerarquia": 6.5,
+   "protagonista": 0.434,
+   "titular_contraste": 18.73,
+   "juego": ""
+  }
+ },
+ "C11|carrusel|1": {
+  "ajustes": [
+   {
+    "campo": "numero",
+    "escala": 1,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 0,
+   "palabras": 8,
+   "area": 0.121,
+   "min_px": 38,
+   "min_texto": "Por WhatsApp, en 24 horas.",
+   "boton": null,
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": null,
+   "max_px": 560,
+   "jerarquia": 7.37,
+   "protagonista": 0.08,
+   "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C11|carrusel|2": {
+  "ajustes": [
+   {
+    "campo": "numero",
+    "escala": 1,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 0,
+   "palabras": 9,
+   "area": 0.201,
+   "min_px": 38,
+   "min_texto": "Luces, frenos, neumáticos y gases.",
+   "boton": null,
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": null,
+   "max_px": 560,
+   "jerarquia": 7.37,
+   "protagonista": 0.131,
+   "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C11|carrusel|3": {
+  "ajustes": [
+   {
+    "campo": "numero",
+    "escala": 1,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 0,
+   "palabras": 13,
+   "area": 0.2,
+   "min_px": 38,
+   "min_texto": "Por escrito, con lo que hay que arreglar",
+   "boton": null,
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": null,
+   "max_px": 560,
+   "jerarquia": 7.37,
+   "protagonista": 0.129,
+   "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C11|carrusel|4": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.84,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 11,
+   "area": 0.5,
+   "min_px": 36,
+   "min_texto": "Pide cita por WhatsApp",
+   "boton": {
+    "texto": 11.58,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 268,
+   "jerarquia": 6.7,
+   "protagonista": 0.469,
+   "titular_contraste": 18.73,
+   "juego": ""
+  }
+ },
+ "C12|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "grupos",
+    "escala": 0.8,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 20,
+   "area": 0.274,
+   "min_px": 32,
+   "min_texto": "Benimaclet",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 15.67,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 144,
+   "jerarquia": 2,
+   "protagonista": 0.164,
+   "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C13|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "frase",
+    "escala": 1,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 17,
+   "area": 0.224,
+   "min_px": 32,
+   "min_texto": "Antes de tocar el coche",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "D",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 120,
+   "jerarquia": 3.53,
+   "protagonista": 0.179,
+   "titular_contraste": 11.58,
+   "juego": ""
+  }
+ },
+ "C12|historia|0": {
+  "ajustes": [
+   {
+    "campo": "grupos",
+    "escala": 1,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 20,
+   "area": 0.269,
+   "min_px": 32,
+   "min_texto": "Benimaclet",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 15.67,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 339,
+    "ancho_pct": 0.31
+   },
+   "max_px": 210,
+   "jerarquia": 2.5,
+   "protagonista": 0.196,
+   "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C13|historia|0": {
+  "ajustes": [
+   {
+    "campo": "frase",
+    "escala": 0.99,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 17,
+   "area": 0.157,
+   "min_px": 32,
+   "min_texto": "Antes de tocar el coche",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "D",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 339,
+    "ancho_pct": 0.31
+   },
+   "max_px": 138,
+   "jerarquia": 4.06,
+   "protagonista": 0.131,
+   "titular_contraste": 11.58,
+   "juego": ""
+  }
+ },
+ "C14|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 13,
+   "area": 0.094,
+   "min_px": 32,
+   "min_texto": "Antes de tocar el coche",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "E",
+   "tema": "primario",
+   "llena": false,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 76,
+   "jerarquia": 2.38,
+   "protagonista": 0.066,
+   "titular_contraste": 11.58,
+   "juego": "ventana"
+  }
+ },
+ "C14|vertical|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 13,
+   "area": 0.087,
+   "min_px": 32,
+   "min_texto": "Antes de tocar el coche",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "E",
+   "tema": "primario",
+   "llena": false,
+   "logo": {
+    "alto": 74,
+    "ancho": 347,
+    "ancho_pct": 0.32
+   },
+   "max_px": 84,
+   "jerarquia": 2.63,
+   "protagonista": 0.065,
+   "titular_contraste": 11.58,
+   "juego": "ventana"
+  }
+ },
+ "C14|historia|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 13,
+   "area": 0.07,
+   "min_px": 32,
+   "min_texto": "Antes de tocar el coche",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "E",
+   "tema": "primario",
+   "llena": false,
+   "logo": {
+    "alto": 80,
+    "ancho": 339,
+    "ancho_pct": 0.31
+   },
+   "max_px": 92,
+   "jerarquia": 2.88,
+   "protagonista": 0.054,
+   "titular_contraste": 11.58,
+   "juego": "ventana"
+  }
+ },
+ "C15|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.43,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 15,
+   "area": 0.332,
+   "min_px": 32,
+   "min_texto": "Revisión pre-ITV",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 138,
+   "jerarquia": 4.31,
+   "protagonista": 0.309,
+   "titular_contraste": 11.58,
+   "juego": "ventana"
+  }
+ },
+ "C15|historia|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.41,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 15,
+   "area": 0.229,
+   "min_px": 32,
+   "min_texto": "Revisión pre-ITV",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 339,
+    "ancho_pct": 0.31
+   },
+   "max_px": 154,
+   "jerarquia": 4.81,
+   "protagonista": 0.216,
+   "titular_contraste": 11.58,
+   "juego": "ventana"
+  }
+ }
+}

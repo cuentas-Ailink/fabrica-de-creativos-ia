@@ -1,0 +1,64 @@
+{
+ "formato": "kit-de-marca/2",
+ "marca": {
+  "nombre": "Melena",
+  "nombre_corto": "Melena",
+  "usuario_instagram": "melena.lavapies"
+ },
+ "colores": {
+  "fondo": "#F4F4F1",
+  "texto": "#111111",
+  "primario": "#2F3BFF",
+  "secundario": "#FF9EC4",
+  "acento": "#FF9EC4",
+  "superficie": "#E4E4DF",
+  "claro": "#FFFFFF"
+ },
+ "tipografia": {
+  "titulares": {
+   "familia": "Schibsted Grotesk"
+  },
+  "texto": {
+   "familia": "Schibsted Grotesk"
+  }
+ },
+ "estilo": {
+  "titulares": {
+   "peso": 800,
+   "interlineado": 0.92,
+   "espaciado_em": -0.035,
+   "mayusculas": false
+  },
+  "etiquetas": {
+   "peso": 600,
+   "espaciado_em": 0.02,
+   "mayusculas": false
+  },
+  "alineacion": "izquierda",
+  "esquinas": 0,
+  "boton": "pildora",
+  "grafismo": "ninguno",
+  "fotos": "a-sangre",
+  "filete": 2,
+  "fondo_destacado": "primario"
+ },
+ "logo": {
+  "archivo": "logo.svg",
+  "simbolo": "simbolo.svg"
+ },
+ "tono": {
+  "trato": "tú",
+  "palabras_si": [
+   "largo",
+   "puntas",
+   "color",
+   "Lavapiés"
+  ],
+  "palabras_no": [
+   "espectacular",
+   "tu mejor versión",
+   "luce",
+   "repara"
+  ]
+ }
+}

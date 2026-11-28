@@ -1,0 +1,445 @@
+{
+ "cliente": "peluqueria-melena",
+ "fecha": "2026-12-07",
+ "nombre": "Lote semana 50 · diagnóstico de color y corte",
+ "url": "https://melena.es/cita",
+ "oferta": "Diagnóstico de color gratis (15 min) · Corte 28 €",
+ "creativos": [
+  {
+   "id": "C01",
+   "angulo": "dolor",
+   "plantilla": "tipografica",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "titular": "Dijiste «solo las puntas».",
+    "subtitulo": "Aquí te enseñamos el largo antes de cortar.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Solo las puntas, de verdad",
+    "texto_principal": "Antes de cortar te enseñamos el largo con la mano. Si te parece bien, cortamos. Si no, también.",
+    "descripcion": "Lavapiés · Madrid",
+    "cta": "Enviar mensaje de WhatsApp"
+   },
+   "juego": "gigante"
+  },
+  {
+   "id": "C02",
+   "angulo": "oferta",
+   "plantilla": "precio",
+   "formatos": [
+    "cuadrado",
+    "vertical",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Antes de decidir",
+    "producto": "Diagnóstico de color",
+    "precio": "0",
+    "detalle": "15 minutos, sin compromiso.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Diagnóstico de color gratis",
+    "texto_principal": "15 minutos para mirar tu pelo y decidir el color contigo. Sin compromiso.",
+    "descripcion": "Melena · Lavapiés",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C03",
+   "angulo": "objecion",
+   "plantilla": "pregunta",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "pregunta": "¿Miedo al *color*?",
+    "respuesta": "Primero lo miramos 15 minutos. Gratis.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Primero, 15 minutos de charla",
+    "texto_principal": "Antes de tocar el color, lo miramos juntas 15 minutos. Gratis y sin compromiso.",
+    "descripcion": "Diagnóstico de color",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C04",
+   "angulo": "prueba-social",
+   "plantilla": "dato",
+   "formatos": [
+    "cuadrado",
+    "vertical"
+   ],
+   "imagen": {
+    "antetitulo": "Lavapiés",
+    "cifra": "4",
+    "de": "sillas",
+    "titular": "Y ninguna prisa.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Cuatro sillas, sin prisa",
+    "texto_principal": "Inés, Bruno, Yaiza y Lu. Cuatro sillas en Lavapiés desde 2017.",
+    "descripcion": "Melena",
+    "cta": "Enviar mensaje de WhatsApp"
+   },
+   "juego": "trama"
+  },
+  {
+   "id": "C05",
+   "angulo": "testimonio",
+   "plantilla": "testimonio",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "ejemplo": "Testimonio de ejemplo: sustitúyelo por una reseña real con permiso.",
+   "imagen": {
+    "cita": "Le dije “solo las puntas” y fueron solo las puntas.",
+    "nombre": "Carmen G.",
+    "detalle": "Clienta (ejemplo)",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Solo las puntas",
+    "texto_principal": "Te enseñamos el largo antes de cortar. Corte por 28 €, de martes a sábado.",
+    "descripcion": "Melena · Lavapiés",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C06",
+   "angulo": "urgencia",
+   "plantilla": "horarios",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Martes a sábado",
+    "titular": "Sin cerrar a mediodía.",
+    "grupos": [
+     {
+      "dias": "Martes a viernes",
+      "hora": "10:00–20:00"
+     },
+     {
+      "dias": "Sábado",
+      "hora": "10:00–20:00"
+     }
+    ],
+    "nota": "Cita por WhatsApp.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "De 10:00 a 20:00 seguido",
+    "texto_principal": "Abrimos de martes a sábado de 10:00 a 20:00, sin cerrar a mediodía. Para cortarte a la hora de comer.",
+    "descripcion": "Horario",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C07",
+   "angulo": "antes-despues",
+   "plantilla": "antes-despues",
+   "formatos": [
+    "vertical"
+   ],
+   "imagen": {
+    "antes": {
+     "etiqueta": "Antes",
+     "titulo": "Cortar y rezar",
+     "puntos": [
+      "Nadie te enseña el largo",
+      "Sales con 5 cm menos"
+     ]
+    },
+    "despues": {
+     "etiqueta": "En Melena",
+     "titulo": "Lo ves antes",
+     "puntos": [
+      "Te marcamos el largo con la mano",
+      "Cortamos cuando dices que sí"
+     ]
+    },
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "El largo, antes de cortar",
+    "texto_principal": "Te marcamos el largo con la mano y cortamos cuando dices que sí. Corte por 28 €.",
+    "descripcion": "Melena",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C08",
+   "angulo": "comparativa",
+   "plantilla": "comparativa",
+   "formatos": [
+    "cuadrado"
+   ],
+   "imagen": {
+    "titular": "Lo que cambia en Melena.",
+    "columnas": [
+     "Melena",
+     "Lo de siempre"
+    ],
+    "filas": [
+     [
+      "El largo",
+      "Te lo enseñamos",
+      "Sorpresa"
+     ],
+     [
+      "El color",
+      "15 min antes",
+      "Directo"
+     ],
+     [
+      "Horario",
+      "10 a 20 seguido",
+      "Cierra a comer"
+     ]
+    ],
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Lo que cambia en Melena",
+    "texto_principal": "Te enseñamos el largo, miramos el color antes y abrimos de 10 a 20 seguido.",
+    "descripcion": "Melena · Lavapiés",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C09",
+   "angulo": "como-funciona",
+   "plantilla": "pasos",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Tu primera cita",
+    "titular": "Así va.",
+    "pasos": [
+     {
+      "titulo": "Nos escribes",
+      "texto": "Por WhatsApp, con el día que te va."
+     },
+     {
+      "titulo": "Miramos el pelo",
+      "texto": "15 minutos, sin compromiso."
+     },
+     {
+      "titulo": "Cortamos",
+      "texto": "Cuando dices que sí al largo."
+     }
+    ],
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Tu primera cita, así va",
+    "texto_principal": "Nos escribes, miramos tu pelo 15 minutos y cortamos cuando dices que sí.",
+    "descripcion": "Melena",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C10",
+   "angulo": "faq",
+   "plantilla": "faq",
+   "formatos": [
+    "vertical"
+   ],
+   "imagen": {
+    "titular": "Lo que nos preguntáis",
+    "preguntas": [
+     {
+      "p": "¿Cuánto cuesta un corte?",
+      "r": "28 €. De hombre, 18 €."
+     },
+     {
+      "p": "¿Y las mechas?",
+      "r": "Desde 85 €, según el largo."
+     },
+     {
+      "p": "¿Abrís a mediodía?",
+      "r": "Sí, de 10:00 a 20:00 seguido."
+     }
+    ],
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Precios claros",
+    "texto_principal": "Corte 28 €, de hombre 18 €, mechas desde 85 €. Abierto de 10:00 a 20:00 seguido.",
+    "descripcion": "Melena",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C11",
+   "angulo": "oferta",
+   "plantilla": "tipografica",
+   "formatos": [
+    "vertical",
+    "historia"
+   ],
+   "imagen": {
+    "titular": "Corte, 28 €. Sin sorpresas.",
+    "subtitulo": "Lavar, cortar y secar.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Corte por 28 €",
+    "texto_principal": "Lavar, cortar y secar por 28 €. En Lavapiés, de martes a sábado.",
+    "descripcion": "Melena",
+    "cta": "Enviar mensaje de WhatsApp"
+   },
+   "juego": "firma"
+  },
+  {
+   "id": "C12",
+   "angulo": "faq",
+   "plantilla": "carrusel",
+   "formatos": [
+    "carrusel"
+   ],
+   "imagen": {
+    "laminas": [
+     {
+      "tipo": "portada",
+      "titular": "Tres cosas antes del color."
+     },
+     {
+      "tipo": "punto",
+      "numero": "1",
+      "titular": "Lo miramos",
+      "texto": "15 minutos, gratis."
+     },
+     {
+      "tipo": "punto",
+      "numero": "2",
+      "titular": "Te decimos qué se puede",
+      "texto": "Y qué no, con tu pelo de hoy."
+     },
+     {
+      "tipo": "punto",
+      "numero": "3",
+      "titular": "Decides tú",
+      "texto": "Sin compromiso."
+     },
+     {
+      "tipo": "cierre",
+      "titular": "Diagnóstico de color gratis.",
+      "texto": "Lavapiés · martes a sábado",
+      "cta": "Pide cita por WhatsApp"
+     }
+    ]
+   },
+   "anuncio": {
+    "titular": "Lo que nos preguntáis del color",
+    "texto_principal": "Antes del color, lo miramos 15 minutos contigo. Gratis y sin compromiso.",
+    "descripcion": "Melena",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C13",
+   "angulo": "como-funciona",
+   "plantilla": "metafora",
+   "metafora": "m2",
+   "formatos": [
+    "cuadrado",
+    "vertical"
+   ],
+   "imagen": {
+    "antetitulo": "Diagnóstico de color · 0 €",
+    "frase": "El color, con un plan.",
+    "escena": "ecuacion",
+    "izquierda": "Tu pelo",
+    "medio": "15 min",
+    "derecha": "Plan",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "15 minutos antes del color",
+    "texto_principal": "Antes de teñir, miramos tu pelo 15 minutos y te decimos qué se puede y qué no. Gratis.",
+    "descripcion": "Melena · Lavapiés",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C14",
+   "angulo": "objecion",
+   "plantilla": "producto",
+   "origen": "banco libre",
+   "juego": "ventana",
+   "formatos": [
+    "cuadrado",
+    "vertical",
+    "historia"
+   ],
+   "imagen": {
+    "recorte": "peine",
+    "alt": "Un peine de pasta, sin fondo",
+    "antetitulo": "Antes de cortar",
+    "titular": "Te enseñamos el largo. Tú dices sí.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Antes de cortar, el largo",
+    "texto_principal": "Antes de cortar te enseñamos el largo con la mano y lo aceptas. Foto: rezaalmanda (CC BY 2.0).",
+    "descripcion": "Lavapiés · Madrid",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C15",
+   "angulo": "oferta",
+   "plantilla": "foto-panel",
+   "origen": "banco libre",
+   "juego": "ventana",
+   "foto": "fotos/banco/tijeras.jpg",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Corte",
+    "titular": "Lavar, cortar y secar: 28 €.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Lavar, cortar y secar",
+    "texto_principal": "Corte por 28 €, con lavado y secado. De martes a sábado, sin cerrar a mediodía. Foto: Rosmarie Voegtli (CC BY 2.0).",
+    "descripcion": "Lavapiés · Madrid",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  }
+ ],
+ "metaforas": [
+  {
+   "id": "m1",
+   "escena": "indicador",
+   "idea": "Un indicador de «Miedo» a «Tranquila» con la aguja al final: así sales del diagnóstico."
+  },
+  {
+   "id": "m2",
+   "escena": "ecuacion",
+   "idea": "«Tu pelo + 15 min = plan»: el diagnóstico como una suma sencilla.",
+   "elegida": true
+  },
+  {
+   "id": "m3",
+   "escena": "cinta",
+   "idea": "Una cinta con «SOLO LAS PUNTAS» repetido: lo que pides es lo que te hacemos."
+  }
+ ]
+}

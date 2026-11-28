@@ -1,0 +1,293 @@
+{
+ "lote": "2026-12-07",
+ "revisado": "2026-11-27T16:59:28",
+ "totales": {
+  "comprobaciones": 828,
+  "errores": 0,
+  "avisos": 2,
+  "creativos": 14
+ },
+ "por_creativo": {
+  "C01": [],
+  "C02": [],
+  "C03": [],
+  "C04": [
+   {
+    "nivel": "aviso",
+    "campo": "caduca",
+    "mensaje": "Lleva datos con fecha (plazas, horarios). Caduca el 30/01/2027: compruébalos el día que se publique."
+   }
+  ],
+  "C05": [],
+  "C06": [],
+  "C07": [],
+  "C08": [],
+  "C09": [],
+  "C10": [],
+  "C11": [],
+  "C12": [],
+  "C13": [
+   {
+    "nivel": "aviso",
+    "campo": "caduca",
+    "mensaje": "Lleva datos con fecha (plazas, horarios). Caduca el 30/01/2027: compruébalos el día que se publique."
+   }
+  ],
+  "C14": []
+ },
+ "contraste": [
+  {
+   "tema": "claro",
+   "par": "Texto sobre el fondo",
+   "colores": [
+    "#0C1B2E",
+    "#F0F1F3"
+   ],
+   "ratio": 15.33,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "claro",
+   "par": "Texto secundario sobre el fondo",
+   "colores": [
+    "#434E5D",
+    "#F0F1F3"
+   ],
+   "ratio": 7.47,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "claro",
+   "par": "Texto del botón sobre el botón",
+   "colores": [
+    "#FFFFFF",
+    "#0C1B2E"
+   ],
+   "ratio": 17.33,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "claro",
+   "par": "Botón sobre el fondo",
+   "colores": [
+    "#0C1B2E",
+    "#F0F1F3"
+   ],
+   "ratio": 15.33,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "claro",
+   "par": "Palabras marcadas sobre el fondo (letra grande)",
+   "colores": [
+    "#0C1B2E",
+    "#F0F1F3"
+   ],
+   "ratio": 15.33,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "destacado",
+   "par": "Texto sobre el fondo",
+   "colores": [
+    "#FFFFFF",
+    "#0C1B2E"
+   ],
+   "ratio": 17.33,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "destacado",
+   "par": "Texto secundario sobre el fondo",
+   "colores": [
+    "#CED1D5",
+    "#0C1B2E"
+   ],
+   "ratio": 11.31,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "destacado",
+   "par": "Texto del botón sobre el botón",
+   "colores": [
+    "#0C1B2E",
+    "#FF4F1F"
+   ],
+   "ratio": 5.27,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "destacado",
+   "par": "Botón sobre el fondo",
+   "colores": [
+    "#FF4F1F",
+    "#0C1B2E"
+   ],
+   "ratio": 5.27,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "destacado",
+   "par": "Palabras marcadas sobre el fondo (letra grande)",
+   "colores": [
+    "#FFFFFF",
+    "#0C1B2E"
+   ],
+   "ratio": 17.33,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "lino",
+   "par": "Texto sobre el fondo",
+   "colores": [
+    "#0C1B2E",
+    "#FFFFFF"
+   ],
+   "ratio": 17.33,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "lino",
+   "par": "Texto secundario sobre el fondo",
+   "colores": [
+    "#465260",
+    "#FFFFFF"
+   ],
+   "ratio": 7.97,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "lino",
+   "par": "Texto del botón sobre el botón",
+   "colores": [
+    "#0C1B2E",
+    "#FF4F1F"
+   ],
+   "ratio": 5.27,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "lino",
+   "par": "Botón sobre el fondo",
+   "colores": [
+    "#FF4F1F",
+    "#FFFFFF"
+   ],
+   "ratio": 3.29,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "lino",
+   "par": "Palabras marcadas sobre el fondo (letra grande)",
+   "colores": [
+    "#0C1B2E",
+    "#FFFFFF"
+   ],
+   "ratio": 17.33,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "primario",
+   "par": "Texto sobre el fondo",
+   "colores": [
+    "#0C1B2E",
+    "#FF4F1F"
+   ],
+   "ratio": 5.27,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "primario",
+   "par": "Texto secundario sobre el fondo",
+   "colores": [
+    "#24202C",
+    "#FF4F1F"
+   ],
+   "ratio": 4.85,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "primario",
+   "par": "Texto del botón sobre el botón",
+   "colores": [
+    "#FFFFFF",
+    "#0C1B2E"
+   ],
+   "ratio": 17.33,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "primario",
+   "par": "Botón sobre el fondo",
+   "colores": [
+    "#0C1B2E",
+    "#FF4F1F"
+   ],
+   "ratio": 5.27,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "primario",
+   "par": "Palabras marcadas sobre el fondo (letra grande)",
+   "colores": [
+    "#FFFFFF",
+    "#FF4F1F"
+   ],
+   "ratio": 3.29,
+   "minimo": 3.0,
+   "nivel": "ok"
+  }
+ ],
+ "generales": [],
+ "cobertura": {
+  "angulos": [
+   "antes-despues",
+   "como-funciona",
+   "comparativa",
+   "dolor",
+   "faq",
+   "objecion",
+   "oferta",
+   "prueba-social",
+   "urgencia"
+  ],
+  "formatos": {
+   "cuadrado": 10,
+   "historia": 9,
+   "vertical": 6,
+   "carrusel": 1
+  },
+  "lenguajes": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "juegos": {
+   "C01": "trama",
+   "C05": "gigante",
+   "C10": "firma",
+   "C14": "ventana"
+  }
+ },
+ "medido": true
+}

@@ -1,0 +1,446 @@
+{
+ "cliente": "taller-bielas",
+ "fecha": "2026-12-07",
+ "nombre": "Lote semana 50 · pre-ITV y diagnosis",
+ "url": "https://tallerbielas.es/cita",
+ "oferta": "Revisión pre-ITV 39 € · Diagnosis 30 € (se descuenta si reparamos)",
+ "creativos": [
+  {
+   "id": "C01",
+   "angulo": "dolor",
+   "plantilla": "tipografica",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "titular": "Sabes el precio antes de que toquemos el coche.",
+    "subtitulo": "Precio cerrado, por escrito.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Precio cerrado antes de empezar",
+    "texto_principal": "En Bielas te damos el precio por escrito antes de tocar el coche. Y te mandamos fotos del trabajo por WhatsApp.",
+    "descripcion": "Benimaclet · desde 1998",
+    "cta": "Enviar mensaje de WhatsApp"
+   },
+   "juego": "gigante"
+  },
+  {
+   "id": "C02",
+   "angulo": "oferta",
+   "plantilla": "precio",
+   "formatos": [
+    "cuadrado",
+    "vertical",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Antes de pasar la ITV",
+    "producto": "Revisión pre-ITV",
+    "precio": "39",
+    "detalle": "25 puntos, con informe por escrito.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Revisión pre-ITV por 39 €",
+    "texto_principal": "Revisamos 25 puntos antes de la ITV y te damos el informe por escrito. Cita en 24 horas.",
+    "descripcion": "Benimaclet · València",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C03",
+   "angulo": "objecion",
+   "plantilla": "pregunta",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "pregunta": "¿Y si luego la *factura* sube?",
+    "respuesta": "No sube. El precio se cierra antes de empezar.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "La factura no sube",
+    "texto_principal": "El precio se cierra por escrito antes de empezar. Si aparece algo más, te llamamos antes de tocarlo.",
+    "descripcion": "Precio cerrado",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C04",
+   "angulo": "prueba-social",
+   "plantilla": "dato",
+   "formatos": [
+    "cuadrado",
+    "vertical"
+   ],
+   "imagen": {
+    "antetitulo": "Benimaclet",
+    "cifra": "1998",
+    "titular": "Los mismos mecánicos desde *1998*.",
+    "texto": "Toni y Marta.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "En Benimaclet desde 1998",
+    "texto_principal": "Toni y Marta llevan el taller desde 1998. Mecánica, frenos, pre-ITV y aceite, con precio cerrado.",
+    "descripcion": "Taller de barrio",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C05",
+   "angulo": "urgencia",
+   "plantilla": "dato",
+   "formatos": [
+    "historia",
+    "cuadrado"
+   ],
+   "imagen": {
+    "cifra": "24",
+    "de": "h",
+    "titular": "Cita en 24 horas, de lunes a viernes.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Cita en 24 horas",
+    "texto_principal": "Escríbenos por WhatsApp y en 24 horas (de lunes a viernes) tienes el coche dentro.",
+    "descripcion": "Lunes a viernes",
+    "cta": "Enviar mensaje de WhatsApp"
+   },
+   "juego": "trama"
+  },
+  {
+   "id": "C06",
+   "angulo": "antes-despues",
+   "plantilla": "antes-despues",
+   "formatos": [
+    "vertical"
+   ],
+   "imagen": {
+    "antes": {
+     "etiqueta": "Lo de siempre",
+     "titulo": "El precio, al final",
+     "puntos": [
+      "Te llaman con la sorpresa",
+      "No ves lo que han cambiado"
+     ]
+    },
+    "despues": {
+     "etiqueta": "En Bielas",
+     "titulo": "El precio, antes",
+     "puntos": [
+      "Por escrito, antes de empezar",
+      "Fotos del trabajo por WhatsApp"
+     ]
+    },
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "El precio, antes de empezar",
+    "texto_principal": "Sin sorpresas al recoger el coche: precio por escrito antes y fotos de lo que cambiamos.",
+    "descripcion": "Precio cerrado",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C07",
+   "angulo": "comparativa",
+   "plantilla": "comparativa",
+   "formatos": [
+    "cuadrado"
+   ],
+   "imagen": {
+    "titular": "Lo que cambia en Bielas.",
+    "columnas": [
+     "Bielas",
+     "Lo de siempre"
+    ],
+    "filas": [
+     [
+      "Precio",
+      "Cerrado antes",
+      "Al final"
+     ],
+     [
+      "Fotos del trabajo",
+      "Por WhatsApp",
+      "No"
+     ],
+     [
+      "Cita",
+      "En 24 horas",
+      "Cuando haya"
+     ]
+    ],
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Precio cerrado y fotos",
+    "texto_principal": "Precio por escrito antes de empezar, fotos del trabajo y cita en 24 horas. En Benimaclet desde 1998.",
+    "descripcion": "Taller Bielas",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C08",
+   "angulo": "como-funciona",
+   "plantilla": "pasos",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Cómo trabajamos",
+    "titular": "Tres pasos, sin sustos.",
+    "pasos": [
+     {
+      "titulo": "Lo miramos",
+      "texto": "Diagnosis por 30 €."
+     },
+     {
+      "titulo": "Te damos el precio",
+      "texto": "Cerrado y por escrito."
+     },
+     {
+      "titulo": "Te enseñamos el trabajo",
+      "texto": "Con fotos por WhatsApp."
+     }
+    ],
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Tres pasos, sin sustos",
+    "texto_principal": "Diagnosis por 30 € (se descuenta si reparamos), precio cerrado por escrito y fotos de todo.",
+    "descripcion": "Así trabajamos",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C09",
+   "angulo": "faq",
+   "plantilla": "faq",
+   "formatos": [
+    "vertical"
+   ],
+   "imagen": {
+    "titular": "Antes de traer el coche",
+    "preguntas": [
+     {
+      "p": "¿Cuándo tenéis cita?",
+      "r": "En 24 horas, de lunes a viernes."
+     },
+     {
+      "p": "¿Cómo sé lo que habéis hecho?",
+      "r": "Te mandamos fotos por WhatsApp."
+     },
+     {
+      "p": "¿La diagnosis se paga aparte?",
+      "r": "Se descuenta si reparamos."
+     }
+    ],
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Lo que nos preguntáis",
+    "texto_principal": "Cita en 24 horas, fotos del trabajo por WhatsApp y la diagnosis se descuenta si reparamos.",
+    "descripcion": "Taller Bielas",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C10",
+   "angulo": "prueba-social",
+   "plantilla": "dato",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "cifra": "12",
+    "de": "meses",
+    "titular": "de garantía en cada reparación.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "12 meses de garantía",
+    "texto_principal": "Cada reparación lleva 12 meses de garantía. Y el precio, cerrado antes de empezar.",
+    "descripcion": "Taller Bielas",
+    "cta": "Enviar mensaje de WhatsApp"
+   },
+   "juego": "firma"
+  },
+  {
+   "id": "C11",
+   "angulo": "como-funciona",
+   "plantilla": "carrusel",
+   "formatos": [
+    "carrusel"
+   ],
+   "imagen": {
+    "laminas": [
+     {
+      "tipo": "portada",
+      "titular": "La pre-ITV, paso a paso."
+     },
+     {
+      "tipo": "punto",
+      "numero": "1",
+      "titular": "Pides cita",
+      "texto": "Por WhatsApp, en 24 horas."
+     },
+     {
+      "tipo": "punto",
+      "numero": "2",
+      "titular": "Revisamos 25 puntos",
+      "texto": "Luces, frenos, neumáticos y gases."
+     },
+     {
+      "tipo": "punto",
+      "numero": "3",
+      "titular": "Te damos el informe",
+      "texto": "Por escrito, con lo que hay que arreglar."
+     },
+     {
+      "tipo": "cierre",
+      "titular": "Pre-ITV por 39 €.",
+      "texto": "Benimaclet · desde 1998",
+      "cta": "Pide cita por WhatsApp"
+     }
+    ]
+   },
+   "anuncio": {
+    "titular": "Pre-ITV por 39 €",
+    "texto_principal": "Revisamos 25 puntos y te damos el informe por escrito antes de que vayas a la ITV.",
+    "descripcion": "Benimaclet",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C12",
+   "angulo": "urgencia",
+   "plantilla": "horarios",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Benimaclet",
+    "titular": "Abierto de lunes a viernes.",
+    "grupos": [
+     {
+      "dias": "Mañanas",
+      "hora": "8:00–14:00"
+     },
+     {
+      "dias": "Tardes",
+      "hora": "15:30–19:00"
+     }
+    ],
+    "nota": "Cita en 24 horas por WhatsApp.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Abierto de lunes a viernes",
+    "texto_principal": "De 8:00 a 14:00 y de 15:30 a 19:00. Escríbenos y en 24 horas tienes cita.",
+    "descripcion": "Horario",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C13",
+   "angulo": "objecion",
+   "plantilla": "metafora",
+   "metafora": "m1",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Antes de tocar el coche",
+    "frase": "Sabes dónde *acaba* la factura.",
+    "escena": "indicador",
+    "izquierda": "Sorpresa",
+    "derecha": "Precio cerrado",
+    "valor": 0.94,
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "La factura, cerrada antes",
+    "texto_principal": "Miramos el coche, te damos el precio por escrito y no se mueve. Sin sorpresas al recogerlo.",
+    "descripcion": "Benimaclet · Valencia",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C14",
+   "angulo": "como-funciona",
+   "plantilla": "producto",
+   "origen": "banco libre",
+   "juego": "ventana",
+   "formatos": [
+    "cuadrado",
+    "vertical",
+    "historia"
+   ],
+   "imagen": {
+    "recorte": "disco-freno",
+    "alt": "Un disco de freno con su pinza, sin fondo",
+    "palabra": "Frenos",
+    "antetitulo": "Antes de tocar el coche",
+    "titular": "Precio cerrado, por escrito.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Frenos con precio cerrado",
+    "texto_principal": "Miramos los frenos, te damos el precio por escrito y te mandamos fotos por WhatsApp. Foto: chimpwithcan (CC BY 2.0).",
+    "descripcion": "Benimaclet · Valencia",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C15",
+   "angulo": "oferta",
+   "plantilla": "foto-panel",
+   "origen": "banco libre",
+   "juego": "ventana",
+   "foto": "fotos/banco/disco-freno.jpg",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Revisión pre-ITV",
+    "titular": "25 puntos y un informe por escrito. 39 €.",
+    "cta": "Pide cita por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "25 puntos antes de la ITV",
+    "texto_principal": "Revisamos 25 puntos antes de la ITV y te damos el informe por escrito. Foto: chimpwithcan (CC BY 2.0).",
+    "descripcion": "Benimaclet · Valencia",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  }
+ ],
+ "metaforas": [
+  {
+   "id": "m1",
+   "escena": "indicador",
+   "idea": "Un indicador de aguja de «Sorpresa» a «Precio cerrado», con la aguja al final: la factura no se sale del precio.",
+   "elegida": true
+  },
+  {
+   "id": "m2",
+   "escena": "cinta",
+   "idea": "Una cinta de aviso con «PRECIO CERRADO» repetido, cruzada sobre el color: el precio no se toca."
+  },
+  {
+   "id": "m3",
+   "escena": "ecuacion",
+   "idea": "«Diagnosis + fotos por WhatsApp = sin sorpresas», escrito como una suma."
+  }
+ ]
+}

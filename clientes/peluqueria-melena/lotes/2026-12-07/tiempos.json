@@ -1,0 +1,22 @@
+{
+ "pasos": [
+  [
+   "Leer kit y lote, montar la galería",
+   0.02
+  ],
+  [
+   "Render de 32 PNG y medidas",
+   1.16
+  ],
+  [
+   "CSV para Meta y revisión automática",
+   0.0
+  ]
+ ],
+ "total": 1.33,
+ "motor": "playwright",
+ "motor_nombre": "Playwright",
+ "png": 32,
+ "maquina": "Linux · 4 núcleos",
+ "fecha": "2026-11-27T16:59:27"
+}

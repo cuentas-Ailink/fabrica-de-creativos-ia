@@ -1,0 +1,64 @@
+{
+ "formato": "kit-de-marca/2",
+ "marca": {
+  "nombre": "Arrieta Asesoras",
+  "nombre_corto": "Arrieta",
+  "usuario_instagram": "arrieta.asesoras"
+ },
+ "colores": {
+  "fondo": "#F0F1F3",
+  "texto": "#0C1B2E",
+  "primario": "#FF4F1F",
+  "secundario": "#0C1B2E",
+  "acento": "#FF4F1F",
+  "superficie": "#DDE0E5",
+  "claro": "#FFFFFF"
+ },
+ "tipografia": {
+  "titulares": {
+   "familia": "IBM Plex Sans Condensed"
+  },
+  "texto": {
+   "familia": "IBM Plex Sans"
+  }
+ },
+ "estilo": {
+  "titulares": {
+   "peso": 700,
+   "interlineado": 0.95,
+   "espaciado_em": -0.02,
+   "mayusculas": false
+  },
+  "etiquetas": {
+   "peso": 600,
+   "espaciado_em": 0.04,
+   "mayusculas": true
+  },
+  "alineacion": "izquierda",
+  "esquinas": 0,
+  "boton": "bloque",
+  "grafismo": "reticula",
+  "fotos": "a-sangre",
+  "filete": 2,
+  "fondo_destacado": "texto"
+ },
+ "logo": {
+  "archivo": "logo.svg",
+  "simbolo": "simbolo.svg"
+ },
+ "tono": {
+  "trato": "tú",
+  "palabras_si": [
+   "trimestre",
+   "al mes",
+   "por WhatsApp",
+   "resumen"
+  ],
+  "palabras_no": [
+   "ahorra",
+   "multa",
+   "devengo",
+   "prorrata"
+  ]
+ }
+}

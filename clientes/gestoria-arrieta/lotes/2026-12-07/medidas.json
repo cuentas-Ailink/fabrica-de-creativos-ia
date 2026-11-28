@@ -1,0 +1,1043 @@
+{
+ "C02|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "precio",
+    "escala": 0.65,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 16,
+   "area": 0.308,
+   "min_px": 32,
+   "min_texto": "Cuota de autónomo",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 15.33,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 304,
+    "ancho_pct": 0.28
+   },
+   "max_px": 401,
+   "jerarquia": 3.71,
+   "protagonista": 0.177,
+   "titular_contraste": 15.33,
+   "juego": ""
+  }
+ },
+ "C01|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.56,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 16,
+   "area": 0.53,
+   "min_px": 36,
+   "min_texto": "Escríbenos por WhatsApp",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 304,
+    "ancho_pct": 0.28
+   },
+   "max_px": 180,
+   "jerarquia": 4.5,
+   "protagonista": 0.48,
+   "titular_contraste": 5.27,
+   "juego": "trama"
+  }
+ },
+ "C02|vertical|0": {
+  "ajustes": [
+   {
+    "campo": "precio",
+    "escala": 0.76,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 16,
+   "area": 0.37,
+   "min_px": 32,
+   "min_texto": "Cuota de autónomo",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 15.33,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 74,
+    "ancho": 288,
+    "ancho_pct": 0.27
+   },
+   "max_px": 519,
+   "jerarquia": 3.71,
+   "protagonista": 0.238,
+   "titular_contraste": 15.33,
+   "juego": ""
+  }
+ },
+ "C01|historia|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.64,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 16,
+   "area": 0.522,
+   "min_px": 36,
+   "min_texto": "Escríbenos por WhatsApp",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 280,
+    "ancho_pct": 0.26
+   },
+   "max_px": 244,
+   "jerarquia": 6.1,
+   "protagonista": 0.493,
+   "titular_contraste": 5.27,
+   "juego": "trama"
+  }
+ },
+ "C03|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "pregunta",
+    "escala": 0.82,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 17,
+   "area": 0.483,
+   "min_px": 36,
+   "min_texto": "Escríbenos por WhatsApp",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 15.33,
+    "alto": 104
+   },
+   "lenguaje": "B",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 304,
+    "ancho_pct": 0.28
+   },
+   "max_px": 164,
+   "jerarquia": 4.1,
+   "protagonista": 0.436,
+   "titular_contraste": 15.33,
+   "juego": ""
+  }
+ },
+ "C02|historia|0": {
+  "ajustes": [
+   {
+    "campo": "precio",
+    "escala": 0.72,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 16,
+   "area": 0.263,
+   "min_px": 32,
+   "min_texto": "Cuota de autónomo",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 15.33,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 280,
+    "ancho_pct": 0.26
+   },
+   "max_px": 515,
+   "jerarquia": 3.71,
+   "protagonista": 0.165,
+   "titular_contraste": 15.33,
+   "juego": ""
+  }
+ },
+ "C03|historia|0": {
+  "ajustes": [
+   {
+    "campo": "pregunta",
+    "escala": 0.89,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 17,
+   "area": 0.401,
+   "min_px": 36,
+   "min_texto": "Escríbenos por WhatsApp",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 15.33,
+    "alto": 104
+   },
+   "lenguaje": "B",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 280,
+    "ancho_pct": 0.26
+   },
+   "max_px": 204,
+   "jerarquia": 5.1,
+   "protagonista": 0.375,
+   "titular_contraste": 15.33,
+   "juego": ""
+  }
+ },
+ "C04|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "cifra",
+    "escala": 0.75,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 15,
+   "area": 0.347,
+   "min_px": 32,
+   "min_texto": "4.º trimestre",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 304,
+    "ancho_pct": 0.28
+   },
+   "max_px": 467,
+   "jerarquia": 3.71,
+   "protagonista": 0.241,
+   "titular_contraste": 17.33,
+   "juego": ""
+  }
+ },
+ "C04|vertical|0": {
+  "ajustes": [
+   {
+    "campo": "cifra",
+    "escala": 0.9,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 15,
+   "area": 0.443,
+   "min_px": 32,
+   "min_texto": "4.º trimestre",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 74,
+    "ancho": 288,
+    "ancho_pct": 0.27
+   },
+   "max_px": 613,
+   "jerarquia": 3.69,
+   "protagonista": 0.332,
+   "titular_contraste": 17.33,
+   "juego": ""
+  }
+ },
+ "C04|historia|0": {
+  "ajustes": [
+   {
+    "campo": "cifra",
+    "escala": 0.84,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 15,
+   "area": 0.313,
+   "min_px": 32,
+   "min_texto": "4.º trimestre",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 280,
+    "ancho_pct": 0.26
+   },
+   "max_px": 607,
+   "jerarquia": 3.7,
+   "protagonista": 0.229,
+   "titular_contraste": 17.33,
+   "juego": ""
+  }
+ },
+ "C05|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "cifra",
+    "escala": 0.75,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 9,
+   "area": 0.554,
+   "min_px": 32,
+   "min_texto": "Indautxu",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 3.29,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "lino",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 304,
+    "ancho_pct": 0.28
+   },
+   "max_px": 465,
+   "jerarquia": 7.75,
+   "protagonista": 0.478,
+   "titular_contraste": 17.33,
+   "juego": "gigante"
+  }
+ },
+ "C06|vertical|0": {
+  "ajustes": [],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 35,
+   "area": 0.124,
+   "min_px": 30,
+   "min_texto": "Antes",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 15.33,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": false,
+   "logo": {
+    "alto": 74,
+    "ancho": 352,
+    "ancho_pct": 0.33
+   },
+   "max_px": 60,
+   "jerarquia": 1.58,
+   "protagonista": 0.052,
+   "titular_contraste": 13.09,
+   "juego": ""
+  }
+ },
+ "C07|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "filas",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 31,
+   "area": 0.168,
+   "min_px": 31.2,
+   "min_texto": "Arrieta",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": false,
+   "logo": {
+    "alto": 68,
+    "ancho": 324,
+    "ancho_pct": 0.3
+   },
+   "max_px": 76,
+   "jerarquia": 2,
+   "protagonista": 0.069,
+   "titular_contraste": 17.33,
+   "juego": ""
+  }
+ },
+ "C08|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "pasos",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 33,
+   "area": 0.173,
+   "min_px": 32,
+   "min_texto": "Cómo empezar",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 3.29,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "lino",
+   "llena": false,
+   "logo": {
+    "alto": 68,
+    "ancho": 324,
+    "ancho_pct": 0.3
+   },
+   "max_px": 80,
+   "jerarquia": 1.11,
+   "protagonista": 0.033,
+   "titular_contraste": 17.33,
+   "juego": ""
+  }
+ },
+ "C09|vertical|0": {
+  "ajustes": [
+   {
+    "campo": "preguntas",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 32,
+   "area": 0.168,
+   "min_px": 36,
+   "min_texto": "Escríbenos por WhatsApp",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 15.33,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": false,
+   "logo": {
+    "alto": 74,
+    "ancho": 352,
+    "ancho_pct": 0.33
+   },
+   "max_px": 84,
+   "jerarquia": 2,
+   "protagonista": 0.054,
+   "titular_contraste": 15.33,
+   "juego": ""
+  }
+ },
+ "C08|historia|0": {
+  "ajustes": [
+   {
+    "campo": "pasos",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 33,
+   "area": 0.128,
+   "min_px": 32,
+   "min_texto": "Cómo empezar",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 3.29,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "lino",
+   "llena": false,
+   "logo": {
+    "alto": 80,
+    "ancho": 381,
+    "ancho_pct": 0.35
+   },
+   "max_px": 96,
+   "jerarquia": 1.14,
+   "protagonista": 0.026,
+   "titular_contraste": 17.33,
+   "juego": ""
+  }
+ },
+ "C10|vertical|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.57,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 18,
+   "area": 0.388,
+   "min_px": 32,
+   "min_texto": "Si te quedas con la cuota",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 148,
+    "ancho": 705,
+    "ancho_pct": 0.65
+   },
+   "max_px": 204,
+   "jerarquia": 5.1,
+   "protagonista": 0.343,
+   "titular_contraste": 17.33,
+   "juego": "firma"
+  }
+ },
+ "C10|historia|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.53,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 18,
+   "area": 0.269,
+   "min_px": 32,
+   "min_texto": "Si te quedas con la cuota",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 158,
+    "ancho": 753,
+    "ancho_pct": 0.7
+   },
+   "max_px": 202,
+   "jerarquia": 5.05,
+   "protagonista": 0.237,
+   "titular_contraste": 17.33,
+   "juego": "firma"
+  }
+ },
+ "C11|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "grupos",
+    "escala": 0.81,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 19,
+   "area": 0.337,
+   "min_px": 32,
+   "min_texto": "Indautxu · Bilbao",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 304,
+    "ancho_pct": 0.28
+   },
+   "max_px": 146,
+   "jerarquia": 2.03,
+   "protagonista": 0.22,
+   "titular_contraste": 17.33,
+   "juego": ""
+  }
+ },
+ "C11|historia|0": {
+  "ajustes": [
+   {
+    "campo": "grupos",
+    "escala": 0.92,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 19,
+   "area": 0.292,
+   "min_px": 32,
+   "min_texto": "Indautxu · Bilbao",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 280,
+    "ancho_pct": 0.26
+   },
+   "max_px": 194,
+   "jerarquia": 2.31,
+   "protagonista": 0.218,
+   "titular_contraste": 17.33,
+   "juego": ""
+  }
+ },
+ "C12|carrusel|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.65,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 0,
+   "palabras": 9,
+   "area": 0.531,
+   "min_px": 34,
+   "min_texto": "Desliza",
+   "boton": null,
+   "lenguaje": "A",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 324,
+    "ancho_pct": 0.3
+   },
+   "max_px": 209,
+   "jerarquia": 6.15,
+   "protagonista": 0.527,
+   "titular_contraste": 5.27,
+   "juego": ""
+  }
+ },
+ "C12|carrusel|3": {
+  "ajustes": [
+   {
+    "campo": "numero",
+    "escala": 0.99,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 0,
+   "palabras": 7,
+   "area": 0.201,
+   "min_px": 38,
+   "min_texto": "Dentro de la cuota.",
+   "boton": null,
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": null,
+   "max_px": 554,
+   "jerarquia": 7.29,
+   "protagonista": 0.166,
+   "titular_contraste": 15.33,
+   "juego": ""
+  }
+ },
+ "C12|carrusel|1": {
+  "ajustes": [
+   {
+    "campo": "numero",
+    "escala": 0.99,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 0,
+   "palabras": 9,
+   "area": 0.227,
+   "min_px": 38,
+   "min_texto": "IVA e IRPF, presentados a tiempo.",
+   "boton": null,
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": null,
+   "max_px": 554,
+   "jerarquia": 7.29,
+   "protagonista": 0.166,
+   "titular_contraste": 15.33,
+   "juego": ""
+  }
+ },
+ "C12|carrusel|2": {
+  "ajustes": [
+   {
+    "campo": "numero",
+    "escala": 0.99,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 0,
+   "palabras": 8,
+   "area": 0.222,
+   "min_px": 38,
+   "min_texto": "Libros y facturas al día.",
+   "boton": null,
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": null,
+   "max_px": 554,
+   "jerarquia": 7.29,
+   "protagonista": 0.166,
+   "titular_contraste": 15.33,
+   "juego": ""
+  }
+ },
+ "C13|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "frase",
+    "escala": 1,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 12,
+   "area": 0.219,
+   "min_px": 32,
+   "min_texto": "4.º trimestre",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "D",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 304,
+    "ancho_pct": 0.28
+   },
+   "max_px": 120,
+   "jerarquia": 3.75,
+   "protagonista": 0.192,
+   "titular_contraste": 5.27,
+   "juego": ""
+  }
+ },
+ "C12|carrusel|4": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.72,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 11,
+   "area": 0.54,
+   "min_px": 36,
+   "min_texto": "Escríbenos por WhatsApp",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 304,
+    "ancho_pct": 0.28
+   },
+   "max_px": 232,
+   "jerarquia": 5.8,
+   "protagonista": 0.509,
+   "titular_contraste": 5.27,
+   "juego": ""
+  }
+ },
+ "C13|historia|0": {
+  "ajustes": [
+   {
+    "campo": "frase",
+    "escala": 0.98,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 12,
+   "area": 0.156,
+   "min_px": 32,
+   "min_texto": "4.º trimestre",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "D",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 280,
+    "ancho_pct": 0.26
+   },
+   "max_px": 137,
+   "jerarquia": 4.28,
+   "protagonista": 0.141,
+   "titular_contraste": 5.27,
+   "juego": ""
+  }
+ },
+ "C14|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.39,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 15,
+   "area": 0.34,
+   "min_px": 32,
+   "min_texto": "Cuota de autónomo",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 304,
+    "ancho_pct": 0.28
+   },
+   "max_px": 124,
+   "jerarquia": 3.88,
+   "protagonista": 0.31,
+   "titular_contraste": 17.33,
+   "juego": "ventana"
+  }
+ },
+ "C14|vertical|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.37,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 15,
+   "area": 0.311,
+   "min_px": 32,
+   "min_texto": "Cuota de autónomo",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 74,
+    "ancho": 288,
+    "ancho_pct": 0.27
+   },
+   "max_px": 134,
+   "jerarquia": 4.19,
+   "protagonista": 0.287,
+   "titular_contraste": 17.33,
+   "juego": "ventana"
+  }
+ },
+ "C14|historia|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.36,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 15,
+   "area": 0.221,
+   "min_px": 32,
+   "min_texto": "Cuota de autónomo",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 280,
+    "ancho_pct": 0.26
+   },
+   "max_px": 135,
+   "jerarquia": 4.22,
+   "protagonista": 0.204,
+   "titular_contraste": 17.33,
+   "juego": "ventana"
+  }
+ }
+}

@@ -1,0 +1,426 @@
+{
+ "cliente": "gestoria-arrieta",
+ "fecha": "2026-12-07",
+ "nombre": "Lote semana 50 · cuota de autónomo y 4.º trimestre",
+ "url": "https://arrietaasesoras.es/autonomos",
+ "oferta": "Cuota de autónomo 49 € al mes + IVA (trimestres y renta dentro) · Alta gratis si te quedas",
+ "creativos": [
+  {
+   "id": "C01",
+   "angulo": "dolor",
+   "plantilla": "tipografica",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "titular": "Enero no tiene por qué dar miedo.",
+    "subtitulo": "El 4.º trimestre, presentado por nosotras.",
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "El 4.º trimestre, sin agobio",
+    "texto_principal": "Del 1 al 30 de enero toca el 303 y el 130. Con la cuota de 49 € al mes, los presentamos nosotras.",
+    "descripcion": "Indautxu · Bilbao",
+    "cta": "Enviar mensaje de WhatsApp"
+   },
+   "juego": "trama"
+  },
+  {
+   "id": "C02",
+   "angulo": "oferta",
+   "plantilla": "precio",
+   "formatos": [
+    "cuadrado",
+    "vertical",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Cuota de autónomo",
+    "producto": "Trimestres, contabilidad y renta",
+    "precio": "49",
+    "unidad": "€/mes",
+    "condiciones": "Más IVA. Sin permanencia.",
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Tu gestoría por 49 € al mes",
+    "texto_principal": "Trimestres de IVA e IRPF, contabilidad y renta por 49 € al mes más IVA.",
+    "descripcion": "Arrieta Asesoras",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C03",
+   "angulo": "objecion",
+   "plantilla": "pregunta",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "pregunta": "¿Cambiar de gestoría a mitad de *año*?",
+    "respuesta": "Sí. Pedimos tus papeles a la anterior.",
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Cambiar es fácil",
+    "texto_principal": "Pedimos tus papeles a tu gestoría anterior y seguimos desde el trimestre que toca.",
+    "descripcion": "Sin papeleo para ti",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C04",
+   "angulo": "urgencia",
+   "plantilla": "dato",
+   "formatos": [
+    "cuadrado",
+    "vertical",
+    "historia"
+   ],
+   "caduca": "2027-01-30",
+   "imagen": {
+    "antetitulo": "4.º trimestre",
+    "cifra": "30",
+    "de": "ENE",
+    "titular": "Último día para el 303 y el 130.",
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "El 4.º trimestre, hasta el 30 de enero",
+    "texto_principal": "El 303 y el 130 se presentan del 1 al 30 de enero. Escríbenos y lo preparamos.",
+    "descripcion": "Plazo real",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C05",
+   "angulo": "prueba-social",
+   "plantilla": "dato",
+   "formatos": [
+    "cuadrado"
+   ],
+   "imagen": {
+    "antetitulo": "Indautxu",
+    "cifra": "2009",
+    "titular": "Haciendo trimestres desde *2009*.",
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Desde 2009 en Indautxu",
+    "texto_principal": "Miren, Ane y Lourdes llevan los papeles de autónomos en Bilbao desde 2009.",
+    "descripcion": "Arrieta Asesoras",
+    "cta": "Enviar mensaje de WhatsApp"
+   },
+   "juego": "gigante"
+  },
+  {
+   "id": "C06",
+   "angulo": "antes-despues",
+   "plantilla": "antes-despues",
+   "formatos": [
+    "vertical"
+   ],
+   "imagen": {
+    "antes": {
+     "etiqueta": "Antes",
+     "titulo": "Facturas en una caja",
+     "puntos": [
+      "No sabes lo que vas a pagar",
+      "Te enteras el día 29"
+     ]
+    },
+    "despues": {
+     "etiqueta": "Con Arrieta",
+     "titulo": "Un resumen al mes",
+     "puntos": [
+      "Lo que has facturado",
+      "Lo que vas a pagar"
+     ]
+    },
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Un resumen cada mes",
+    "texto_principal": "Cada mes te mandamos lo que has facturado y lo que vas a pagar. Sin sustos en enero.",
+    "descripcion": "Arrieta Asesoras",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C07",
+   "angulo": "comparativa",
+   "plantilla": "comparativa",
+   "formatos": [
+    "cuadrado"
+   ],
+   "imagen": {
+    "titular": "Lo que cambia con Arrieta.",
+    "columnas": [
+     "Arrieta",
+     "Lo de siempre"
+    ],
+    "filas": [
+     [
+      "Respuesta",
+      "En 24 horas",
+      "Cuando pueden"
+     ],
+     [
+      "Resumen",
+      "Cada mes",
+      "En enero"
+     ],
+     [
+      "Precio",
+      "49 € al mes",
+      "Según el lío"
+     ]
+    ],
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Respuesta en 24 horas",
+    "texto_principal": "Te respondemos en 24 horas, te mandamos un resumen cada mes y pagas 49 € al mes más IVA.",
+    "descripcion": "Arrieta Asesoras",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C08",
+   "angulo": "como-funciona",
+   "plantilla": "pasos",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Cómo empezar",
+    "titular": "Tres pasos.",
+    "pasos": [
+     {
+      "titulo": "Nos escribes",
+      "texto": "Por WhatsApp, con tu actividad."
+     },
+     {
+      "titulo": "Pedimos tus papeles",
+      "texto": "A tu gestoría anterior."
+     },
+     {
+      "titulo": "Te mandamos el resumen",
+      "texto": "Cada mes, en una página."
+     }
+    ],
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Empezar son tres pasos",
+    "texto_principal": "Nos escribes, pedimos tus papeles a tu gestoría anterior y cada mes te llega un resumen.",
+    "descripcion": "Arrieta Asesoras",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C09",
+   "angulo": "faq",
+   "plantilla": "faq",
+   "formatos": [
+    "vertical"
+   ],
+   "imagen": {
+    "titular": "Lo que nos preguntáis",
+    "preguntas": [
+     {
+      "p": "¿La renta va aparte?",
+      "r": "No, va dentro de la cuota."
+     },
+     {
+      "p": "¿Hay permanencia?",
+      "r": "No. Te vas cuando quieras."
+     },
+     {
+      "p": "¿Cuánto tardáis en responder?",
+      "r": "24 horas como mucho."
+     }
+    ],
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "La renta va dentro",
+    "texto_principal": "La renta va dentro de la cuota, no hay permanencia y respondemos en 24 horas como mucho.",
+    "descripcion": "Arrieta Asesoras",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C10",
+   "angulo": "oferta",
+   "plantilla": "tipografica",
+   "formatos": [
+    "vertical",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Si te quedas con la cuota",
+    "titular": "Hacerte autónomo: 0 €.",
+    "subtitulo": "El alta la hacemos nosotras.",
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Alta de autónomo gratis",
+    "texto_principal": "Si te quedas con la cuota de 49 € al mes, el alta de autónomo te sale a 0 €.",
+    "descripcion": "Arrieta Asesoras",
+    "cta": "Enviar mensaje de WhatsApp"
+   },
+   "juego": "firma"
+  },
+  {
+   "id": "C11",
+   "angulo": "faq",
+   "plantilla": "horarios",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Indautxu · Bilbao",
+    "titular": "Cuándo estamos.",
+    "grupos": [
+     {
+      "dias": "Lunes a jueves",
+      "hora": "9:00–18:00"
+     },
+     {
+      "dias": "Viernes",
+      "hora": "9:00–14:00"
+     }
+    ],
+    "nota": "Por WhatsApp, respuesta en 24 horas.",
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Siempre hay alguien",
+    "texto_principal": "De lunes a jueves de 9:00 a 18:00 y los viernes hasta las 14:00. Por WhatsApp, en 24 horas.",
+    "descripcion": "Horario",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C12",
+   "angulo": "como-funciona",
+   "plantilla": "carrusel",
+   "formatos": [
+    "carrusel"
+   ],
+   "imagen": {
+    "laminas": [
+     {
+      "tipo": "portada",
+      "titular": "Lo que entra en 49 € al mes."
+     },
+     {
+      "tipo": "punto",
+      "numero": "1",
+      "titular": "Los trimestres",
+      "texto": "IVA e IRPF, presentados a tiempo."
+     },
+     {
+      "tipo": "punto",
+      "numero": "2",
+      "titular": "La contabilidad",
+      "texto": "Libros y facturas al día."
+     },
+     {
+      "tipo": "punto",
+      "numero": "3",
+      "titular": "La renta",
+      "texto": "Dentro de la cuota."
+     },
+     {
+      "tipo": "cierre",
+      "titular": "49 € al mes, más IVA.",
+      "texto": "Sin permanencia.",
+      "cta": "Escríbenos por WhatsApp"
+     }
+    ]
+   },
+   "anuncio": {
+    "titular": "Todo por 49 € al mes",
+    "texto_principal": "Trimestres, contabilidad y renta por 49 € al mes más IVA. Sin permanencia.",
+    "descripcion": "Arrieta Asesoras",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C13",
+   "angulo": "urgencia",
+   "plantilla": "metafora",
+   "metafora": "m3",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "caduca": "2027-01-30",
+   "imagen": {
+    "antetitulo": "4.º trimestre",
+    "frase": "Del 1 al 30 de enero, *nosotras*.",
+    "escena": "cinta",
+    "palabra": "303 · 130 · 30 ENE",
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "El 303 y el 130, por nosotras",
+    "texto_principal": "Del 1 al 30 de enero toca el 4.º trimestre. Con la cuota de 49 € al mes, lo presentamos nosotras.",
+    "descripcion": "Arrieta Asesoras",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  },
+  {
+   "id": "C14",
+   "angulo": "oferta",
+   "plantilla": "foto-panel",
+   "origen": "banco libre",
+   "juego": "ventana",
+   "foto": "fotos/banco/material-oficina.jpg",
+   "foco": [
+    0.6,
+    0.45
+   ],
+   "formatos": [
+    "cuadrado",
+    "vertical",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Cuota de autónomo",
+    "titular": "Trimestres y renta, dentro. 49 € al mes + IVA.",
+    "cta": "Escríbenos por WhatsApp"
+   },
+   "anuncio": {
+    "titular": "Todo dentro por 49 € al mes",
+    "texto_principal": "Trimestres (IVA e IRPF), contabilidad y renta por 49 € al mes más IVA. Foto: Molly Des Jardin (CC BY 2.0).",
+    "descripcion": "Indautxu · Bilbao",
+    "cta": "Enviar mensaje de WhatsApp"
+   }
+  }
+ ],
+ "metaforas": [
+  {
+   "id": "m1",
+   "escena": "latido",
+   "idea": "«Sin resumen» con una línea plana y «Con resumen» con un latido: el resumen de cada mes le da pulso a tu negocio."
+  },
+  {
+   "id": "m2",
+   "escena": "ecuacion",
+   "idea": "«Facturas + 49 € = resumen al mes», como una suma."
+  },
+  {
+   "id": "m3",
+   "escena": "cinta",
+   "idea": "Una cinta de aviso con «303 · 130 · 30 ENE»: el plazo que no se te pasa.",
+   "elegida": true
+  }
+ ]
+}

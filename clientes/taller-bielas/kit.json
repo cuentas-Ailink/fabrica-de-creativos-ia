@@ -1,0 +1,63 @@
+{
+ "formato": "kit-de-marca/2",
+ "marca": {
+  "nombre": "Taller Bielas",
+  "nombre_corto": "Bielas",
+  "usuario_instagram": "tallerbielas"
+ },
+ "colores": {
+  "fondo": "#EBEBE7",
+  "texto": "#121212",
+  "primario": "#FFC21A",
+  "secundario": "#121212",
+  "acento": "#FFC21A",
+  "superficie": "#D9D9D3",
+  "claro": "#FFFFFF"
+ },
+ "tipografia": {
+  "titulares": {
+   "familia": "Barlow Condensed"
+  },
+  "texto": {
+   "familia": "Barlow"
+  }
+ },
+ "estilo": {
+  "titulares": {
+   "peso": 800,
+   "interlineado": 0.9,
+   "espaciado_em": -0.005,
+   "mayusculas": true
+  },
+  "etiquetas": {
+   "peso": 700,
+   "espaciado_em": 0.06,
+   "mayusculas": true
+  },
+  "alineacion": "izquierda",
+  "esquinas": 0,
+  "boton": "bloque",
+  "grafismo": "bandas",
+  "fotos": "a-sangre",
+  "filete": 3,
+  "fondo_destacado": "texto"
+ },
+ "logo": {
+  "archivo": "logo.svg",
+  "simbolo": "simbolo.svg"
+ },
+ "tono": {
+  "trato": "tú",
+  "palabras_si": [
+   "precio cerrado",
+   "por escrito",
+   "fotos",
+   "Benimaclet"
+  ],
+  "palabras_no": [
+   "las mejores manos",
+   "calidad garantizada",
+   "profesionales"
+  ]
+ }
+}
