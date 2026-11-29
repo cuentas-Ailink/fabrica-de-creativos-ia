@@ -21,12 +21,13 @@ body.modo-solo #app,body.modo-solo .caja{display:none!important}
   border-bottom:1px solid var(--g-line);backdrop-filter:blur(8px)}
 .app-marca{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
 .app-marca svg{width:20px;height:20px;color:var(--g-acc)}
-.cliente-cab{display:flex;align-items:center;gap:12px;padding-left:28px;border-left:1px solid var(--g-line);min-width:0}
-.cliente-cab b{display:block;font-weight:500;white-space:nowrap}
+.cliente-cab{display:flex;align-items:center;gap:12px;padding-left:28px;border-left:1px solid var(--g-line);min-width:0;flex:1 1 auto}
+.cliente-cab>div{min-width:0}   /* sin esto la línea larga no se corta y se mete debajo de las pestañas */
+.cliente-cab b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cliente-cab span{display:block;color:var(--g-mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cliente-logo{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;overflow:hidden}
 .cliente-logo svg{width:100%;height:100%}
-.pestanas{display:flex;gap:2px;margin-left:auto;background:var(--g-panel);border:1px solid var(--g-line);border-radius:10px;padding:3px}
+.pestanas{display:flex;flex:0 0 auto;gap:2px;margin-left:auto;background:var(--g-panel);border:1px solid var(--g-line);border-radius:10px;padding:3px}
 .pestanas button{padding:7px 14px;border-radius:7px;color:var(--g-mut);white-space:nowrap;transition:color .15s,background .15s}
 .pestanas button:hover{color:var(--g-tx)}
 .pestanas button[aria-selected="true"]{background:var(--g-panel2);color:var(--g-tx);box-shadow:inset 0 0 0 1px var(--g-line2)}

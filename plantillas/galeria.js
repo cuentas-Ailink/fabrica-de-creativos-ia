@@ -79,6 +79,9 @@
   function bgPrimario() { return kit.colores.primario; }
   function avatar(cl) {
     if (kit.avatar) return '<span class="' + (cl || 'avatar') + '">' + kit.avatar.replace(/\s(width|height)="[\d.]+"/g, '') + '</span>';
+    // Sin avatar, el símbolo entero centrado sobre el color fuerte de la marca (recortar el logo deja medio símbolo).
+    if (kit.simbolo) return '<span class="' + (cl || 'avatar') + '" style="background:' + (kit.colores.destacado || kit.colores.texto) + ';color:' + kit.colores.fondo + ';display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)">' +
+      '<span style="display:block;width:60%;height:60%;color:inherit">' + kit.simbolo.replace(/\s(width|height)="[\d.]+"/g, '') + '</span></span>';
     return '<span class="' + (cl || 'avatar') + '" style="background:' + kit.colores.fondo + ';color:' + kit.colores.texto + '">' + marcaLogo() + '</span>';
   }
   // El símbolo del logo (sin la palabra), para avatares.
@@ -93,6 +96,7 @@
     $('#cab-logo').outerHTML = avatar('cliente-logo');
     $('#cab-nombre').textContent = kit.nombre;
     $('#cab-lote').textContent = (lote.nombre || '') + ' · ' + fechaLarga(lote.fecha);
+    $('#cab-lote').title = $('#cab-lote').textContent;   // si no cabe se corta con «…» y se lee entera al pasar el ratón
     $('#kit-logo').innerHTML = kit.logo;
     var cols = ['fondo', 'claro', 'superficie', 'acento', 'primario', 'secundario', 'texto'];
     $('#kit-colores').innerHTML = cols.map(function (k) {

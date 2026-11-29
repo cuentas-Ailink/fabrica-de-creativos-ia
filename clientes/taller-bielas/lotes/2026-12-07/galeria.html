@@ -432,12 +432,13 @@ body.modo-solo #app,body.modo-solo .caja{display:none!important}
   border-bottom:1px solid var(--g-line);backdrop-filter:blur(8px)}
 .app-marca{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
 .app-marca svg{width:20px;height:20px;color:var(--g-acc)}
-.cliente-cab{display:flex;align-items:center;gap:12px;padding-left:28px;border-left:1px solid var(--g-line);min-width:0}
-.cliente-cab b{display:block;font-weight:500;white-space:nowrap}
+.cliente-cab{display:flex;align-items:center;gap:12px;padding-left:28px;border-left:1px solid var(--g-line);min-width:0;flex:1 1 auto}
+.cliente-cab>div{min-width:0}   /* sin esto la línea larga no se corta y se mete debajo de las pestañas */
+.cliente-cab b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cliente-cab span{display:block;color:var(--g-mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cliente-logo{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;overflow:hidden}
 .cliente-logo svg{width:100%;height:100%}
-.pestanas{display:flex;gap:2px;margin-left:auto;background:var(--g-panel);border:1px solid var(--g-line);border-radius:10px;padding:3px}
+.pestanas{display:flex;flex:0 0 auto;gap:2px;margin-left:auto;background:var(--g-panel);border:1px solid var(--g-line);border-radius:10px;padding:3px}
 .pestanas button{padding:7px 14px;border-radius:7px;color:var(--g-mut);white-space:nowrap;transition:color .15s,background .15s}
 .pestanas button:hover{color:var(--g-tx)}
 .pestanas button[aria-selected="true"]{background:var(--g-panel2);color:var(--g-tx);box-shadow:inset 0 0 0 1px var(--g-line2)}
@@ -1725,6 +1726,9 @@ body.modo-solo #app,body.modo-solo .caja{display:none!important}
   function bgPrimario() { return kit.colores.primario; }
   function avatar(cl) {
     if (kit.avatar) return '<span class="' + (cl || 'avatar') + '">' + kit.avatar.replace(/\s(width|height)="[\d.]+"/g, '') + '</span>';
+    // Sin avatar, el símbolo entero centrado sobre el color fuerte de la marca (recortar el logo deja medio símbolo).
+    if (kit.simbolo) return '<span class="' + (cl || 'avatar') + '" style="background:' + (kit.colores.destacado || kit.colores.texto) + ';color:' + kit.colores.fondo + ';display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)">' +
+      '<span style="display:block;width:60%;height:60%;color:inherit">' + kit.simbolo.replace(/\s(width|height)="[\d.]+"/g, '') + '</span></span>';
     return '<span class="' + (cl || 'avatar') + '" style="background:' + kit.colores.fondo + ';color:' + kit.colores.texto + '">' + marcaLogo() + '</span>';
   }
   // El símbolo del logo (sin la palabra), para avatares.
@@ -1739,6 +1743,7 @@ body.modo-solo #app,body.modo-solo .caja{display:none!important}
     $('#cab-logo').outerHTML = avatar('cliente-logo');
     $('#cab-nombre').textContent = kit.nombre;
     $('#cab-lote').textContent = (lote.nombre || '') + ' · ' + fechaLarga(lote.fecha);
+    $('#cab-lote').title = $('#cab-lote').textContent;   // si no cabe se corta con «…» y se lee entera al pasar el ratón
     $('#kit-logo').innerHTML = kit.logo;
     var cols = ['fondo', 'claro', 'superficie', 'acento', 'primario', 'secundario', 'texto'];
     $('#kit-colores').innerHTML = cols.map(function (k) {
