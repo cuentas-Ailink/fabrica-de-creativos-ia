@@ -118,7 +118,7 @@
     }
     var t = DATOS.tiempos || {};
     var ngs = {}; lote.creativos.forEach(function (c) { ngs[c.angulo] = 1; });
-    var cif = [['Creativos', tarjetas.length], ['Archivos PNG', piezas.length], ['Ángulos', Object.keys(ngs).length], ['Plantillas', uniq(lote.creativos.map(function (c) { return c.plantilla; })).length]];
+    var cif = [['Anuncios', lote.creativos.length], ['Imágenes PNG', piezas.length], ['Ángulos', Object.keys(ngs).length], ['Plantillas', uniq(lote.creativos.map(function (c) { return c.plantilla; })).length]];
     var h = cif.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('');
     if (t.total) h += '<div class="ancho"><dt>Tiempo real del lote (medido)</dt><dd>' + seg(t.total) + ' · ' + esc(t.motor_nombre || '') + '</dd></div>';
     $('#cifras').innerHTML = h;
@@ -227,12 +227,12 @@
     function paso() {
       if (i >= n) {
         est.classList.add('listo');
-        txt.textContent = 'Lote listo · ' + n + ' creativos';
+        txt.textContent = 'Lote listo · ' + lote.creativos.length + ' anuncios · ' + piezas.length + ' imágenes';
         bar.style.width = '100%';
         return;
       }
       rellenar(tarjetas[i]); i++;
-      txt.textContent = 'Generando · ' + i + ' / ' + n;
+      txt.textContent = 'Generando · ' + i + ' / ' + n + ' piezas';
       bar.style.width = (i / n * 100) + '%';
       if (demo) setTimeout(paso, i < 4 ? 260 : 120); else paso();
     }

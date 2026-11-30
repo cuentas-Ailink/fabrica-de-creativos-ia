@@ -143,6 +143,42 @@
    "juego": ""
   }
  },
+ "C02|historia|0": {
+  "ajustes": [
+   {
+    "campo": "precio",
+    "escala": 0.72,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 16,
+   "area": 0.263,
+   "min_px": 32,
+   "min_texto": "Cuota de autónomo",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 15.33,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 280,
+    "ancho_pct": 0.26
+   },
+   "max_px": 515,
+   "jerarquia": 3.71,
+   "protagonista": 0.165,
+   "titular_contraste": 15.33,
+   "juego": ""
+  }
+ },
  "C03|cuadrado|0": {
   "ajustes": [
    {
@@ -179,11 +215,11 @@
    "juego": ""
   }
  },
- "C02|historia|0": {
+ "C03|historia|0": {
   "ajustes": [
    {
-    "campo": "precio",
-    "escala": 0.72,
+    "campo": "pregunta",
+    "escala": 0.89,
     "desborda": false,
     "llena": 1
    }
@@ -191,16 +227,16 @@
   "zona": [],
   "medida": {
    "ctas": 1,
-   "palabras": 16,
-   "area": 0.263,
-   "min_px": 32,
-   "min_texto": "Cuota de autónomo",
+   "palabras": 17,
+   "area": 0.401,
+   "min_px": 36,
+   "min_texto": "Escríbenos por WhatsApp",
    "boton": {
     "texto": 17.33,
     "contra_fondo": 15.33,
     "alto": 104
    },
-   "lenguaje": "C",
+   "lenguaje": "B",
    "tema": "claro",
    "llena": true,
    "logo": {
@@ -208,9 +244,9 @@
     "ancho": 280,
     "ancho_pct": 0.26
    },
-   "max_px": 515,
-   "jerarquia": 3.71,
-   "protagonista": 0.165,
+   "max_px": 204,
+   "jerarquia": 5.1,
+   "protagonista": 0.375,
    "titular_contraste": 15.33,
    "juego": ""
   }
@@ -248,42 +284,6 @@
    "jerarquia": 3.71,
    "protagonista": 0.241,
    "titular_contraste": 17.33,
-   "juego": ""
-  }
- },
- "C03|historia|0": {
-  "ajustes": [
-   {
-    "campo": "pregunta",
-    "escala": 0.89,
-    "desborda": false,
-    "llena": 1
-   }
-  ],
-  "zona": [],
-  "medida": {
-   "ctas": 1,
-   "palabras": 17,
-   "area": 0.401,
-   "min_px": 36,
-   "min_texto": "Escríbenos por WhatsApp",
-   "boton": {
-    "texto": 17.33,
-    "contra_fondo": 15.33,
-    "alto": 104
-   },
-   "lenguaje": "B",
-   "tema": "claro",
-   "llena": true,
-   "logo": {
-    "alto": 80,
-    "ancho": 280,
-    "ancho_pct": 0.26
-   },
-   "max_px": 204,
-   "jerarquia": 5.1,
-   "protagonista": 0.375,
-   "titular_contraste": 15.33,
    "juego": ""
   }
  },
@@ -424,41 +424,6 @@
    "juego": ""
   }
  },
- "C08|cuadrado|0": {
-  "ajustes": [
-   {
-    "campo": "pasos",
-    "escala": 1,
-    "desborda": false
-   }
-  ],
-  "zona": [],
-  "medida": {
-   "ctas": 1,
-   "palabras": 33,
-   "area": 0.173,
-   "min_px": 32,
-   "min_texto": "Cómo empezar",
-   "boton": {
-    "texto": 5.27,
-    "contra_fondo": 3.29,
-    "alto": 104
-   },
-   "lenguaje": "C",
-   "tema": "lino",
-   "llena": false,
-   "logo": {
-    "alto": 68,
-    "ancho": 324,
-    "ancho_pct": 0.3
-   },
-   "max_px": 80,
-   "jerarquia": 1.11,
-   "protagonista": 0.033,
-   "titular_contraste": 17.33,
-   "juego": ""
-  }
- },
  "C07|cuadrado|0": {
   "ajustes": [
    {
@@ -490,6 +455,41 @@
    "max_px": 76,
    "jerarquia": 2,
    "protagonista": 0.069,
+   "titular_contraste": 17.33,
+   "juego": ""
+  }
+ },
+ "C08|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "pasos",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 33,
+   "area": 0.173,
+   "min_px": 32,
+   "min_texto": "Cómo empezar",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 3.29,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "lino",
+   "llena": false,
+   "logo": {
+    "alto": 68,
+    "ancho": 324,
+    "ancho_pct": 0.3
+   },
+   "max_px": 80,
+   "jerarquia": 1.11,
+   "protagonista": 0.033,
    "titular_contraste": 17.33,
    "juego": ""
   }
@@ -636,42 +636,6 @@
    "juego": "firma"
   }
  },
- "C11|cuadrado|0": {
-  "ajustes": [
-   {
-    "campo": "grupos",
-    "escala": 0.81,
-    "desborda": false,
-    "llena": 1
-   }
-  ],
-  "zona": [],
-  "medida": {
-   "ctas": 1,
-   "palabras": 19,
-   "area": 0.337,
-   "min_px": 32,
-   "min_texto": "Indautxu · Bilbao",
-   "boton": {
-    "texto": 5.27,
-    "contra_fondo": 5.27,
-    "alto": 104
-   },
-   "lenguaje": "C",
-   "tema": "destacado",
-   "llena": true,
-   "logo": {
-    "alto": 68,
-    "ancho": 304,
-    "ancho_pct": 0.28
-   },
-   "max_px": 146,
-   "jerarquia": 2.03,
-   "protagonista": 0.22,
-   "titular_contraste": 17.33,
-   "juego": ""
-  }
- },
  "C11|historia|0": {
   "ajustes": [
    {
@@ -704,6 +668,42 @@
    "max_px": 194,
    "jerarquia": 2.31,
    "protagonista": 0.218,
+   "titular_contraste": 17.33,
+   "juego": ""
+  }
+ },
+ "C11|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "grupos",
+    "escala": 0.81,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 19,
+   "area": 0.337,
+   "min_px": 32,
+   "min_texto": "Indautxu · Bilbao",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 304,
+    "ancho_pct": 0.28
+   },
+   "max_px": 146,
+   "jerarquia": 2.03,
+   "protagonista": 0.22,
    "titular_contraste": 17.33,
    "juego": ""
   }
@@ -796,6 +796,34 @@
    "juego": ""
   }
  },
+ "C12|carrusel|3": {
+  "ajustes": [
+   {
+    "campo": "numero",
+    "escala": 0.99,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 0,
+   "palabras": 7,
+   "area": 0.201,
+   "min_px": 38,
+   "min_texto": "Dentro de la cuota.",
+   "boton": null,
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": null,
+   "max_px": 554,
+   "jerarquia": 7.29,
+   "protagonista": 0.166,
+   "titular_contraste": 15.33,
+   "juego": ""
+  }
+ },
  "C12|carrusel|4": {
   "ajustes": [
    {
@@ -829,34 +857,6 @@
    "jerarquia": 5.8,
    "protagonista": 0.509,
    "titular_contraste": 5.27,
-   "juego": ""
-  }
- },
- "C12|carrusel|3": {
-  "ajustes": [
-   {
-    "campo": "numero",
-    "escala": 0.99,
-    "desborda": false,
-    "llena": 1
-   }
-  ],
-  "zona": [],
-  "medida": {
-   "ctas": 0,
-   "palabras": 7,
-   "area": 0.201,
-   "min_px": 38,
-   "min_texto": "Dentro de la cuota.",
-   "boton": null,
-   "lenguaje": "C",
-   "tema": "claro",
-   "llena": true,
-   "logo": null,
-   "max_px": 554,
-   "jerarquia": 7.29,
-   "protagonista": 0.166,
-   "titular_contraste": 15.33,
    "juego": ""
   }
  },

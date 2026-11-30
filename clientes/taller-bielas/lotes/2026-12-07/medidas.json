@@ -35,6 +35,42 @@
    "juego": "gigante"
   }
  },
+ "C01|historia|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.33,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 17,
+   "area": 0.191,
+   "min_px": 36,
+   "min_texto": "Pide cita por WhatsApp",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "A",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 339,
+    "ancho_pct": 0.31
+   },
+   "max_px": 127,
+   "jerarquia": 3.17,
+   "protagonista": 0.173,
+   "titular_contraste": 11.58,
+   "juego": "gigante"
+  }
+ },
  "C02|cuadrado|0": {
   "ajustes": [
    {
@@ -105,42 +141,6 @@
    "protagonista": 0.302,
    "titular_contraste": 15.67,
    "juego": ""
-  }
- },
- "C01|historia|0": {
-  "ajustes": [
-   {
-    "campo": "titular",
-    "escala": 0.33,
-    "desborda": false,
-    "llena": 1
-   }
-  ],
-  "zona": [],
-  "medida": {
-   "ctas": 1,
-   "palabras": 17,
-   "area": 0.191,
-   "min_px": 36,
-   "min_texto": "Pide cita por WhatsApp",
-   "boton": {
-    "texto": 18.73,
-    "contra_fondo": 11.58,
-    "alto": 104
-   },
-   "lenguaje": "A",
-   "tema": "primario",
-   "llena": true,
-   "logo": {
-    "alto": 80,
-    "ancho": 339,
-    "ancho_pct": 0.31
-   },
-   "max_px": 127,
-   "jerarquia": 3.17,
-   "protagonista": 0.173,
-   "titular_contraste": 11.58,
-   "juego": "gigante"
   }
  },
  "C02|historia|0": {
@@ -300,7 +300,7 @@
   "medida": {
    "ctas": 1,
    "palabras": 14,
-   "area": 0.532,
+   "area": 0.531,
    "min_px": 32,
    "min_texto": "Benimaclet",
    "boton": {
@@ -424,41 +424,6 @@
    "juego": ""
   }
  },
- "C08|cuadrado|0": {
-  "ajustes": [
-   {
-    "campo": "pasos",
-    "escala": 1,
-    "desborda": false
-   }
-  ],
-  "zona": [],
-  "medida": {
-   "ctas": 1,
-   "palabras": 35,
-   "area": 0.171,
-   "min_px": 32,
-   "min_texto": "Cómo trabajamos",
-   "boton": {
-    "texto": 11.58,
-    "contra_fondo": 11.58,
-    "alto": 104
-   },
-   "lenguaje": "C",
-   "tema": "destacado",
-   "llena": false,
-   "logo": {
-    "alto": 68,
-    "ancho": 359,
-    "ancho_pct": 0.33
-   },
-   "max_px": 80,
-   "jerarquia": 1.11,
-   "protagonista": 0.059,
-   "titular_contraste": 18.73,
-   "juego": ""
-  }
- },
  "C07|cuadrado|0": {
   "ajustes": [
    {
@@ -494,6 +459,41 @@
    "juego": ""
   }
  },
+ "C08|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "pasos",
+    "escala": 1,
+    "desborda": false
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 35,
+   "area": 0.171,
+   "min_px": 32,
+   "min_texto": "Cómo trabajamos",
+   "boton": {
+    "texto": 11.58,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": false,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 80,
+   "jerarquia": 1.11,
+   "protagonista": 0.059,
+   "titular_contraste": 18.73,
+   "juego": ""
+  }
+ },
  "C08|historia|0": {
   "ajustes": [
    {
@@ -506,7 +506,7 @@
   "medida": {
    "ctas": 1,
    "palabras": 35,
-   "area": 0.127,
+   "area": 0.128,
    "min_px": 32,
    "min_texto": "Cómo trabajamos",
    "boton": {
@@ -600,38 +600,6 @@
    "juego": "firma"
   }
  },
- "C11|carrusel|0": {
-  "ajustes": [
-   {
-    "campo": "titular",
-    "escala": 0.69,
-    "desborda": false,
-    "llena": 1
-   }
-  ],
-  "zona": [],
-  "medida": {
-   "ctas": 0,
-   "palabras": 6,
-   "area": 0.437,
-   "min_px": 34,
-   "min_texto": "Desliza",
-   "boton": null,
-   "lenguaje": "A",
-   "tema": "destacado",
-   "llena": true,
-   "logo": {
-    "alto": 68,
-    "ancho": 359,
-    "ancho_pct": 0.33
-   },
-   "max_px": 221,
-   "jerarquia": 6.5,
-   "protagonista": 0.434,
-   "titular_contraste": 18.73,
-   "juego": ""
-  }
- },
  "C10|historia|0": {
   "ajustes": [
    {
@@ -666,6 +634,38 @@
    "protagonista": 0.175,
    "titular_contraste": 11.58,
    "juego": "firma"
+  }
+ },
+ "C11|carrusel|0": {
+  "ajustes": [
+   {
+    "campo": "titular",
+    "escala": 0.69,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 0,
+   "palabras": 6,
+   "area": 0.437,
+   "min_px": 34,
+   "min_texto": "Desliza",
+   "boton": null,
+   "lenguaje": "A",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 221,
+   "jerarquia": 6.5,
+   "protagonista": 0.434,
+   "titular_contraste": 18.73,
+   "juego": ""
   }
  },
  "C11|carrusel|1": {
@@ -752,42 +752,6 @@
    "juego": ""
   }
  },
- "C12|cuadrado|0": {
-  "ajustes": [
-   {
-    "campo": "grupos",
-    "escala": 0.8,
-    "desborda": false,
-    "llena": 1
-   }
-  ],
-  "zona": [],
-  "medida": {
-   "ctas": 1,
-   "palabras": 20,
-   "area": 0.274,
-   "min_px": 32,
-   "min_texto": "Benimaclet",
-   "boton": {
-    "texto": 18.73,
-    "contra_fondo": 15.67,
-    "alto": 104
-   },
-   "lenguaje": "C",
-   "tema": "claro",
-   "llena": true,
-   "logo": {
-    "alto": 68,
-    "ancho": 359,
-    "ancho_pct": 0.33
-   },
-   "max_px": 144,
-   "jerarquia": 2,
-   "protagonista": 0.164,
-   "titular_contraste": 15.67,
-   "juego": ""
-  }
- },
  "C11|carrusel|4": {
   "ajustes": [
    {
@@ -824,11 +788,11 @@
    "juego": ""
   }
  },
- "C13|cuadrado|0": {
+ "C12|cuadrado|0": {
   "ajustes": [
    {
-    "campo": "frase",
-    "escala": 1,
+    "campo": "grupos",
+    "escala": 0.8,
     "desborda": false,
     "llena": 1
    }
@@ -836,27 +800,27 @@
   "zona": [],
   "medida": {
    "ctas": 1,
-   "palabras": 17,
-   "area": 0.224,
+   "palabras": 20,
+   "area": 0.274,
    "min_px": 32,
-   "min_texto": "Antes de tocar el coche",
+   "min_texto": "Benimaclet",
    "boton": {
     "texto": 18.73,
-    "contra_fondo": 11.58,
+    "contra_fondo": 15.67,
     "alto": 104
    },
-   "lenguaje": "D",
-   "tema": "primario",
+   "lenguaje": "C",
+   "tema": "claro",
    "llena": true,
    "logo": {
     "alto": 68,
     "ancho": 359,
     "ancho_pct": 0.33
    },
-   "max_px": 120,
-   "jerarquia": 3.53,
-   "protagonista": 0.179,
-   "titular_contraste": 11.58,
+   "max_px": 144,
+   "jerarquia": 2,
+   "protagonista": 0.164,
+   "titular_contraste": 15.67,
    "juego": ""
   }
  },
@@ -893,6 +857,42 @@
    "jerarquia": 2.5,
    "protagonista": 0.196,
    "titular_contraste": 15.67,
+   "juego": ""
+  }
+ },
+ "C13|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "frase",
+    "escala": 1,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 17,
+   "area": 0.224,
+   "min_px": 32,
+   "min_texto": "Antes de tocar el coche",
+   "boton": {
+    "texto": 18.73,
+    "contra_fondo": 11.58,
+    "alto": 104
+   },
+   "lenguaje": "D",
+   "tema": "primario",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 359,
+    "ancho_pct": 0.33
+   },
+   "max_px": 120,
+   "jerarquia": 3.53,
+   "protagonista": 0.179,
+   "titular_contraste": 11.58,
    "juego": ""
   }
  },
