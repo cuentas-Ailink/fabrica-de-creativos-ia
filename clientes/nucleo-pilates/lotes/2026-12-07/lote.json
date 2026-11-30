@@ -38,7 +38,7 @@
    ],
    "variacion": "Otro gancho: «La silla también cuenta horas.»",
    "de": "C01",
-   "por_que": "variar: 17.13 € por resultado, algo por encima del objetivo (12.00 €)."
+   "por_que": "variar: 17,13 € por resultado, algo por encima del objetivo (12,00 €)."
   },
   {
    "id": "C01-v2",
@@ -67,7 +67,7 @@
    ],
    "variacion": "Otra foto (espalda_sana → sala)",
    "de": "C01",
-   "por_que": "variar: 17.13 € por resultado, algo por encima del objetivo (12.00 €)."
+   "por_que": "variar: 17,13 € por resultado, algo por encima del objetivo (12,00 €)."
   },
   {
    "id": "C01-v3",
@@ -99,13 +99,13 @@
    ],
    "variacion": "Otro formato (cuadrado y historia → vertical) y otra composición (foto-franja → foto-panel)",
    "de": "C01",
-   "por_que": "variar: 17.13 € por resultado, algo por encima del objetivo (12.00 €)."
+   "por_que": "variar: 17,13 € por resultado, algo por encima del objetivo (12,00 €)."
   },
   {
    "id": "C05-v1",
    "angulo": "prueba-social",
-   "plantilla": "tipografica",
-   "fondo": "destacado",
+   "plantilla": "dato",
+   "fondo": "claro",
    "foto": "recepcion",
    "formatos": [
     "cuadrado",
@@ -125,9 +125,9 @@
     "cta": "Reservar"
    },
    "ejemplo": "La cifra de reseñas es de ejemplo: en un cliente real, la del día.",
-   "variacion": "Otra composición (dato → tipografica); mismo texto",
+   "variacion": "Otro fondo (destacado → claro)",
    "de": "C05",
-   "por_que": "variar: Frecuencia 3.7 (más de 3) y el CTR baja de 1.66 % a 1.18 %: la gente ya lo ha visto demasiado."
+   "por_que": "variar: Frecuencia 3,7 (más de 3) y el CTR baja de 1,66 % a 1,18 %: la gente ya lo ha visto demasiado."
   },
   {
    "id": "C05-v2",
@@ -155,12 +155,12 @@
    "ejemplo": "La cifra de reseñas es de ejemplo: en un cliente real, la del día.",
    "variacion": "Otra foto (recepcion → grupo)",
    "de": "C05",
-   "por_que": "variar: Frecuencia 3.7 (más de 3) y el CTR baja de 1.66 % a 1.18 %: la gente ya lo ha visto demasiado."
+   "por_que": "variar: Frecuencia 3,7 (más de 3) y el CTR baja de 1,66 % a 1,18 %: la gente ya lo ha visto demasiado."
   },
   {
    "id": "C05-v3",
    "angulo": "prueba-social",
-   "plantilla": "tipografica",
+   "plantilla": "dato",
    "fondo": "destacado",
    "foto": "recepcion",
    "formatos": [
@@ -180,9 +180,9 @@
     "cta": "Reservar"
    },
    "ejemplo": "La cifra de reseñas es de ejemplo: en un cliente real, la del día.",
-   "variacion": "Otro formato (cuadrado y vertical → historia) y otra composición (dato → tipografica)",
+   "variacion": "Otro formato (cuadrado y vertical → historia)",
    "de": "C05",
-   "por_que": "variar: Frecuencia 3.7 (más de 3) y el CTR baja de 1.66 % a 1.18 %: la gente ya lo ha visto demasiado."
+   "por_que": "variar: Frecuencia 3,7 (más de 3) y el CTR baja de 1,66 % a 1,18 %: la gente ya lo ha visto demasiado."
   },
   {
    "id": "C06-v1",
@@ -210,7 +210,7 @@
    "ejemplo": "Testimonio de ejemplo: en un cliente real, una reseña real y con permiso.",
    "variacion": "Otro fondo (lino → destacado)",
    "de": "C06",
-   "por_que": "escalar: 6.06 € por resultado, por debajo del objetivo (12.00 €), con 7 resultados."
+   "por_que": "escalar: 6,06 € por resultado, por debajo del objetivo (12,00 €), con 7 resultados."
   },
   {
    "id": "C06-v2",
@@ -238,7 +238,7 @@
    "ejemplo": "Testimonio de ejemplo: en un cliente real, una reseña real y con permiso.",
    "variacion": "Otra foto (correccion → correccion_2)",
    "de": "C06",
-   "por_que": "escalar: 6.06 € por resultado, por debajo del objetivo (12.00 €), con 7 resultados."
+   "por_que": "escalar: 6,06 € por resultado, por debajo del objetivo (12,00 €), con 7 resultados."
   },
   {
    "id": "C06-v3",
@@ -266,7 +266,7 @@
    "ejemplo": "Testimonio de ejemplo: en un cliente real, una reseña real y con permiso.",
    "variacion": "Otro fondo (lino → oscuro)",
    "de": "C06",
-   "por_que": "escalar: 6.06 € por resultado, por debajo del objetivo (12.00 €), con 7 resultados."
+   "por_que": "escalar: 6,06 € por resultado, por debajo del objetivo (12,00 €), con 7 resultados."
   },
   {
    "id": "C08-v1",
@@ -297,7 +297,7 @@
    ],
    "variacion": "Otro gancho: «¿Y si nunca he hecho pilates?»",
    "de": "C08",
-   "por_que": "escalar: 9.24 € por resultado, por debajo del objetivo (12.00 €), con 4 resultados."
+   "por_que": "escalar: 9,24 € por resultado, por debajo del objetivo (12,00 €), con 4 resultados."
   },
   {
    "id": "C08-v2",
@@ -328,7 +328,7 @@
    ],
    "variacion": "Otra foto (correccion_2 → correccion)",
    "de": "C08",
-   "por_que": "escalar: 9.24 € por resultado, por debajo del objetivo (12.00 €), con 4 resultados."
+   "por_que": "escalar: 9,24 € por resultado, por debajo del objetivo (12,00 €), con 4 resultados."
   },
   {
    "id": "C08-v3",
@@ -358,7 +358,7 @@
    ],
    "variacion": "Otro formato (cuadrado y historia → vertical)",
    "de": "C08",
-   "por_que": "escalar: 9.24 € por resultado, por debajo del objetivo (12.00 €), con 4 resultados."
+   "por_que": "escalar: 9,24 € por resultado, por debajo del objetivo (12,00 €), con 4 resultados."
   }
  ]
 }

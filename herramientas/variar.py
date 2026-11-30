@@ -35,7 +35,9 @@ def otra_plantilla(p, foto, imagen):
     fam = next((f for f in FAMILIAS if p in f), [])
     orden = [q for q in fam if q != p] + [q for q in OBLIGATORIOS if q not in fam and q not in ("arco", "carrusel", "producto", "metafora")]
     for q in orden:
-        if all(k in imagen for k in OBLIGATORIOS.get(q, [])) and (q not in CON_FOTO or foto):
+        # que tenga los textos que pide y que no pierda ninguno de los que pedía la original (la cifra de un «dato»)
+        if all(k in imagen for k in OBLIGATORIOS.get(q, [])) and set(OBLIGATORIOS.get(p, [])) <= set(OBLIGATORIOS.get(q, [])) \
+                and (q not in CON_FOTO or foto):
             return q
     return None
 
@@ -98,7 +100,6 @@ def variar(cliente, ids=None, fecha=None):
                 v1["plantilla"] = q
                 v1["variacion"] = f"Otra composición ({o['plantilla']} → {q}); mismo texto"
             else:
-                v1["formatos"] = [f for f in FORMATOS if f not in o["formatos"]][:1] or o["formatos"]
                 v1["fondo"] = "destacado" if o.get("fondo") != "destacado" else "claro"
                 v1["variacion"] = f"Otro fondo ({o.get('fondo') or 'el de la plantilla'} → {v1['fondo']})"
         # v2: otra foto del cliente (la que menos se ha usado), o sin foto otro fondo
