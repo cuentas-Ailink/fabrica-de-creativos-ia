@@ -355,8 +355,9 @@ def revisar(carpeta_lote, usar_medidas=True, guardar=True):
                 nota(cid, "error", "foto", f"Falta la foto «{clave}»: no está en el kit ni en clientes/{os.path.basename(carpeta_cliente)}/fotos/. "
                                           f"Ponla ahí (con ese nombre) o quita «foto» de este concepto.")
 
+    de = {c.get("id"): c.get("de") for c in lote.get("creativos", [])}
     for t, ids in titulares.items():
-        if len(ids) > 1:
+        if len(ids) > 1 and not (len({de.get(i) for i in ids}) == 1 and de.get(ids[0])):   # variaciones del mismo: a propósito
             for cid in ids:
                 nota(cid, "aviso", "titular", f"Mismo titular del anuncio que {', '.join(i for i in ids if i != cid)}: Meta los tratará como casi iguales.")
 
@@ -368,7 +369,7 @@ def revisar(carpeta_lote, usar_medidas=True, guardar=True):
         for f in c.get("formatos", []):
             formatos[f] = formatos.get(f, 0) + 1
     generales = []
-    if len(angulos) < 5:
+    if len(angulos) < 5 and not lote.get("variaciones_de"):   # un lote de variaciones prueba pocos ángulos a propósito
         generales.append({"nivel": "aviso", "mensaje": f"Solo {len(angulos)} ángulos distintos: para probar de verdad, mejor 6 o más."})
     if not kit.get("estilo_del_kit"):
         generales.append({"nivel": "aviso", "mensaje": "El kit no trae «estilo» (pesos, alineación, esquinas, botón, grafismo): las piezas salen con el estilo neutro. Añádelo al kit (skill adaptar-negocio)."})

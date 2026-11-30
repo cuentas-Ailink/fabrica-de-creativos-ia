@@ -555,6 +555,85 @@
   $('#btn-csv').onclick = bajarCSV; $('#btn-csv-2').onclick = bajarCSV;
 
   /* ---------- Arranque ---------- */
+
+  /* ---------- Competencia y Resultados (competencia.py, medir.py, variar.py) ---------- */
+  var INT = DATOS.inteligencia || {};
+  function h(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function num(x, d) { return (+x).toFixed(d == null ? 2 : d).replace('.', ','); }
+  var NOMBRE_ANG = function (a) { return (F.ANGULOS[a] || a); };
+  function barras(lista, otra) {
+    var o = {}; (otra || []).forEach(function (x) { o[x.valor] = x.pct; });
+    return lista.map(function (x) {
+      return '<div class="barrita"><span>' + h(NOMBRE_ANG(x.valor)) + '</span><i><b style="width:' + x.pct + '%"></b>' +
+        (otra ? '<em style="width:' + (o[x.valor] || 0) + '%"></em>' : '') + '</i><small>' + x.pct + ' %' + (otra ? ' · ' + (o[x.valor] || 0) + ' %' : '') + '</small></div>';
+    }).join('');
+  }
+  function kpis(lista) { return lista.map(function (k) { return '<div><small>' + k[0] + '</small><b>' + k[1] + '</b></div>'; }).join(''); }
+  function abrirCreativo(id) {
+    for (var i = 0; i < tarjetas.length; i++) if (tarjetas[i].c.id === id) { cambiarVista('creativos'); abrirCaja(i, 0); return; }
+  }
+  if (INT.competencia) {
+    var C = INT.competencia, ci = C.cifras;
+    document.querySelector('#pestanas [data-vista="competencia"]').hidden = false;
+    $('#comp-intro').textContent = 'Estudio del ' + fechaLarga(C.fecha) + ' · ' + C.fuente + '. Búsqueda: ' + ((C.busqueda || {}).palabras || []).join(', ') + '.' + (C.nota ? ' ' + C.nota : '');
+    $('#comp-kpis').innerHTML = kpis([['Anuncios', ci.anuncios], ['Anunciantes', ci.anunciantes], ['Activos hoy', ci.activos], ['Aguantan +' + ci.dias_para_aguantar + ' días', ci.aguantan], ['Con precio', ci.con_precio]]);
+    $('#comp-angulos').innerHTML = barras(C.angulos, C.angulos_de_los_que_aguantan);
+    $('#comp-formatos').innerHTML = barras(C.formatos, C.formatos_de_los_que_aguantan);
+    var hu = C.huecos || {}, li = [];
+    if (hu.nadie_usa && hu.nadie_usa.length) li.push('Nadie anuncia con estos ángulos: <b>' + hu.nadie_usa.map(NOMBRE_ANG).join(', ') + '</b>.');
+    if (hu.nosotros_si_ellos_no && hu.nosotros_si_ellos_no.length) li.push('Solo los usamos nosotros: ' + hu.nosotros_si_ellos_no.map(NOMBRE_ANG).join(', ') + '.');
+    if (hu.ellos_si_nosotros_no && hu.ellos_si_nosotros_no.length) li.push('Ellos sí y nosotros no: ' + hu.ellos_si_nosotros_no.map(NOMBRE_ANG).join(', ') + '.');
+    $('#comp-huecos').innerHTML = li.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    $('#comp-ideas').innerHTML = (C.ideas || []).map(function (x) {
+      return '<li><b>' + h(NOMBRE_ANG(x.angulo)) + ' · ' + h(x.gancho) + '</b><span>' + h(x.porque) + '</span>' + (x.basado_en ? '<small>Se basa en ' + x.basado_en.map(h).join(', ') + '</small>' : '') + '</li>';
+    }).join('');
+    $('#comp-top').innerHTML = C.top.map(function (a) {
+      return '<article class="ad"><header><span class="ad-id">' + h(a.id) + '</span><span>' + h(a.anunciante) + '</span></header>' +
+        '<p class="ad-gancho">' + h(a.gancho) + '</p><p class="ad-texto">' + h(a.texto || '') + '</p>' +
+        '<footer><span class="tag ' + (a.activo ? 'ok' : '') + '">' + (a.activo ? 'Activo' : 'Parado') + ' · ' + a.dias + ' días</span><span class="tag">' + h(a.formato) + '</span><span class="tag">' + h(NOMBRE_ANG(a.angulo)) + '</span>' +
+        ((a.versiones || 1) > 1 ? '<span class="tag">' + a.versiones + ' versiones</span>' : '') + (a.oferta ? '<span class="tag">' + h(a.oferta) + '</span>' : '') + '</footer></article>';
+    }).join('');
+    $('#comp-anunciantes').innerHTML = '<tr><th>Anunciante</th><th>Anuncios</th><th>Activos</th><th>Días de media</th><th>Formatos</th><th>Ángulos</th></tr>' + C.anunciantes.map(function (x) {
+      var f = function (o, fn) { return Object.keys(o).map(function (k) { return (fn ? fn(k) : k) + ' ' + o[k]; }).join(' · '); };
+      return '<tr><td>' + h(x.nombre) + '</td><td>' + x.anuncios + '</td><td>' + x.activos + '</td><td>' + x.dias_medio + '</td><td>' + h(f(x.formatos)) + '</td><td>' + h(f(x.angulos, NOMBRE_ANG)) + '</td></tr>';
+    }).join('');
+    $('#comp-aviso').textContent = C.aviso;
+  }
+  if (INT.resultados) {
+    var R = INT.resultados, t = R.total, ta = R.total_anterior, m = R.reglas.moneda;
+    document.querySelector('#pestanas [data-vista="resultados"]').hidden = false;
+    var dif = function (a, b, menos) { if (!b || b === 0 || a == null || b == null) return ''; var d = Math.round(100 * (a / b - 1)); return ' <small class="' + ((menos ? d < 0 : d > 0) ? 'sube' : 'baja') + '">' + (d > 0 ? '+' : '') + d + ' %</small>'; };
+    $('#res-intro').innerHTML = 'Del ' + fechaLarga(R.desde) + ' al ' + fechaLarga(R.hasta) + ', frente a los ' + R.dias + ' días anteriores. Objetivo: ' + num(R.reglas.coste_objetivo) + ' ' + m + ' por resultado.' + (R.demo ? ' <b>Datos de ejemplo (ficticios), no de una cuenta real.</b>' : '');
+    $('#res-kpis').innerHTML = kpis([['Gasto', num(t.gasto) + ' ' + m + dif(t.gasto, ta && ta.gasto)], ['Resultados', t.resultados + dif(t.resultados, ta && ta.resultados)],
+      ['Coste por resultado', (t.coste ? num(t.coste) + ' ' + m : '—') + dif(t.coste, ta && ta.coste, true)], ['CTR', num(t.ctr) + ' %' + dif(t.ctr, ta && ta.ctr)]]);
+    var S = R.serie, W = 900, H2 = 150, mx = Math.max.apply(null, S.map(function (x) { return x.gasto; })) || 1, mr = Math.max.apply(null, S.map(function (x) { return x.resultados; })) || 1, bw = W / S.length;
+    $('#res-grafico').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + (H2 + 26) + '" role="img" aria-label="Gasto y resultados por día">' + S.map(function (x, i) {
+      var hb = x.gasto / mx * H2, y = H2 - x.resultados / mr * H2, rec = x.dia >= R.desde;
+      return '<rect x="' + (i * bw + bw * 0.18) + '" y="' + (H2 - hb) + '" width="' + bw * 0.64 + '" height="' + hb + '" rx="3" class="' + (rec ? 'rec' : '') + '"><title>' + x.dia + ': ' + num(x.gasto) + ' ' + m + ', ' + x.resultados + ' resultados</title></rect>' +
+        '<circle cx="' + (i * bw + bw / 2) + '" cy="' + y + '" r="4"></circle><text x="' + (i * bw + bw / 2) + '" y="' + (H2 + 18) + '">' + x.dia.slice(8) + '</text>';
+    }).join('') + '</svg><div class="leyenda"><span><i class="l-g"></i>Gasto por día</span><span><i class="l-r"></i>Resultados</span></div>';
+    var EST = { ganador: 'Ganador', prometedor: 'Prometedor', flojo: 'Flojo', cansado: 'Cansado', perdedor: 'Perdedor', aprendiendo: 'Aprendiendo' };
+    $('#res-anuncios').innerHTML = R.anuncios.map(function (a) {
+      var r = a.reciente, ver = a.creativo && buscar(a.creativo) ? '<button class="btn-mini" data-ver="' + h(a.creativo) + '">Ver</button>' : '';
+      return '<div class="res-ad e-' + a.estado + '"><header><span class="estado-ad">' + EST[a.estado] + '</span><b>' + h(a.anuncio) + '</b>' + ver + '</header>' +
+        '<div class="res-cif"><span>' + num(r.gasto) + ' ' + m + '</span><span>' + r.resultados + ' result.</span><span>' + (r.coste ? num(r.coste) + ' ' + m + '/res.' : '—') + '</span><span>CTR ' + num(r.ctr) + ' %</span><span>frec. ' + num(r.frecuencia, 1) + '</span></div>' +
+        '<p>' + h(a.motivo) + '</p></div>';
+    }).join('');
+    var ACC = { pausar: 'Pausar', escalar: 'Subir presupuesto', variar: 'Variar', esperar: 'Esperar' };
+    $('#res-propuestas').innerHTML = R.propuestas.map(function (p) {
+      var st = p.estado === 'propuesta' ? '<span class="tag">Pendiente de aprobar</span>' : '<span class="tag ' + (p.estado === 'aprobada' ? 'ok' : '') + '">' + (p.estado === 'aprobada' ? 'Aprobada' : 'Descartada') + ' por ' + h(p.aprobado_por) + '</span>';
+      return '<li class="p-' + p.accion + '"><b>' + p.id + ' · ' + ACC[p.accion] + '</b><span>' + h(p.texto) + '</span><small>' + h(p.motivo) + '</small>' + st + '</li>';
+    }).join('');
+    var V = INT.variaciones;
+    if (V) {
+      var url = DATOS.demo ? V.galeria_desde_raiz : V.galeria_desde_lote;
+      $('#res-variaciones').innerHTML = '<p class="mut">' + V.items.length + ' variaciones, una sola cosa cambiada en cada una, en el lote del ' + fechaLarga(V.lote) + '.</p><ul class="variaciones">' +
+        V.items.map(function (v) { return '<li><b>' + h(v.id) + '</b> ' + h(v.variacion) + '</li>'; }).join('') + '</ul>' +
+        (V.hecha ? '<a class="btn" href="' + h(url) + '" target="_blank" rel="noopener">Abrir el lote de variaciones</a>' : '');
+    } else $('#res-variaciones').innerHTML = '<p class="mut">Aún no hay variaciones: python3 herramientas/variar.py clientes/&lt;cliente&gt;</p>';
+    $('#res-aviso').textContent = R.aviso;
+    $('#res-anuncios').addEventListener('click', function (e) { var b = e.target.closest('[data-ver]'); if (b) abrirCreativo(b.dataset.ver); });
+  }
   document.body.dataset.vista = 'creativos';
   cabecera(); pintarFiltros(); crearTarjetas(); colocar(); pintarTabla(); pintarRevision();
   fuentesListas().then(function () { colocar(); generar(!!DATOS.demo); });

@@ -47,13 +47,24 @@ CHROMES = [
 ]
 
 
-def carpeta_del_lote(arg):
-    """clientes/<cliente> → su lote más reciente; clientes/<cliente>/lotes/<fecha> → ese. Siempre dentro de clientes/."""
+def es_variacion(carpeta_lote):
+    """Un lote de variaciones (herramientas/variar.py) no es el lote principal de la semana: la demo no lo elige."""
+    try:
+        return bool(seguro.leer_json(os.path.join(carpeta_lote, "lote.json")).get("variaciones_de"))
+    except Exception:
+        return False
+
+
+def carpeta_del_lote(arg, principal=False):
+    """clientes/<cliente> → su lote más reciente; clientes/<cliente>/lotes/<fecha> → ese. Siempre dentro de clientes/.
+    principal=True: el más reciente que no sea de variaciones (para la demo)."""
     p = os.path.abspath(arg if os.path.exists(arg) else os.path.join(RAIZ, "clientes", arg))
     if not os.path.isdir(p):
         raise seguro.DatosRotos(f"No existe {arg}. Los clientes están en clientes/<nombre> (por ejemplo clientes/nucleo-pilates).")
     if not os.path.exists(os.path.join(p, "lote.json")):
         lotes = sorted(glob.glob(os.path.join(p, "lotes", "*", "lote.json")))
+        if principal:
+            lotes = [x for x in lotes if not es_variacion(os.path.dirname(x))] or lotes
         if not lotes:
             raise seguro.DatosRotos(f"No encuentro ningún lote en {os.path.relpath(p, RAIZ)}. Primero escribe los ángulos y textos (skill angulos-y-textos).")
         p = os.path.dirname(lotes[-1])
@@ -247,8 +258,33 @@ def datos_galeria(carpeta_lote, demo=False, tiempos=None):
     fs, focos, alts = fotos(lote, carpeta_cliente, k, *((1080, 72) if demo else (1400, 80)))
     datos = {"lote": lote, "kit": kit_js, "temas": seguro.leer_json(os.path.join(PLANT, "temas.json")),
              "fotos": fs, "focos": focos, "alts": alts, "recortes": recortes(lote, carpeta_cliente), "logo": k["logo"], "revision": rev,
-             "csv": hacer_csv(lote, k), "tiempos": tiempos, "demo": demo, "mediciones": mediciones(carpeta_lote)}
+             "csv": hacer_csv(lote, k), "tiempos": tiempos, "demo": demo, "mediciones": mediciones(carpeta_lote),
+             "inteligencia": inteligencia(carpeta_cliente)}
     return datos, k, lote
+
+
+def inteligencia(carpeta_cliente):
+    """Competencia (competencia.py), resultados y propuestas (medir.py) y el último lote de variaciones (variar.py)
+    del cliente, si los hay. Solo de este cliente."""
+    out = {}
+    est = sorted(glob.glob(os.path.join(carpeta_cliente, "competencia", "*", "informe.json")))
+    if est:
+        out["competencia"] = seguro.leer_json(est[-1])
+    ri = os.path.join(carpeta_cliente, "resultados", "informe.json")
+    if os.path.exists(ri):
+        out["resultados"] = seguro.leer_json(ri)
+    for lj in sorted(glob.glob(os.path.join(carpeta_cliente, "lotes", "*", "lote.json")), reverse=True):
+        lv = seguro.leer_json(lj)
+        if lv.get("variaciones_de"):
+            d = os.path.dirname(lj)
+            out["variaciones"] = {"lote": os.path.basename(d), "de": lv["variaciones_de"],
+                                  "galeria_desde_lote": f"../{os.path.basename(d)}/galeria.html",
+                                  "galeria_desde_raiz": os.path.relpath(os.path.join(d, "galeria.html"), RAIZ).replace(os.sep, "/"),
+                                  "hecha": os.path.exists(os.path.join(d, "galeria.html")),
+                                  "items": [{"id": c["id"], "de": c.get("de"), "variacion": c.get("variacion", ""), "por_que": c.get("por_que", "")}
+                                            for c in lv["creativos"]]}
+            break
+    return out or None
 
 
 def _html(titulo, caras, datos_js):
@@ -292,6 +328,7 @@ def lotes_para_la_demo(primero):
         if not os.path.isdir(c) or not es_ejemplo(c) or os.path.abspath(c) == os.path.dirname(os.path.dirname(out[0])):
             continue
         hechos = [os.path.dirname(p) for p in sorted(glob.glob(os.path.join(c, "lotes", "*", "tiempos.json")))]
+        hechos = [h for h in hechos if not es_variacion(h)] or hechos
         if hechos and not validar.validar(c, hechos[-1])[2]:
             out.append(hechos[-1])
     return out
@@ -526,7 +563,7 @@ def main():
         print(str(e) or "--paralelo tiene que ser un número entre 1 y 32.")
         return DATOS_ROTOS
     try:
-        carpeta = carpeta_del_lote(args[0])
+        carpeta = carpeta_del_lote(args[0], principal=demo)
     except seguro.DatosRotos as e:
         print(e)
         return DATOS_ROTOS

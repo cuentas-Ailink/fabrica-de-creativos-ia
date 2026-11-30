@@ -1,0 +1,1562 @@
+{
+ "desde": "2026-11-24",
+ "hasta": "2026-11-30",
+ "dias": 7,
+ "reglas": {
+  "coste_objetivo": 12.0,
+  "gasto_minimo": 15.0,
+  "frecuencia_maxima": 3.0,
+  "subida_presupuesto_pct": 20,
+  "dias_recientes": 7,
+  "moneda": "€"
+ },
+ "total": {
+  "gasto": 252.67,
+  "impresiones": 33846,
+  "clics": 410,
+  "resultados": 19,
+  "ctr": 1.21,
+  "coste": 13.3,
+  "frecuencia": 3.7
+ },
+ "total_anterior": {
+  "gasto": 239.01,
+  "impresiones": 32240,
+  "clics": 417,
+  "resultados": 20,
+  "ctr": 1.29,
+  "coste": 11.95,
+  "frecuencia": 2.57
+ },
+ "serie": [
+  {
+   "dia": "2026-11-17",
+   "gasto": 32.94,
+   "impresiones": 4451,
+   "clics": 59,
+   "resultados": 1,
+   "ctr": 1.33,
+   "coste": 32.94,
+   "frecuencia": 1.6
+  },
+  {
+   "dia": "2026-11-18",
+   "gasto": 32.72,
+   "impresiones": 4433,
+   "clics": 57,
+   "resultados": 4,
+   "ctr": 1.29,
+   "coste": 8.18,
+   "frecuencia": 1.76
+  },
+  {
+   "dia": "2026-11-19",
+   "gasto": 35.31,
+   "impresiones": 4774,
+   "clics": 61,
+   "resultados": 3,
+   "ctr": 1.28,
+   "coste": 11.77,
+   "frecuencia": 1.92
+  },
+  {
+   "dia": "2026-11-20",
+   "gasto": 32.32,
+   "impresiones": 4330,
+   "clics": 56,
+   "resultados": 2,
+   "ctr": 1.29,
+   "coste": 16.16,
+   "frecuencia": 2.08
+  },
+  {
+   "dia": "2026-11-21",
+   "gasto": 36.88,
+   "impresiones": 4978,
+   "clics": 66,
+   "resultados": 5,
+   "ctr": 1.33,
+   "coste": 7.38,
+   "frecuencia": 2.25
+  },
+  {
+   "dia": "2026-11-22",
+   "gasto": 35.01,
+   "impresiones": 4717,
+   "clics": 59,
+   "resultados": 2,
+   "ctr": 1.25,
+   "coste": 17.5,
+   "frecuencia": 2.41
+  },
+  {
+   "dia": "2026-11-23",
+   "gasto": 33.83,
+   "impresiones": 4557,
+   "clics": 59,
+   "resultados": 3,
+   "ctr": 1.29,
+   "coste": 11.28,
+   "frecuencia": 2.57
+  },
+  {
+   "dia": "2026-11-24",
+   "gasto": 33.71,
+   "impresiones": 4526,
+   "clics": 56,
+   "resultados": 3,
+   "ctr": 1.24,
+   "coste": 11.24,
+   "frecuencia": 2.73
+  },
+  {
+   "dia": "2026-11-25",
+   "gasto": 36.38,
+   "impresiones": 4883,
+   "clics": 61,
+   "resultados": 2,
+   "ctr": 1.25,
+   "coste": 18.19,
+   "frecuencia": 2.89
+  },
+  {
+   "dia": "2026-11-26",
+   "gasto": 35.73,
+   "impresiones": 4791,
+   "clics": 59,
+   "resultados": 2,
+   "ctr": 1.23,
+   "coste": 17.86,
+   "frecuencia": 3.05
+  },
+  {
+   "dia": "2026-11-27",
+   "gasto": 37.32,
+   "impresiones": 4983,
+   "clics": 61,
+   "resultados": 3,
+   "ctr": 1.22,
+   "coste": 12.44,
+   "frecuencia": 3.22
+  },
+  {
+   "dia": "2026-11-28",
+   "gasto": 36.79,
+   "impresiones": 4924,
+   "clics": 58,
+   "resultados": 4,
+   "ctr": 1.18,
+   "coste": 9.2,
+   "frecuencia": 3.38
+  },
+  {
+   "dia": "2026-11-29",
+   "gasto": 37.48,
+   "impresiones": 5010,
+   "clics": 58,
+   "resultados": 4,
+   "ctr": 1.16,
+   "coste": 9.37,
+   "frecuencia": 3.54
+  },
+  {
+   "dia": "2026-11-30",
+   "gasto": 35.26,
+   "impresiones": 4729,
+   "clics": 57,
+   "resultados": 1,
+   "ctr": 1.21,
+   "coste": 35.26,
+   "frecuencia": 3.7
+  }
+ ],
+ "anuncios": [
+  {
+   "anuncio": "C06 · testimonio · cuadrado",
+   "creativo": "C06",
+   "estado": "ganador",
+   "motivo": "6,06 € por resultado, por debajo del objetivo (12,00 €), con 7 resultados.",
+   "reciente": {
+    "gasto": 42.45,
+    "impresiones": 5657,
+    "clics": 102,
+    "resultados": 7,
+    "ctr": 1.8,
+    "coste": 6.06,
+    "frecuencia": 2.1
+   },
+   "anterior": {
+    "gasto": 40.01,
+    "impresiones": 5333,
+    "clics": 99,
+    "resultados": 4,
+    "ctr": 1.86,
+    "coste": 10.0,
+    "frecuencia": 1.62
+   },
+   "total": {
+    "gasto": 82.46,
+    "impresiones": 10990,
+    "clics": 201,
+    "resultados": 11,
+    "ctr": 1.83,
+    "coste": 7.5,
+    "frecuencia": 2.1
+   },
+   "serie": [
+    {
+     "dia": "2026-11-17",
+     "gasto": 5.91,
+     "impresiones": 788,
+     "clics": 15,
+     "resultados": 0,
+     "ctr": 1.9,
+     "coste": null,
+     "frecuencia": 1.2
+    },
+    {
+     "dia": "2026-11-18",
+     "gasto": 5.38,
+     "impresiones": 717,
+     "clics": 12,
+     "resultados": 1,
+     "ctr": 1.67,
+     "coste": 5.38,
+     "frecuencia": 1.27
+    },
+    {
+     "dia": "2026-11-19",
+     "gasto": 5.67,
+     "impresiones": 756,
+     "clics": 13,
+     "resultados": 1,
+     "ctr": 1.72,
+     "coste": 5.67,
+     "frecuencia": 1.34
+    },
+    {
+     "dia": "2026-11-20",
+     "gasto": 5.26,
+     "impresiones": 701,
+     "clics": 13,
+     "resultados": 0,
+     "ctr": 1.85,
+     "coste": null,
+     "frecuencia": 1.41
+    },
+    {
+     "dia": "2026-11-21",
+     "gasto": 6.85,
+     "impresiones": 913,
+     "clics": 18,
+     "resultados": 1,
+     "ctr": 1.97,
+     "coste": 6.85,
+     "frecuencia": 1.48
+    },
+    {
+     "dia": "2026-11-22",
+     "gasto": 5.77,
+     "impresiones": 769,
+     "clics": 14,
+     "resultados": 0,
+     "ctr": 1.82,
+     "coste": null,
+     "frecuencia": 1.55
+    },
+    {
+     "dia": "2026-11-23",
+     "gasto": 5.17,
+     "impresiones": 689,
+     "clics": 14,
+     "resultados": 1,
+     "ctr": 2.03,
+     "coste": 5.17,
+     "frecuencia": 1.62
+    },
+    {
+     "dia": "2026-11-24",
+     "gasto": 5.9,
+     "impresiones": 786,
+     "clics": 13,
+     "resultados": 1,
+     "ctr": 1.65,
+     "coste": 5.9,
+     "frecuencia": 1.68
+    },
+    {
+     "dia": "2026-11-25",
+     "gasto": 5.97,
+     "impresiones": 795,
+     "clics": 15,
+     "resultados": 1,
+     "ctr": 1.89,
+     "coste": 5.97,
+     "frecuencia": 1.75
+    },
+    {
+     "dia": "2026-11-26",
+     "gasto": 6.22,
+     "impresiones": 829,
+     "clics": 15,
+     "resultados": 1,
+     "ctr": 1.81,
+     "coste": 6.22,
+     "frecuencia": 1.82
+    },
+    {
+     "dia": "2026-11-27",
+     "gasto": 6.36,
+     "impresiones": 848,
+     "clics": 15,
+     "resultados": 1,
+     "ctr": 1.77,
+     "coste": 6.36,
+     "frecuencia": 1.89
+    },
+    {
+     "dia": "2026-11-28",
+     "gasto": 5.67,
+     "impresiones": 756,
+     "clics": 13,
+     "resultados": 1,
+     "ctr": 1.72,
+     "coste": 5.67,
+     "frecuencia": 1.96
+    },
+    {
+     "dia": "2026-11-29",
+     "gasto": 6.38,
+     "impresiones": 850,
+     "clics": 16,
+     "resultados": 1,
+     "ctr": 1.88,
+     "coste": 6.38,
+     "frecuencia": 2.03
+    },
+    {
+     "dia": "2026-11-30",
+     "gasto": 5.95,
+     "impresiones": 793,
+     "clics": 15,
+     "resultados": 1,
+     "ctr": 1.89,
+     "coste": 5.95,
+     "frecuencia": 2.1
+    }
+   ]
+  },
+  {
+   "anuncio": "C08 · objecion · vertical",
+   "creativo": "C08",
+   "estado": "ganador",
+   "motivo": "9,24 € por resultado, por debajo del objetivo (12,00 €), con 4 resultados.",
+   "reciente": {
+    "gasto": 36.95,
+    "impresiones": 4616,
+    "clics": 66,
+    "resultados": 4,
+    "ctr": 1.43,
+    "coste": 9.24,
+    "frecuencia": 1.9
+   },
+   "anterior": {
+    "gasto": 34.91,
+    "impresiones": 4360,
+    "clics": 63,
+    "resultados": 4,
+    "ctr": 1.44,
+    "coste": 8.73,
+    "frecuencia": 1.47
+   },
+   "total": {
+    "gasto": 71.86,
+    "impresiones": 8976,
+    "clics": 129,
+    "resultados": 8,
+    "ctr": 1.44,
+    "coste": 8.98,
+    "frecuencia": 1.9
+   },
+   "serie": [
+    {
+     "dia": "2026-11-17",
+     "gasto": 4.95,
+     "impresiones": 618,
+     "clics": 9,
+     "resultados": 0,
+     "ctr": 1.46,
+     "coste": null,
+     "frecuencia": 1.1
+    },
+    {
+     "dia": "2026-11-18",
+     "gasto": 4.34,
+     "impresiones": 542,
+     "clics": 8,
+     "resultados": 1,
+     "ctr": 1.48,
+     "coste": 4.34,
+     "frecuencia": 1.16
+    },
+    {
+     "dia": "2026-11-19",
+     "gasto": 4.36,
+     "impresiones": 545,
+     "clics": 9,
+     "resultados": 1,
+     "ctr": 1.65,
+     "coste": 4.36,
+     "frecuencia": 1.22
+    },
+    {
+     "dia": "2026-11-20",
+     "gasto": 5.39,
+     "impresiones": 673,
+     "clics": 9,
+     "resultados": 1,
+     "ctr": 1.34,
+     "coste": 5.39,
+     "frecuencia": 1.28
+    },
+    {
+     "dia": "2026-11-21",
+     "gasto": 5.58,
+     "impresiones": 697,
+     "clics": 10,
+     "resultados": 1,
+     "ctr": 1.43,
+     "coste": 5.58,
+     "frecuencia": 1.35
+    },
+    {
+     "dia": "2026-11-22",
+     "gasto": 4.98,
+     "impresiones": 622,
+     "clics": 9,
+     "resultados": 0,
+     "ctr": 1.45,
+     "coste": null,
+     "frecuencia": 1.41
+    },
+    {
+     "dia": "2026-11-23",
+     "gasto": 5.31,
+     "impresiones": 663,
+     "clics": 9,
+     "resultados": 0,
+     "ctr": 1.36,
+     "coste": null,
+     "frecuencia": 1.47
+    },
+    {
+     "dia": "2026-11-24",
+     "gasto": 4.8,
+     "impresiones": 600,
+     "clics": 9,
+     "resultados": 1,
+     "ctr": 1.5,
+     "coste": 4.8,
+     "frecuencia": 1.53
+    },
+    {
+     "dia": "2026-11-25",
+     "gasto": 5.75,
+     "impresiones": 718,
+     "clics": 10,
+     "resultados": 1,
+     "ctr": 1.39,
+     "coste": 5.75,
+     "frecuencia": 1.59
+    },
+    {
+     "dia": "2026-11-26",
+     "gasto": 5.16,
+     "impresiones": 645,
+     "clics": 9,
+     "resultados": 0,
+     "ctr": 1.4,
+     "coste": null,
+     "frecuencia": 1.65
+    },
+    {
+     "dia": "2026-11-27",
+     "gasto": 5.63,
+     "impresiones": 703,
+     "clics": 10,
+     "resultados": 1,
+     "ctr": 1.42,
+     "coste": 5.63,
+     "frecuencia": 1.72
+    },
+    {
+     "dia": "2026-11-28",
+     "gasto": 5.51,
+     "impresiones": 688,
+     "clics": 11,
+     "resultados": 0,
+     "ctr": 1.6,
+     "coste": null,
+     "frecuencia": 1.78
+    },
+    {
+     "dia": "2026-11-29",
+     "gasto": 5.44,
+     "impresiones": 680,
+     "clics": 9,
+     "resultados": 1,
+     "ctr": 1.32,
+     "coste": 5.44,
+     "frecuencia": 1.84
+    },
+    {
+     "dia": "2026-11-30",
+     "gasto": 4.66,
+     "impresiones": 582,
+     "clics": 8,
+     "resultados": 0,
+     "ctr": 1.37,
+     "coste": null,
+     "frecuencia": 1.9
+    }
+   ]
+  },
+  {
+   "anuncio": "C01 · dolor · historia",
+   "creativo": "C01",
+   "estado": "flojo",
+   "motivo": "17,13 € por resultado, algo por encima del objetivo (12,00 €).",
+   "reciente": {
+    "gasto": 34.26,
+    "impresiones": 5268,
+    "clics": 56,
+    "resultados": 2,
+    "ctr": 1.06,
+    "coste": 17.13,
+    "frecuencia": 2.0
+   },
+   "anterior": {
+    "gasto": 37.53,
+    "impresiones": 5771,
+    "clics": 59,
+    "resultados": 5,
+    "ctr": 1.02,
+    "coste": 7.51,
+    "frecuencia": 1.52
+   },
+   "total": {
+    "gasto": 71.79,
+    "impresiones": 11039,
+    "clics": 115,
+    "resultados": 7,
+    "ctr": 1.04,
+    "coste": 10.26,
+    "frecuencia": 2.0
+   },
+   "serie": [
+    {
+     "dia": "2026-11-17",
+     "gasto": 5.44,
+     "impresiones": 836,
+     "clics": 8,
+     "resultados": 1,
+     "ctr": 0.96,
+     "coste": 5.44,
+     "frecuencia": 1.1
+    },
+    {
+     "dia": "2026-11-18",
+     "gasto": 5.51,
+     "impresiones": 847,
+     "clics": 9,
+     "resultados": 0,
+     "ctr": 1.06,
+     "coste": null,
+     "frecuencia": 1.17
+    },
+    {
+     "dia": "2026-11-19",
+     "gasto": 5.52,
+     "impresiones": 849,
+     "clics": 8,
+     "resultados": 1,
+     "ctr": 0.94,
+     "coste": 5.52,
+     "frecuencia": 1.24
+    },
+    {
+     "dia": "2026-11-20",
+     "gasto": 4.52,
+     "impresiones": 695,
+     "clics": 8,
+     "resultados": 0,
+     "ctr": 1.15,
+     "coste": null,
+     "frecuencia": 1.31
+    },
+    {
+     "dia": "2026-11-21",
+     "gasto": 5.73,
+     "impresiones": 881,
+     "clics": 9,
+     "resultados": 1,
+     "ctr": 1.02,
+     "coste": 5.73,
+     "frecuencia": 1.38
+    },
+    {
+     "dia": "2026-11-22",
+     "gasto": 5.48,
+     "impresiones": 843,
+     "clics": 9,
+     "resultados": 1,
+     "ctr": 1.07,
+     "coste": 5.48,
+     "frecuencia": 1.45
+    },
+    {
+     "dia": "2026-11-23",
+     "gasto": 5.33,
+     "impresiones": 820,
+     "clics": 8,
+     "resultados": 1,
+     "ctr": 0.98,
+     "coste": 5.33,
+     "frecuencia": 1.52
+    },
+    {
+     "dia": "2026-11-24",
+     "gasto": 5.24,
+     "impresiones": 806,
+     "clics": 9,
+     "resultados": 0,
+     "ctr": 1.12,
+     "coste": null,
+     "frecuencia": 1.58
+    },
+    {
+     "dia": "2026-11-25",
+     "gasto": 5.31,
+     "impresiones": 816,
+     "clics": 9,
+     "resultados": 0,
+     "ctr": 1.1,
+     "coste": null,
+     "frecuencia": 1.65
+    },
+    {
+     "dia": "2026-11-26",
+     "gasto": 4.83,
+     "impresiones": 743,
+     "clics": 8,
+     "resultados": 0,
+     "ctr": 1.08,
+     "coste": null,
+     "frecuencia": 1.72
+    },
+    {
+     "dia": "2026-11-27",
+     "gasto": 4.5,
+     "impresiones": 692,
+     "clics": 8,
+     "resultados": 0,
+     "ctr": 1.16,
+     "coste": null,
+     "frecuencia": 1.79
+    },
+    {
+     "dia": "2026-11-28",
+     "gasto": 4.93,
+     "impresiones": 758,
+     "clics": 7,
+     "resultados": 1,
+     "ctr": 0.92,
+     "coste": 4.93,
+     "frecuencia": 1.86
+    },
+    {
+     "dia": "2026-11-29",
+     "gasto": 4.61,
+     "impresiones": 709,
+     "clics": 7,
+     "resultados": 1,
+     "ctr": 0.99,
+     "coste": 4.61,
+     "frecuencia": 1.93
+    },
+    {
+     "dia": "2026-11-30",
+     "gasto": 4.84,
+     "impresiones": 744,
+     "clics": 8,
+     "resultados": 0,
+     "ctr": 1.08,
+     "coste": null,
+     "frecuencia": 2.0
+    }
+   ]
+  },
+  {
+   "anuncio": "C05 · prueba-social · vertical",
+   "creativo": "C05",
+   "estado": "cansado",
+   "motivo": "Frecuencia 3,7 (más de 3) y el CTR baja de 1,66 % a 1,18 %: la gente ya lo ha visto demasiado.",
+   "reciente": {
+    "gasto": 36.86,
+    "impresiones": 5262,
+    "clics": 62,
+    "resultados": 2,
+    "ctr": 1.18,
+    "coste": 18.43,
+    "frecuencia": 3.7
+   },
+   "anterior": {
+    "gasto": 38.94,
+    "impresiones": 5558,
+    "clics": 92,
+    "resultados": 4,
+    "ctr": 1.66,
+    "coste": 9.73,
+    "frecuencia": 2.57
+   },
+   "total": {
+    "gasto": 75.8,
+    "impresiones": 10820,
+    "clics": 154,
+    "resultados": 6,
+    "ctr": 1.42,
+    "coste": 12.63,
+    "frecuencia": 3.7
+   },
+   "serie": [
+    {
+     "dia": "2026-11-17",
+     "gasto": 4.82,
+     "impresiones": 688,
+     "clics": 13,
+     "resultados": 0,
+     "ctr": 1.89,
+     "coste": null,
+     "frecuencia": 1.6
+    },
+    {
+     "dia": "2026-11-18",
+     "gasto": 5.5,
+     "impresiones": 785,
+     "clics": 14,
+     "resultados": 1,
+     "ctr": 1.78,
+     "coste": 5.5,
+     "frecuencia": 1.76
+    },
+    {
+     "dia": "2026-11-19",
+     "gasto": 6.18,
+     "impresiones": 882,
+     "clics": 15,
+     "resultados": 0,
+     "ctr": 1.7,
+     "coste": null,
+     "frecuencia": 1.92
+    },
+    {
+     "dia": "2026-11-20",
+     "gasto": 4.99,
+     "impresiones": 712,
+     "clics": 12,
+     "resultados": 1,
+     "ctr": 1.69,
+     "coste": 4.99,
+     "frecuencia": 2.08
+    },
+    {
+     "dia": "2026-11-21",
+     "gasto": 5.95,
+     "impresiones": 850,
+     "clics": 13,
+     "resultados": 1,
+     "ctr": 1.53,
+     "coste": 5.95,
+     "frecuencia": 2.25
+    },
+    {
+     "dia": "2026-11-22",
+     "gasto": 5.9,
+     "impresiones": 842,
+     "clics": 13,
+     "resultados": 1,
+     "ctr": 1.54,
+     "coste": 5.9,
+     "frecuencia": 2.41
+    },
+    {
+     "dia": "2026-11-23",
+     "gasto": 5.6,
+     "impresiones": 799,
+     "clics": 12,
+     "resultados": 0,
+     "ctr": 1.5,
+     "coste": null,
+     "frecuencia": 2.57
+    },
+    {
+     "dia": "2026-11-24",
+     "gasto": 4.91,
+     "impresiones": 701,
+     "clics": 9,
+     "resultados": 1,
+     "ctr": 1.28,
+     "coste": 4.91,
+     "frecuencia": 2.73
+    },
+    {
+     "dia": "2026-11-25",
+     "gasto": 5.26,
+     "impresiones": 751,
+     "clics": 10,
+     "resultados": 0,
+     "ctr": 1.33,
+     "coste": null,
+     "frecuencia": 2.89
+    },
+    {
+     "dia": "2026-11-26",
+     "gasto": 5.4,
+     "impresiones": 771,
+     "clics": 10,
+     "resultados": 1,
+     "ctr": 1.3,
+     "coste": 5.4,
+     "frecuencia": 3.05
+    },
+    {
+     "dia": "2026-11-27",
+     "gasto": 5.4,
+     "impresiones": 771,
+     "clics": 10,
+     "resultados": 0,
+     "ctr": 1.3,
+     "coste": null,
+     "frecuencia": 3.22
+    },
+    {
+     "dia": "2026-11-28",
+     "gasto": 5.36,
+     "impresiones": 765,
+     "clics": 8,
+     "resultados": 0,
+     "ctr": 1.05,
+     "coste": null,
+     "frecuencia": 3.38
+    },
+    {
+     "dia": "2026-11-29",
+     "gasto": 5.71,
+     "impresiones": 815,
+     "clics": 8,
+     "resultados": 0,
+     "ctr": 0.98,
+     "coste": null,
+     "frecuencia": 3.54
+    },
+    {
+     "dia": "2026-11-30",
+     "gasto": 4.82,
+     "impresiones": 688,
+     "clics": 7,
+     "resultados": 0,
+     "ctr": 1.02,
+     "coste": null,
+     "frecuencia": 3.7
+    }
+   ]
+  },
+  {
+   "anuncio": "C03 · oferta · cuadrado",
+   "creativo": "C03",
+   "estado": "perdedor",
+   "motivo": "21,74 € por resultado, un 81 % por encima del objetivo.",
+   "reciente": {
+    "gasto": 43.48,
+    "impresiones": 5572,
+    "clics": 71,
+    "resultados": 2,
+    "ctr": 1.27,
+    "coste": 21.74,
+    "frecuencia": 2.2
+   },
+   "anterior": {
+    "gasto": 40.72,
+    "impresiones": 5218,
+    "clics": 65,
+    "resultados": 3,
+    "ctr": 1.25,
+    "coste": 13.57,
+    "frecuencia": 1.66
+   },
+   "total": {
+    "gasto": 84.2,
+    "impresiones": 10790,
+    "clics": 136,
+    "resultados": 5,
+    "ctr": 1.26,
+    "coste": 16.84,
+    "frecuencia": 2.2
+   },
+   "serie": [
+    {
+     "dia": "2026-11-17",
+     "gasto": 5.43,
+     "impresiones": 696,
+     "clics": 9,
+     "resultados": 0,
+     "ctr": 1.29,
+     "coste": null,
+     "frecuencia": 1.2
+    },
+    {
+     "dia": "2026-11-18",
+     "gasto": 5.15,
+     "impresiones": 660,
+     "clics": 8,
+     "resultados": 1,
+     "ctr": 1.21,
+     "coste": 5.15,
+     "frecuencia": 1.28
+    },
+    {
+     "dia": "2026-11-19",
+     "gasto": 6.62,
+     "impresiones": 848,
+     "clics": 11,
+     "resultados": 0,
+     "ctr": 1.3,
+     "coste": null,
+     "frecuencia": 1.35
+    },
+    {
+     "dia": "2026-11-20",
+     "gasto": 5.28,
+     "impresiones": 676,
+     "clics": 8,
+     "resultados": 0,
+     "ctr": 1.18,
+     "coste": null,
+     "frecuencia": 1.43
+    },
+    {
+     "dia": "2026-11-21",
+     "gasto": 6.64,
+     "impresiones": 851,
+     "clics": 11,
+     "resultados": 1,
+     "ctr": 1.29,
+     "coste": 6.64,
+     "frecuencia": 1.51
+    },
+    {
+     "dia": "2026-11-22",
+     "gasto": 5.43,
+     "impresiones": 696,
+     "clics": 8,
+     "resultados": 0,
+     "ctr": 1.15,
+     "coste": null,
+     "frecuencia": 1.58
+    },
+    {
+     "dia": "2026-11-23",
+     "gasto": 6.17,
+     "impresiones": 791,
+     "clics": 10,
+     "resultados": 1,
+     "ctr": 1.26,
+     "coste": 6.17,
+     "frecuencia": 1.66
+    },
+    {
+     "dia": "2026-11-24",
+     "gasto": 5.75,
+     "impresiones": 737,
+     "clics": 10,
+     "resultados": 0,
+     "ctr": 1.36,
+     "coste": null,
+     "frecuencia": 1.74
+    },
+    {
+     "dia": "2026-11-25",
+     "gasto": 6.43,
+     "impresiones": 824,
+     "clics": 11,
+     "resultados": 0,
+     "ctr": 1.33,
+     "coste": null,
+     "frecuencia": 1.82
+    },
+    {
+     "dia": "2026-11-26",
+     "gasto": 6.89,
+     "impresiones": 883,
+     "clics": 12,
+     "resultados": 0,
+     "ctr": 1.36,
+     "coste": null,
+     "frecuencia": 1.89
+    },
+    {
+     "dia": "2026-11-27",
+     "gasto": 5.64,
+     "impresiones": 723,
+     "clics": 9,
+     "resultados": 1,
+     "ctr": 1.24,
+     "coste": 5.64,
+     "frecuencia": 1.97
+    },
+    {
+     "dia": "2026-11-28",
+     "gasto": 6.81,
+     "impresiones": 873,
+     "clics": 10,
+     "resultados": 1,
+     "ctr": 1.15,
+     "coste": 6.81,
+     "frecuencia": 2.05
+    },
+    {
+     "dia": "2026-11-29",
+     "gasto": 5.92,
+     "impresiones": 758,
+     "clics": 9,
+     "resultados": 0,
+     "ctr": 1.19,
+     "coste": null,
+     "frecuencia": 2.12
+    },
+    {
+     "dia": "2026-11-30",
+     "gasto": 6.04,
+     "impresiones": 774,
+     "clics": 10,
+     "resultados": 0,
+     "ctr": 1.29,
+     "coste": null,
+     "frecuencia": 2.2
+    }
+   ]
+  },
+  {
+   "anuncio": "C11 · comparativa · cuadrado",
+   "creativo": "C11",
+   "estado": "perdedor",
+   "motivo": "32,57 € gastados y ningún resultado (el objetivo es 12,00 € por resultado).",
+   "reciente": {
+    "gasto": 32.57,
+    "impresiones": 3830,
+    "clics": 25,
+    "resultados": 0,
+    "ctr": 0.65,
+    "coste": null,
+    "frecuencia": 1.8
+   },
+   "anterior": {
+    "gasto": 30.36,
+    "impresiones": 3569,
+    "clics": 25,
+    "resultados": 0,
+    "ctr": 0.7,
+    "coste": null,
+    "frecuencia": 1.42
+   },
+   "total": {
+    "gasto": 62.93,
+    "impresiones": 7399,
+    "clics": 50,
+    "resultados": 0,
+    "ctr": 0.68,
+    "coste": null,
+    "frecuencia": 1.8
+   },
+   "serie": [
+    {
+     "dia": "2026-11-17",
+     "gasto": 3.88,
+     "impresiones": 456,
+     "clics": 3,
+     "resultados": 0,
+     "ctr": 0.66,
+     "coste": null,
+     "frecuencia": 1.1
+    },
+    {
+     "dia": "2026-11-18",
+     "gasto": 4.2,
+     "impresiones": 494,
+     "clics": 4,
+     "resultados": 0,
+     "ctr": 0.81,
+     "coste": null,
+     "frecuencia": 1.15
+    },
+    {
+     "dia": "2026-11-19",
+     "gasto": 4.36,
+     "impresiones": 512,
+     "clics": 3,
+     "resultados": 0,
+     "ctr": 0.59,
+     "coste": null,
+     "frecuencia": 1.21
+    },
+    {
+     "dia": "2026-11-20",
+     "gasto": 4.69,
+     "impresiones": 551,
+     "clics": 4,
+     "resultados": 0,
+     "ctr": 0.73,
+     "coste": null,
+     "frecuencia": 1.26
+    },
+    {
+     "dia": "2026-11-21",
+     "gasto": 3.92,
+     "impresiones": 461,
+     "clics": 3,
+     "resultados": 0,
+     "ctr": 0.65,
+     "coste": null,
+     "frecuencia": 1.32
+    },
+    {
+     "dia": "2026-11-22",
+     "gasto": 5.11,
+     "impresiones": 601,
+     "clics": 4,
+     "resultados": 0,
+     "ctr": 0.67,
+     "coste": null,
+     "frecuencia": 1.37
+    },
+    {
+     "dia": "2026-11-23",
+     "gasto": 4.2,
+     "impresiones": 494,
+     "clics": 4,
+     "resultados": 0,
+     "ctr": 0.81,
+     "coste": null,
+     "frecuencia": 1.42
+    },
+    {
+     "dia": "2026-11-24",
+     "gasto": 5.05,
+     "impresiones": 594,
+     "clics": 4,
+     "resultados": 0,
+     "ctr": 0.67,
+     "coste": null,
+     "frecuencia": 1.48
+    },
+    {
+     "dia": "2026-11-25",
+     "gasto": 5.0,
+     "impresiones": 588,
+     "clics": 4,
+     "resultados": 0,
+     "ctr": 0.68,
+     "coste": null,
+     "frecuencia": 1.53
+    },
+    {
+     "dia": "2026-11-26",
+     "gasto": 4.84,
+     "impresiones": 569,
+     "clics": 3,
+     "resultados": 0,
+     "ctr": 0.53,
+     "coste": null,
+     "frecuencia": 1.58
+    },
+    {
+     "dia": "2026-11-27",
+     "gasto": 4.72,
+     "impresiones": 555,
+     "clics": 3,
+     "resultados": 0,
+     "ctr": 0.54,
+     "coste": null,
+     "frecuencia": 1.64
+    },
+    {
+     "dia": "2026-11-28",
+     "gasto": 4.25,
+     "impresiones": 500,
+     "clics": 4,
+     "resultados": 0,
+     "ctr": 0.8,
+     "coste": null,
+     "frecuencia": 1.69
+    },
+    {
+     "dia": "2026-11-29",
+     "gasto": 4.71,
+     "impresiones": 554,
+     "clics": 4,
+     "resultados": 0,
+     "ctr": 0.72,
+     "coste": null,
+     "frecuencia": 1.75
+    },
+    {
+     "dia": "2026-11-30",
+     "gasto": 4.0,
+     "impresiones": 470,
+     "clics": 3,
+     "resultados": 0,
+     "ctr": 0.64,
+     "coste": null,
+     "frecuencia": 1.8
+    }
+   ]
+  },
+  {
+   "anuncio": "C12 · como-funciona · carrusel",
+   "creativo": "C12",
+   "estado": "aprendiendo",
+   "motivo": "Solo 8,77 € gastados: aún es pronto para juzgarlo.",
+   "reciente": {
+    "gasto": 8.77,
+    "impresiones": 1095,
+    "clics": 14,
+    "resultados": 2,
+    "ctr": 1.28,
+    "coste": 4.38,
+    "frecuencia": 1.2
+   },
+   "anterior": null,
+   "total": {
+    "gasto": 8.77,
+    "impresiones": 1095,
+    "clics": 14,
+    "resultados": 2,
+    "ctr": 1.28,
+    "coste": 4.38,
+    "frecuencia": 1.2
+   },
+   "serie": [
+    {
+     "dia": "2026-11-27",
+     "gasto": 2.45,
+     "impresiones": 306,
+     "clics": 4,
+     "resultados": 0,
+     "ctr": 1.31,
+     "coste": null,
+     "frecuencia": 1.15
+    },
+    {
+     "dia": "2026-11-28",
+     "gasto": 1.89,
+     "impresiones": 236,
+     "clics": 3,
+     "resultados": 1,
+     "ctr": 1.27,
+     "coste": 1.89,
+     "frecuencia": 1.17
+    },
+    {
+     "dia": "2026-11-29",
+     "gasto": 2.18,
+     "impresiones": 272,
+     "clics": 3,
+     "resultados": 1,
+     "ctr": 1.1,
+     "coste": 2.18,
+     "frecuencia": 1.18
+    },
+    {
+     "dia": "2026-11-30",
+     "gasto": 2.25,
+     "impresiones": 281,
+     "clics": 4,
+     "resultados": 0,
+     "ctr": 1.42,
+     "coste": null,
+     "frecuencia": 1.2
+    }
+   ]
+  },
+  {
+   "anuncio": "C09 · urgencia · historia",
+   "creativo": "C09",
+   "estado": "aprendiendo",
+   "motivo": "17,33 € gastados y aún sin resultados.",
+   "reciente": {
+    "gasto": 17.33,
+    "impresiones": 2546,
+    "clics": 14,
+    "resultados": 0,
+    "ctr": 0.55,
+    "coste": null,
+    "frecuencia": 1.6
+   },
+   "anterior": {
+    "gasto": 16.54,
+    "impresiones": 2431,
+    "clics": 14,
+    "resultados": 0,
+    "ctr": 0.58,
+    "coste": null,
+    "frecuencia": 1.28
+   },
+   "total": {
+    "gasto": 33.87,
+    "impresiones": 4977,
+    "clics": 28,
+    "resultados": 0,
+    "ctr": 0.56,
+    "coste": null,
+    "frecuencia": 1.6
+   },
+   "serie": [
+    {
+     "dia": "2026-11-17",
+     "gasto": 2.51,
+     "impresiones": 369,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.54,
+     "coste": null,
+     "frecuencia": 1.0
+    },
+    {
+     "dia": "2026-11-18",
+     "gasto": 2.64,
+     "impresiones": 388,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.52,
+     "coste": null,
+     "frecuencia": 1.05
+    },
+    {
+     "dia": "2026-11-19",
+     "gasto": 2.6,
+     "impresiones": 382,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.52,
+     "coste": null,
+     "frecuencia": 1.09
+    },
+    {
+     "dia": "2026-11-20",
+     "gasto": 2.19,
+     "impresiones": 322,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.62,
+     "coste": null,
+     "frecuencia": 1.14
+    },
+    {
+     "dia": "2026-11-21",
+     "gasto": 2.21,
+     "impresiones": 325,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.62,
+     "coste": null,
+     "frecuencia": 1.18
+    },
+    {
+     "dia": "2026-11-22",
+     "gasto": 2.34,
+     "impresiones": 344,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.58,
+     "coste": null,
+     "frecuencia": 1.23
+    },
+    {
+     "dia": "2026-11-23",
+     "gasto": 2.05,
+     "impresiones": 301,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.66,
+     "coste": null,
+     "frecuencia": 1.28
+    },
+    {
+     "dia": "2026-11-24",
+     "gasto": 2.06,
+     "impresiones": 302,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.66,
+     "coste": null,
+     "frecuencia": 1.32
+    },
+    {
+     "dia": "2026-11-25",
+     "gasto": 2.66,
+     "impresiones": 391,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.51,
+     "coste": null,
+     "frecuencia": 1.37
+    },
+    {
+     "dia": "2026-11-26",
+     "gasto": 2.39,
+     "impresiones": 351,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.57,
+     "coste": null,
+     "frecuencia": 1.42
+    },
+    {
+     "dia": "2026-11-27",
+     "gasto": 2.62,
+     "impresiones": 385,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.52,
+     "coste": null,
+     "frecuencia": 1.46
+    },
+    {
+     "dia": "2026-11-28",
+     "gasto": 2.37,
+     "impresiones": 348,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.57,
+     "coste": null,
+     "frecuencia": 1.51
+    },
+    {
+     "dia": "2026-11-29",
+     "gasto": 2.53,
+     "impresiones": 372,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.54,
+     "coste": null,
+     "frecuencia": 1.55
+    },
+    {
+     "dia": "2026-11-30",
+     "gasto": 2.7,
+     "impresiones": 397,
+     "clics": 2,
+     "resultados": 0,
+     "ctr": 0.5,
+     "coste": null,
+     "frecuencia": 1.6
+    }
+   ]
+  }
+ ],
+ "propuestas": [
+  {
+   "id": "P01",
+   "anuncio": "C01 · dolor · historia",
+   "creativo": "C01",
+   "accion": "variar",
+   "texto": "Hacer 3 variaciones de «C01 · dolor · historia» (otro gancho, otra foto, otro formato) para la próxima tanda",
+   "motivo": "17,13 € por resultado, algo por encima del objetivo (12,00 €).",
+   "estado": "propuesta",
+   "aprobado_por": null,
+   "cuando": null
+  },
+  {
+   "id": "P02",
+   "anuncio": "C03 · oferta · cuadrado",
+   "creativo": "C03",
+   "accion": "pausar",
+   "texto": "Pausar «C03 · oferta · cuadrado»",
+   "motivo": "21,74 € por resultado, un 81 % por encima del objetivo.",
+   "estado": "propuesta",
+   "aprobado_por": null,
+   "cuando": null
+  },
+  {
+   "id": "P03",
+   "anuncio": "C05 · prueba-social · vertical",
+   "creativo": "C05",
+   "accion": "variar",
+   "texto": "Hacer 3 variaciones de «C05 · prueba-social · vertical» (otro gancho, otra foto, otro formato) para la próxima tanda",
+   "motivo": "Frecuencia 3,7 (más de 3) y el CTR baja de 1,66 % a 1,18 %: la gente ya lo ha visto demasiado.",
+   "estado": "propuesta",
+   "aprobado_por": null,
+   "cuando": null
+  },
+  {
+   "id": "P04",
+   "anuncio": "C06 · testimonio · cuadrado",
+   "creativo": "C06",
+   "accion": "escalar",
+   "texto": "Subir un 20 % el presupuesto de «C06 · testimonio · cuadrado»",
+   "motivo": "6,06 € por resultado, por debajo del objetivo (12,00 €), con 7 resultados.",
+   "estado": "aprobada",
+   "aprobado_por": "Marta (ejemplo)",
+   "cuando": "2026-11-30T10:32"
+  },
+  {
+   "id": "P05",
+   "anuncio": "C08 · objecion · vertical",
+   "creativo": "C08",
+   "accion": "escalar",
+   "texto": "Subir un 20 % el presupuesto de «C08 · objecion · vertical»",
+   "motivo": "9,24 € por resultado, por debajo del objetivo (12,00 €), con 4 resultados.",
+   "estado": "propuesta",
+   "aprobado_por": null,
+   "cuando": null
+  },
+  {
+   "id": "P06",
+   "anuncio": "C09 · urgencia · historia",
+   "creativo": "C09",
+   "accion": "esperar",
+   "texto": "Esperar con «C09 · urgencia · historia» a que gaste 15 €",
+   "motivo": "17,33 € gastados y aún sin resultados.",
+   "estado": "propuesta",
+   "aprobado_por": null,
+   "cuando": null
+  },
+  {
+   "id": "P07",
+   "anuncio": "C11 · comparativa · cuadrado",
+   "creativo": "C11",
+   "accion": "pausar",
+   "texto": "Pausar «C11 · comparativa · cuadrado»",
+   "motivo": "32,57 € gastados y ningún resultado (el objetivo es 12,00 € por resultado).",
+   "estado": "propuesta",
+   "aprobado_por": null,
+   "cuando": null
+  },
+  {
+   "id": "P08",
+   "anuncio": "C12 · como-funciona · carrusel",
+   "creativo": "C12",
+   "accion": "esperar",
+   "texto": "Esperar con «C12 · como-funciona · carrusel» a que gaste 15 €",
+   "motivo": "Solo 8,77 € gastados: aún es pronto para juzgarlo.",
+   "estado": "propuesta",
+   "aprobado_por": null,
+   "cuando": null
+  }
+ ],
+ "fuente": [
+  "2026-11-17_2026-11-30-demo.csv"
+ ],
+ "demo": true,
+ "aviso": "Nada se cambia en Meta sin que una persona apruebe cada propuesta con su nombre."
+}

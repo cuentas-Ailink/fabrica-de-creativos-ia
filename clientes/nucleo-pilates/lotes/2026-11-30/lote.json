@@ -31,6 +31,9 @@
    "foco": [
     0.5,
     0.22
+   ],
+   "ganchos": [
+    "La silla también cuenta horas."
    ]
   },
   {
@@ -198,7 +201,13 @@
     "texto_principal": "Es la duda más habitual antes de empezar. En Núcleo empiezas a tu nivel y la instructora adapta cada ejercicio a ti.",
     "descripcion": "Grupos de 5 como máximo",
     "cta": "Reservar"
-   }
+   },
+   "ganchos": [
+    {
+     "pregunta": "¿Y si nunca he hecho pilates?",
+     "respuesta": "Mejor. Empiezas de cero, en grupos de 5, y te corregimos cada ejercicio."
+    }
+   ]
   },
   {
    "id": "C09",

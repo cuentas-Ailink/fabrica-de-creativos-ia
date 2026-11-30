@@ -24,6 +24,8 @@ Antes de cada lote, la fábrica se compromete a esto. Si algo no se cumple, lo d
 - No lanza generaciones de imagen o vídeo de pago, ni usa APIs de pago para recortar (Photoroom, solo su web gratis y a mano).
 - No presenta una foto de banco como del cliente (su local, su equipo, su trabajo o sus clientes).
 - No publica en Meta ni en ninguna cuenta: deja el lote listo para que lo suba una persona.
+- No cambia nada en una campaña (pausar, presupuesto, públicos): mide y propone; cada propuesta la aprueba una persona con su nombre y la aplica en el Administrador de anuncios.
+- No inicia sesión en ninguna cuenta para mirar la competencia: usa la Biblioteca de anuncios de Meta, que es pública.
 
 ## Supuestos
 - Fotos, por este orden: las del cliente (la mayoría de los conceptos las llevan); si no tiene, de un banco libre con licencia que lo permita (objetos, manos, herramientas, detalles; sin caras ni logos de otros), con su crédito en `fotos/banco/CREDITOS.md` y `"origen": "banco libre"`; si no, las piezas salen en los lenguajes sin foto (A letra enorme, B palabra en caja, C retícula y cifra, D metáfora), nunca con dibujos de línea, y se dice.

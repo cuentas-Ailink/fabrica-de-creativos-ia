@@ -6,22 +6,22 @@
   ],
   [
    "Render de 32 PNG",
-   7.48
+   7.07
   ],
   [
    "Medir que todo el texto cabe",
-   0.7
+   0.52
   ],
   [
    "CSV para Meta y revisión automática",
-   0.01
+   0.0
   ]
  ],
- "total": 8.23,
+ "total": 7.63,
  "motor": "chrome",
  "motor_nombre": "Chrome sin ventana",
  "png": 32,
  "maquina": "macOS · 14 núcleos",
- "fecha": "2026-11-30T10:23:17",
+ "fecha": "2026-11-30T10:37:47",
  "huella": "4360532232546243"
 }

@@ -1,0 +1,262 @@
+{
+ "_nota": "Ejemplo ficticio: los competidores no son negocios reales y los anuncios están inventados para enseñar el estudio. Con un cliente real, Claude los apunta de la Biblioteca de anuncios de Meta (pública, sin cuenta) con la skill competencia.",
+ "nota": "Ejemplo ficticio: competidores y anuncios inventados.",
+ "fecha": "2026-11-30",
+ "fuente": "Biblioteca de anuncios de Meta (ejemplo ficticio)",
+ "busqueda": {
+  "pais": "España",
+  "palabras": [
+   "pilates Valencia",
+   "reformer Ruzafa",
+   "clase de prueba pilates"
+  ],
+  "anunciantes": 4
+ },
+ "anuncios": [
+  {
+   "id": "A1",
+   "anunciante": "Competidor A · estudio de reformer en Ruzafa",
+   "inicio": "2026-09-02",
+   "fin": null,
+   "formato": "video",
+   "versiones": 3,
+   "angulo": "testimonio",
+   "gancho": "«Llevaba años con la espalda cargada…»",
+   "texto": "Testimonio grabado con el móvil en la sala, 22 s.",
+   "cta": "Reservar",
+   "oferta": "Clase de prueba 15 €"
+  },
+  {
+   "id": "A2",
+   "anunciante": "Competidor A · estudio de reformer en Ruzafa",
+   "inicio": "2026-10-01",
+   "fin": null,
+   "formato": "carrusel",
+   "versiones": 2,
+   "angulo": "como-funciona",
+   "gancho": "Así es tu primera clase de reformer",
+   "texto": "Carrusel de 5 láminas: llegada, ajuste de la máquina, la clase, el después.",
+   "cta": "Reservar",
+   "oferta": ""
+  },
+  {
+   "id": "A3",
+   "anunciante": "Competidor A · estudio de reformer en Ruzafa",
+   "inicio": "2026-11-10",
+   "fin": null,
+   "formato": "imagen",
+   "versiones": 1,
+   "angulo": "oferta",
+   "gancho": "Primera clase a 15 €",
+   "texto": "Foto de la sala vacía con el precio grande.",
+   "cta": "Reservar",
+   "oferta": "Clase de prueba 15 €"
+  },
+  {
+   "id": "A4",
+   "anunciante": "Competidor A · estudio de reformer en Ruzafa",
+   "inicio": "2026-10-20",
+   "fin": "2026-11-02",
+   "formato": "imagen",
+   "versiones": 1,
+   "angulo": "urgencia",
+   "gancho": "Últimas plazas de noviembre",
+   "texto": "Fondo de color, texto grande.",
+   "cta": "Reservar",
+   "oferta": ""
+  },
+  {
+   "id": "B1",
+   "anunciante": "Competidor B · cadena de pilates en Valencia",
+   "inicio": "2026-08-15",
+   "fin": null,
+   "formato": "video",
+   "versiones": 4,
+   "angulo": "oferta",
+   "gancho": "Tu primer mes por 39 €",
+   "texto": "Vídeo de grupo grande con música; el precio en todo el vídeo.",
+   "cta": "Suscribirse",
+   "oferta": "Primer mes 39 €"
+  },
+  {
+   "id": "B2",
+   "anunciante": "Competidor B · cadena de pilates en Valencia",
+   "inicio": "2026-09-20",
+   "fin": null,
+   "formato": "imagen",
+   "versiones": 3,
+   "angulo": "oferta",
+   "gancho": "Sin matrícula hasta el domingo",
+   "texto": "Foto de catálogo con texto encima.",
+   "cta": "Suscribirse",
+   "oferta": "Sin matrícula"
+  },
+  {
+   "id": "B3",
+   "anunciante": "Competidor B · cadena de pilates en Valencia",
+   "inicio": "2026-11-01",
+   "fin": null,
+   "formato": "historia",
+   "versiones": 2,
+   "angulo": "urgencia",
+   "gancho": "Solo esta semana",
+   "texto": "Cuenta atrás sobre foto de grupo.",
+   "cta": "Suscribirse",
+   "oferta": "Primer mes 39 €"
+  },
+  {
+   "id": "B4",
+   "anunciante": "Competidor B · cadena de pilates en Valencia",
+   "inicio": "2026-10-05",
+   "fin": "2026-10-19",
+   "formato": "video",
+   "versiones": 1,
+   "angulo": "dolor",
+   "gancho": "¿Dolor de espalda?",
+   "texto": "Vídeo de stock de oficina.",
+   "cta": "Más información",
+   "oferta": ""
+  },
+  {
+   "id": "B5",
+   "anunciante": "Competidor B · cadena de pilates en Valencia",
+   "inicio": "2026-11-15",
+   "fin": null,
+   "formato": "carrusel",
+   "versiones": 1,
+   "angulo": "comparativa",
+   "gancho": "Reformer vs. gimnasio",
+   "texto": "Tabla comparativa con iconos.",
+   "cta": "Más información",
+   "oferta": ""
+  },
+  {
+   "id": "C1",
+   "anunciante": "Competidor C · estudio boutique en Benimaclet",
+   "inicio": "2026-07-28",
+   "fin": null,
+   "formato": "imagen",
+   "versiones": 2,
+   "angulo": "prueba-social",
+   "gancho": "4,9 en Google con 210 reseñas",
+   "texto": "Captura de reseñas sobre la foto de la instructora.",
+   "cta": "Reservar",
+   "oferta": ""
+  },
+  {
+   "id": "C2",
+   "anunciante": "Competidor C · estudio boutique en Benimaclet",
+   "inicio": "2026-09-12",
+   "fin": null,
+   "formato": "video",
+   "versiones": 2,
+   "angulo": "testimonio",
+   "gancho": "«Aquí me conocen por mi nombre»",
+   "texto": "Entrevista corta a una alumna de 60 años.",
+   "cta": "Reservar",
+   "oferta": ""
+  },
+  {
+   "id": "C3",
+   "anunciante": "Competidor C · estudio boutique en Benimaclet",
+   "inicio": "2026-11-05",
+   "fin": null,
+   "formato": "imagen",
+   "versiones": 1,
+   "angulo": "faq",
+   "gancho": "¿Necesito experiencia?",
+   "texto": "Pregunta grande, respuesta en el texto del anuncio.",
+   "cta": "Reservar",
+   "oferta": ""
+  },
+  {
+   "id": "C4",
+   "anunciante": "Competidor C · estudio boutique en Benimaclet",
+   "inicio": "2026-10-10",
+   "fin": "2026-10-24",
+   "formato": "imagen",
+   "versiones": 1,
+   "angulo": "antes-despues",
+   "gancho": "Tu rutina antes y después",
+   "texto": "Dos columnas de horario semanal.",
+   "cta": "Reservar",
+   "oferta": ""
+  },
+  {
+   "id": "D1",
+   "anunciante": "Competidor D · gimnasio con clases de pilates",
+   "inicio": "2026-10-25",
+   "fin": null,
+   "formato": "video",
+   "versiones": 1,
+   "angulo": "oferta",
+   "gancho": "Gimnasio + pilates 29,90 €/mes",
+   "texto": "Montaje rápido de máquinas y clases.",
+   "cta": "Suscribirse",
+   "oferta": "29,90 €/mes"
+  },
+  {
+   "id": "D2",
+   "anunciante": "Competidor D · gimnasio con clases de pilates",
+   "inicio": "2026-11-12",
+   "fin": null,
+   "formato": "imagen",
+   "versiones": 1,
+   "angulo": "urgencia",
+   "gancho": "Black Friday: matrícula gratis",
+   "texto": "Fondo negro con letras de neón.",
+   "cta": "Suscribirse",
+   "oferta": "Matrícula gratis"
+  },
+  {
+   "id": "D3",
+   "anunciante": "Competidor D · gimnasio con clases de pilates",
+   "inicio": "2026-09-30",
+   "fin": "2026-10-14",
+   "formato": "imagen",
+   "versiones": 1,
+   "angulo": "dolor",
+   "gancho": "Ponte en forma para Navidad",
+   "texto": "Foto de stock de abdomen.",
+   "cta": "Suscribirse",
+   "oferta": ""
+  }
+ ],
+ "ideas": [
+  {
+   "angulo": "testimonio",
+   "gancho": "«Aquí me corrigen de verdad»: testimonio en vídeo de una alumna, grabado en la sala",
+   "porque": "Los dos anuncios que más aguantan de los estudios pequeños son testimonios en vídeo (A1 desde septiembre, 3 versiones; C2 desde septiembre). Núcleo tiene el testimonio en imagen (C06) y es su mejor anuncio: falta la versión en vídeo.",
+   "basado_en": [
+    "A1",
+    "C2"
+   ]
+  },
+  {
+   "angulo": "como-funciona",
+   "gancho": "Tu primera clase, paso a paso, en un carrusel",
+   "porque": "A2 lleva dos meses activo con 2 versiones: quitar el miedo a la primera clase funciona en reformer. Núcleo ya tiene el carrusel C14: subirlo con presupuesto propio.",
+   "basado_en": [
+    "A2"
+   ]
+  },
+  {
+   "angulo": "prueba-social",
+   "gancho": "La nota de Google, con el número de reseñas reales",
+   "porque": "C1 lleva cuatro meses activo. En cuanto Núcleo tenga reseñas reales con permiso, es el anuncio más barato de hacer.",
+   "basado_en": [
+    "C1"
+   ]
+  },
+  {
+   "angulo": "oferta",
+   "gancho": "Grupos de cinco frente a «primer mes 39 €»: no competir en precio",
+   "porque": "Las cadenas y gimnasios aguantan con ofertas de precio (B1, B2, D1). Núcleo no puede ganar ahí: su oferta es la atención en grupos de cinco, con la clase de prueba como entrada.",
+   "basado_en": [
+    "B1",
+    "B2",
+    "D1"
+   ]
+  }
+ ]
+}

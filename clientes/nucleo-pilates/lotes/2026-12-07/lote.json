@@ -1,0 +1,364 @@
+{
+ "cliente": "nucleo-pilates",
+ "fecha": "2026-12-07",
+ "nombre": "Variaciones de C01, C05, C06, C08 · 2026-12-07",
+ "ejemplo": true,
+ "url": "https://nucleopilates.es/prueba",
+ "oferta": "Clase de prueba 18 € · Bono de inicio: 8 clases de máquina el primer mes por 119 € (precios de ejemplo)",
+ "variaciones_de": "2026-11-30",
+ "creativos": [
+  {
+   "id": "C01-v1",
+   "angulo": "dolor",
+   "plantilla": "foto-franja",
+   "fondo": "claro",
+   "foto": "espalda_sana",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Ruzafa · Valencia",
+    "titular": "La silla también cuenta horas.",
+    "subtitulo": "Pilates en grupos de 5, a tu ritmo.",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "Clase de prueba por 18 €",
+    "texto_principal": "Ocho horas de ordenador se notan. En Núcleo trabajamos postura y movilidad en grupos de 5, y la instructora te corrige.",
+    "descripcion": "Ruzafa · Valencia",
+    "cta": "Reservar"
+   },
+   "foco": [
+    0.5,
+    0.22
+   ],
+   "ganchos": [
+    "La silla también cuenta horas."
+   ],
+   "variacion": "Otro gancho: «La silla también cuenta horas.»",
+   "de": "C01",
+   "por_que": "variar: 17.13 € por resultado, algo por encima del objetivo (12.00 €)."
+  },
+  {
+   "id": "C01-v2",
+   "angulo": "dolor",
+   "plantilla": "foto-franja",
+   "fondo": "claro",
+   "foto": "sala",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Ruzafa · Valencia",
+    "titular": "Ocho horas sentados también se notan.",
+    "subtitulo": "Pilates en grupos de 5, a tu ritmo.",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "Clase de prueba por 18 €",
+    "texto_principal": "Ocho horas de ordenador se notan. En Núcleo trabajamos postura y movilidad en grupos de 5, y la instructora te corrige.",
+    "descripcion": "Ruzafa · Valencia",
+    "cta": "Reservar"
+   },
+   "ganchos": [
+    "La silla también cuenta horas."
+   ],
+   "variacion": "Otra foto (espalda_sana → sala)",
+   "de": "C01",
+   "por_que": "variar: 17.13 € por resultado, algo por encima del objetivo (12.00 €)."
+  },
+  {
+   "id": "C01-v3",
+   "angulo": "dolor",
+   "plantilla": "foto-panel",
+   "fondo": "claro",
+   "foto": "espalda_sana",
+   "formatos": [
+    "vertical"
+   ],
+   "imagen": {
+    "antetitulo": "Ruzafa · Valencia",
+    "titular": "Ocho horas sentados también se notan.",
+    "subtitulo": "Pilates en grupos de 5, a tu ritmo.",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "Clase de prueba por 18 €",
+    "texto_principal": "Ocho horas de ordenador se notan. En Núcleo trabajamos postura y movilidad en grupos de 5, y la instructora te corrige.",
+    "descripcion": "Ruzafa · Valencia",
+    "cta": "Reservar"
+   },
+   "foco": [
+    0.5,
+    0.22
+   ],
+   "ganchos": [
+    "La silla también cuenta horas."
+   ],
+   "variacion": "Otro formato (cuadrado y historia → vertical) y otra composición (foto-franja → foto-panel)",
+   "de": "C01",
+   "por_que": "variar: 17.13 € por resultado, algo por encima del objetivo (12.00 €)."
+  },
+  {
+   "id": "C05-v1",
+   "angulo": "prueba-social",
+   "plantilla": "tipografica",
+   "fondo": "destacado",
+   "foto": "recepcion",
+   "formatos": [
+    "cuadrado",
+    "vertical"
+   ],
+   "imagen": {
+    "antetitulo": "Reseñas en Google",
+    "cifra": "4,9",
+    "de": "/5",
+    "titular": "de media en 212 reseñas.",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "4,9 de media en Google",
+    "texto_principal": "212 reseñas de alumnas y alumnos de Ruzafa que ya tienen su hora de pilates en la semana. Lee lo que cuentan y ven a probar.",
+    "descripcion": "Clase de prueba, 18 €",
+    "cta": "Reservar"
+   },
+   "ejemplo": "La cifra de reseñas es de ejemplo: en un cliente real, la del día.",
+   "variacion": "Otra composición (dato → tipografica); mismo texto",
+   "de": "C05",
+   "por_que": "variar: Frecuencia 3.7 (más de 3) y el CTR baja de 1.66 % a 1.18 %: la gente ya lo ha visto demasiado."
+  },
+  {
+   "id": "C05-v2",
+   "angulo": "prueba-social",
+   "plantilla": "dato",
+   "fondo": "destacado",
+   "foto": "grupo",
+   "formatos": [
+    "cuadrado",
+    "vertical"
+   ],
+   "imagen": {
+    "antetitulo": "Reseñas en Google",
+    "cifra": "4,9",
+    "de": "/5",
+    "titular": "de media en 212 reseñas.",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "4,9 de media en Google",
+    "texto_principal": "212 reseñas de alumnas y alumnos de Ruzafa que ya tienen su hora de pilates en la semana. Lee lo que cuentan y ven a probar.",
+    "descripcion": "Clase de prueba, 18 €",
+    "cta": "Reservar"
+   },
+   "ejemplo": "La cifra de reseñas es de ejemplo: en un cliente real, la del día.",
+   "variacion": "Otra foto (recepcion → grupo)",
+   "de": "C05",
+   "por_que": "variar: Frecuencia 3.7 (más de 3) y el CTR baja de 1.66 % a 1.18 %: la gente ya lo ha visto demasiado."
+  },
+  {
+   "id": "C05-v3",
+   "angulo": "prueba-social",
+   "plantilla": "tipografica",
+   "fondo": "destacado",
+   "foto": "recepcion",
+   "formatos": [
+    "historia"
+   ],
+   "imagen": {
+    "antetitulo": "Reseñas en Google",
+    "cifra": "4,9",
+    "de": "/5",
+    "titular": "de media en 212 reseñas.",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "4,9 de media en Google",
+    "texto_principal": "212 reseñas de alumnas y alumnos de Ruzafa que ya tienen su hora de pilates en la semana. Lee lo que cuentan y ven a probar.",
+    "descripcion": "Clase de prueba, 18 €",
+    "cta": "Reservar"
+   },
+   "ejemplo": "La cifra de reseñas es de ejemplo: en un cliente real, la del día.",
+   "variacion": "Otro formato (cuadrado y vertical → historia) y otra composición (dato → tipografica)",
+   "de": "C05",
+   "por_que": "variar: Frecuencia 3.7 (más de 3) y el CTR baja de 1.66 % a 1.18 %: la gente ya lo ha visto demasiado."
+  },
+  {
+   "id": "C06-v1",
+   "angulo": "testimonio",
+   "plantilla": "testimonio",
+   "fondo": "destacado",
+   "foto": "correccion",
+   "formatos": [
+    "cuadrado",
+    "vertical",
+    "historia"
+   ],
+   "imagen": {
+    "cita": "Aquí me corrigen cada postura y no me siento perdida.",
+    "nombre": "Laura M.",
+    "detalle": "Alumna desde 2024",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "«No me siento perdida»",
+    "texto_principal": "Laura llevaba años queriendo empezar. Lo que más valora: grupos pequeños y una instructora que corrige cada postura.",
+    "descripcion": "Clase de prueba, 18 €",
+    "cta": "Reservar"
+   },
+   "ejemplo": "Testimonio de ejemplo: en un cliente real, una reseña real y con permiso.",
+   "variacion": "Otro fondo (lino → destacado)",
+   "de": "C06",
+   "por_que": "escalar: 6.06 € por resultado, por debajo del objetivo (12.00 €), con 7 resultados."
+  },
+  {
+   "id": "C06-v2",
+   "angulo": "testimonio",
+   "plantilla": "testimonio",
+   "fondo": "lino",
+   "foto": "correccion_2",
+   "formatos": [
+    "cuadrado",
+    "vertical",
+    "historia"
+   ],
+   "imagen": {
+    "cita": "Aquí me corrigen cada postura y no me siento perdida.",
+    "nombre": "Laura M.",
+    "detalle": "Alumna desde 2024",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "«No me siento perdida»",
+    "texto_principal": "Laura llevaba años queriendo empezar. Lo que más valora: grupos pequeños y una instructora que corrige cada postura.",
+    "descripcion": "Clase de prueba, 18 €",
+    "cta": "Reservar"
+   },
+   "ejemplo": "Testimonio de ejemplo: en un cliente real, una reseña real y con permiso.",
+   "variacion": "Otra foto (correccion → correccion_2)",
+   "de": "C06",
+   "por_que": "escalar: 6.06 € por resultado, por debajo del objetivo (12.00 €), con 7 resultados."
+  },
+  {
+   "id": "C06-v3",
+   "angulo": "testimonio",
+   "plantilla": "testimonio",
+   "fondo": "oscuro",
+   "foto": "correccion",
+   "formatos": [
+    "cuadrado",
+    "vertical",
+    "historia"
+   ],
+   "imagen": {
+    "cita": "Aquí me corrigen cada postura y no me siento perdida.",
+    "nombre": "Laura M.",
+    "detalle": "Alumna desde 2024",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "«No me siento perdida»",
+    "texto_principal": "Laura llevaba años queriendo empezar. Lo que más valora: grupos pequeños y una instructora que corrige cada postura.",
+    "descripcion": "Clase de prueba, 18 €",
+    "cta": "Reservar"
+   },
+   "ejemplo": "Testimonio de ejemplo: en un cliente real, una reseña real y con permiso.",
+   "variacion": "Otro fondo (lino → oscuro)",
+   "de": "C06",
+   "por_que": "escalar: 6.06 € por resultado, por debajo del objetivo (12.00 €), con 7 resultados."
+  },
+  {
+   "id": "C08-v1",
+   "angulo": "objecion",
+   "plantilla": "pregunta",
+   "fondo": "claro",
+   "foto": "correccion_2",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "pregunta": "¿Y si nunca he hecho pilates?",
+    "respuesta": "Mejor. Empiezas de cero, en grupos de 5, y te corregimos cada ejercicio.",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "No hace falta ser flexible",
+    "texto_principal": "Es la duda más habitual antes de empezar. En Núcleo empiezas a tu nivel y la instructora adapta cada ejercicio a ti.",
+    "descripcion": "Grupos de 5 como máximo",
+    "cta": "Reservar"
+   },
+   "ganchos": [
+    {
+     "pregunta": "¿Y si nunca he hecho pilates?",
+     "respuesta": "Mejor. Empiezas de cero, en grupos de 5, y te corregimos cada ejercicio."
+    }
+   ],
+   "variacion": "Otro gancho: «¿Y si nunca he hecho pilates?»",
+   "de": "C08",
+   "por_que": "escalar: 9.24 € por resultado, por debajo del objetivo (12.00 €), con 4 resultados."
+  },
+  {
+   "id": "C08-v2",
+   "angulo": "objecion",
+   "plantilla": "pregunta",
+   "fondo": "claro",
+   "foto": "correccion",
+   "formatos": [
+    "cuadrado",
+    "historia"
+   ],
+   "imagen": {
+    "pregunta": "¿Hace falta ser flexible para empezar?",
+    "respuesta": "No. Empiezas a tu nivel y adaptamos cada ejercicio.",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "No hace falta ser flexible",
+    "texto_principal": "Es la duda más habitual antes de empezar. En Núcleo empiezas a tu nivel y la instructora adapta cada ejercicio a ti.",
+    "descripcion": "Grupos de 5 como máximo",
+    "cta": "Reservar"
+   },
+   "ganchos": [
+    {
+     "pregunta": "¿Y si nunca he hecho pilates?",
+     "respuesta": "Mejor. Empiezas de cero, en grupos de 5, y te corregimos cada ejercicio."
+    }
+   ],
+   "variacion": "Otra foto (correccion_2 → correccion)",
+   "de": "C08",
+   "por_que": "escalar: 9.24 € por resultado, por debajo del objetivo (12.00 €), con 4 resultados."
+  },
+  {
+   "id": "C08-v3",
+   "angulo": "objecion",
+   "plantilla": "pregunta",
+   "fondo": "claro",
+   "foto": "correccion_2",
+   "formatos": [
+    "vertical"
+   ],
+   "imagen": {
+    "pregunta": "¿Hace falta ser flexible para empezar?",
+    "respuesta": "No. Empiezas a tu nivel y adaptamos cada ejercicio.",
+    "cta": "Reserva tu clase de prueba"
+   },
+   "anuncio": {
+    "titular": "No hace falta ser flexible",
+    "texto_principal": "Es la duda más habitual antes de empezar. En Núcleo empiezas a tu nivel y la instructora adapta cada ejercicio a ti.",
+    "descripcion": "Grupos de 5 como máximo",
+    "cta": "Reservar"
+   },
+   "ganchos": [
+    {
+     "pregunta": "¿Y si nunca he hecho pilates?",
+     "respuesta": "Mejor. Empiezas de cero, en grupos de 5, y te corregimos cada ejercicio."
+    }
+   ],
+   "variacion": "Otro formato (cuadrado y historia → vertical)",
+   "de": "C08",
+   "por_que": "escalar: 9.24 € por resultado, por debajo del objetivo (12.00 €), con 4 resultados."
+  }
+ ]
+}

@@ -24,6 +24,8 @@
       <button role="tab" data-vista="movil">En el móvil</button>
       <button role="tab" data-vista="textos">Textos del anuncio</button>
       <button role="tab" data-vista="revision">Revisión</button>
+      <button role="tab" data-vista="competencia" hidden>Competencia</button>
+      <button role="tab" data-vista="resultados" hidden>Resultados</button>
     </nav>
     <div class="acciones">
       <button class="btn" id="btn-csv" title="Descargar textos-del-anuncio.csv">
@@ -118,6 +120,39 @@
             <dl class="tiempos" id="tiempos"></dl>
           </div>
         </div>
+      </section>
+      <section class="vista" id="v-competencia">
+        <div class="vista-cab"><div>
+          <h2>Lo que anuncia la competencia</h2>
+          <p id="comp-intro"></p>
+        </div></div>
+        <div class="kpis" id="comp-kpis"></div>
+        <div class="intel-cols">
+          <div><h3 class="h3">Ángulos que repiten (todos · los que aguantan)</h3><div class="intel-barras" id="comp-angulos"></div>
+            <h3 class="h3">Formatos</h3><div class="intel-barras" id="comp-formatos"></div>
+            <h3 class="h3">El hueco</h3><ul class="huecos" id="comp-huecos"></ul></div>
+          <div><h3 class="h3">Ideas para el próximo lote</h3><ol class="ideas" id="comp-ideas"></ol></div>
+        </div>
+        <h3 class="h3">Los anuncios que más aguantan</h3>
+        <div class="comp-top" id="comp-top"></div>
+        <h3 class="h3">Por anunciante</h3>
+        <div class="tabla-envoltura"><table class="tabla" id="comp-anunciantes"></table></div>
+        <p class="nota-intel" id="comp-aviso"></p>
+      </section>
+
+      <section class="vista" id="v-resultados">
+        <div class="vista-cab"><div>
+          <h2>Resultados y correcciones</h2>
+          <p id="res-intro"></p>
+        </div></div>
+        <div class="kpis" id="res-kpis"></div>
+        <div class="grafico" id="res-grafico"></div>
+        <div class="intel-cols">
+          <div><h3 class="h3">Cada anuncio</h3><div class="res-lista" id="res-anuncios"></div></div>
+          <div><h3 class="h3">Propuestas (nada se aplica sin el OK de una persona)</h3><ol class="propuestas" id="res-propuestas"></ol>
+            <h3 class="h3">Variaciones para la próxima tanda</h3><div id="res-variaciones"></div></div>
+        </div>
+        <p class="nota-intel" id="res-aviso"></p>
       </section>
     </main>
   </div>

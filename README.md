@@ -1,6 +1,6 @@
 # Fábrica de Anuncios para Meta
 
-Cada semana prepara, para cada cliente, entre 20 y 30 anuncios para Instagram y Facebook con sus textos, listos para subir a Meta Ads: en cuadrado, vertical, historia o reel y carrusel, ordenados por ángulo y revisados. Funciona desde la app de Claude, sin programar y sin pagar generaciones de imagen.
+Cada semana prepara, para cada cliente, entre 20 y 30 anuncios para Instagram y Facebook con sus textos, listos para subir a Meta Ads: en cuadrado, vertical, historia o reel y carrusel, ordenados por ángulo y revisados. Antes, estudia lo que anuncia la competencia; después, mide qué anuncio funciona, propone qué pausar, a qué subir presupuesto y qué variar, y prepara las variaciones del ganador para la tanda siguiente. Funciona desde la app de Claude, sin programar y sin pagar generaciones de imagen.
 
 Viene montada con un estudio de pilates de ejemplo (Núcleo Pilates Estudio, Ruzafa, València; ficticio) y tres ejemplos ficticios más (Taller Bielas, Peluquería Melena y Gestoría Arrieta), y se adapta a cualquier cliente con una frase: «nuevo cliente: una cafetería de especialidad en Gràcia». Lleva todos los clientes que quieras a la vez: cada uno en su carpeta, sin mezclarse.
 
@@ -19,6 +19,20 @@ La fábrica aplica siempre, en cualquier negocio, tres skills de diseño (`.clau
 - **Deja el CSV para Meta.** `textos-del-anuncio.csv`, una fila por anuncio, con las columnas de la importación masiva de Meta Ads, el botón ya traducido (Reservar → `BOOK_TRAVEL`), el enlace con UTM por anuncio y el nombre de cada PNG.
 - **Te lo enseña en una galería.** Filtros por formato y ángulo, vista ampliada, vista en el móvil (feed e historia, con las zonas que tapa Instagram), tabla de textos y la revisión. Es un archivo que se abre con doble clic y se puede mandar al cliente.
 - **Trabaja de noche, con todos tus clientes.** Con una tarea programada en la app de Claude, el domingo por la noche deja hechos los lotes de todos los clientes, varios a la vez y cada uno con lo suyo; el lunes por la mañana una persona los revisa y los entrega. Si un cliente falla (una ficha mal escrita, una foto que falta), los demás salen igual, el que falla se queda como estaba y el resumen dice cuál y por qué.
+
+## Inteligencia de mercado: competencia, resultados y variaciones
+
+El ciclo de cada semana, con un cliente que ya tiene anuncios en marcha:
+
+1. **Estudio de la competencia** (skill `competencia`). Claude apunta los anuncios de 3 a 6 competidores de la **Biblioteca de anuncios de Meta**, que es pública y se consulta sin cuenta: cuándo empezó cada uno, si sigue activo, formato, gancho, ángulo, oferta y cuántas versiones tiene. `python3 herramientas/competencia.py clientes/<cliente>` saca qué ángulos y formatos repiten, cuáles **aguantan** más de 30 días activos (nadie paga semanas por un anuncio que no le funciona: es una pista, no una medida, porque Meta no publica los resultados de otros) y el hueco. Claude escribe de 3 a 5 ideas para el lote, cada una con los anuncios en los que se basa.
+2. **El lote**, como siempre, con esas ideas.
+3. **Medir** (skill `medir-y-corregir`). Con el informe por anuncio y por día que se exporta del Administrador de anuncios (o el que baja la API de Marketing de Meta, si la cuenta está conectada), `python3 herramientas/medir.py clientes/<cliente>` clasifica cada anuncio con las reglas del cliente (`reglas.json`: coste por resultado objetivo, gasto mínimo para juzgar, frecuencia máxima): ganador, prometedor, flojo, cansado, perdedor o aprendiendo, con el motivo en cifras.
+4. **Corregir, con aprobación.** Propone pausar, subir el presupuesto, variar o esperar. **Nada se cambia en Meta sin que una persona lo apruebe con su nombre** (`medir.py … aprobar P04 --por "Nombre"`); lo aprobado se aplica en el Administrador de anuncios.
+5. **Variaciones automáticas.** `python3 herramientas/variar.py clientes/<cliente>` toma los ganadores y los cansados y escribe el lote de la semana siguiente con 3 variaciones de cada uno, cambiando una sola cosa cada vez (otro gancho que escribe Claude, otra foto del cliente, otro formato o composición) para saber qué funciona. Se genera y se revisa como cualquier lote.
+
+Todo se ve en la galería, en las pestañas **Competencia** y **Resultados**. En la demo, Núcleo Pilates lleva un estudio de 16 anuncios de 4 competidores, dos semanas de resultados de 8 anuncios y 12 variaciones: **todo ficticio y marcado como ejemplo**, sin ninguna cuenta real conectada.
+
+Medido en un MacBook Pro M4 Pro el 30/11/2026: el estudio de la competencia, 0,04 s; medir 102 filas de resultados y proponer, 0,03 s; escribir las 12 variaciones, menos de 0,1 s; generar ese lote (24 imágenes), 6,3 s. Lo que lleva tiempo es apuntar los anuncios de la competencia (Claude, en el navegador: no cronometrado) y la revisión de una persona.
 
 ## Cuánto tarda (medido)
 
@@ -101,5 +115,5 @@ También se puede hacer un lote en Claude Design: se crea un sistema de diseño 
 
 - Vídeo: los reels salen como imagen fija 1080×1920.
 - Generar fotos: usa las del cliente, de un banco libre o, si no hay, el color y la letra de su marca.
-- Publicar en Meta o medir los resultados de cada anuncio.
+- Publicar en Meta ni aplicar cambios por su cuenta: propone y una persona aprueba y aplica. La conexión con la API de Marketing de Meta para bajar los resultados y aplicar lo aprobado queda para cuando haya una cuenta conectada; mientras, el CSV del Administrador de anuncios.
 - Leer el kit de marca de un PDF: hace falta el `kit.json` del sistema «Kit de marca IA» o los colores, letras y logo a mano.

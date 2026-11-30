@@ -1,0 +1,9 @@
+{
+  "_nota": "Reglas de medir.py para este cliente. «Resultado» = reserva de la clase de prueba (evento del formulario). Ejemplo ficticio.",
+  "coste_objetivo": 12.0,
+  "gasto_minimo": 15.0,
+  "frecuencia_maxima": 3.0,
+  "subida_presupuesto_pct": 20,
+  "dias_recientes": 7,
+  "moneda": "€"
+}
