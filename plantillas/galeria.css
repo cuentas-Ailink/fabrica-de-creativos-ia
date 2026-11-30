@@ -21,6 +21,8 @@ body.modo-solo #app,body.modo-solo .caja{display:none!important}
   border-bottom:1px solid var(--g-line);backdrop-filter:blur(8px)}
 .app-marca{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
 .app-marca svg{width:20px;height:20px;color:var(--g-acc)}
+.app-nombre{line-height:1.15}
+.app-nombre small{display:block;font-size:11px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--g-mut,#8a8a8a);margin-top:2px}
 .cliente-cab{display:flex;align-items:center;gap:12px;padding-left:28px;border-left:1px solid var(--g-line);min-width:0;flex:1 1 auto}
 .cliente-cab>div{min-width:0}   /* sin esto la línea larga no se corta y se mete debajo de las pestañas */
 .cliente-cab b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
