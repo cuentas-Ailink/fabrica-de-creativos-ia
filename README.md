@@ -1,4 +1,4 @@
-# Packs Mensuales de Anuncios (Meta Ads)
+# Fábrica de Anuncios para Meta
 
 Cada semana prepara, para cada cliente, entre 20 y 30 anuncios para Instagram y Facebook con sus textos, listos para subir a Meta Ads: en cuadrado, vertical, historia o reel y carrusel, ordenados por ángulo y revisados. Funciona desde la app de Claude, sin programar y sin pagar generaciones de imagen.
 

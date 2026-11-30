@@ -2,22 +2,26 @@
  "pasos": [
   [
    "Leer kit y lote, montar la galería",
-   0.32
+   0.01
   ],
   [
-   "Render de 32 PNG y medidas",
-   1.11
+   "Render de 32 PNG",
+   6.7
+  ],
+  [
+   "Medir que todo el texto cabe",
+   0.46
   ],
   [
    "CSV para Meta y revisión automática",
-   0.01
+   0.0
   ]
  ],
- "total": 1.59,
- "motor": "playwright",
- "motor_nombre": "Playwright",
+ "total": 7.35,
+ "motor": "chrome",
+ "motor_nombre": "Chrome sin ventana",
  "png": 32,
- "maquina": "Linux · 4 núcleos",
- "fecha": "2026-11-30T08:18:02",
+ "maquina": "macOS · 14 núcleos",
+ "fecha": "2026-11-30T10:23:08",
  "huella": "8daa6a65a0cee4b1"
 }

@@ -12,7 +12,7 @@
   "medida": {
    "ctas": 1,
    "palabras": 16,
-   "area": 0.53,
+   "area": 0.526,
    "min_px": 36,
    "min_texto": "Escríbenos por WhatsApp",
    "boton": {
@@ -30,45 +30,9 @@
    },
    "max_px": 180,
    "jerarquia": 4.5,
-   "protagonista": 0.48,
+   "protagonista": 0.475,
    "titular_contraste": 5.27,
    "juego": "trama"
-  }
- },
- "C02|cuadrado|0": {
-  "ajustes": [
-   {
-    "campo": "precio",
-    "escala": 0.65,
-    "desborda": false,
-    "llena": 1
-   }
-  ],
-  "zona": [],
-  "medida": {
-   "ctas": 1,
-   "palabras": 16,
-   "area": 0.308,
-   "min_px": 32,
-   "min_texto": "Cuota de autónomo",
-   "boton": {
-    "texto": 17.33,
-    "contra_fondo": 15.33,
-    "alto": 104
-   },
-   "lenguaje": "C",
-   "tema": "claro",
-   "llena": true,
-   "logo": {
-    "alto": 68,
-    "ancho": 304,
-    "ancho_pct": 0.28
-   },
-   "max_px": 401,
-   "jerarquia": 3.71,
-   "protagonista": 0.177,
-   "titular_contraste": 15.33,
-   "juego": ""
   }
  },
  "C01|historia|0": {
@@ -105,6 +69,42 @@
    "protagonista": 0.493,
    "titular_contraste": 5.27,
    "juego": "trama"
+  }
+ },
+ "C02|cuadrado|0": {
+  "ajustes": [
+   {
+    "campo": "precio",
+    "escala": 0.65,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 16,
+   "area": 0.306,
+   "min_px": 32,
+   "min_texto": "Cuota de autónomo",
+   "boton": {
+    "texto": 17.33,
+    "contra_fondo": 15.33,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "claro",
+   "llena": true,
+   "logo": {
+    "alto": 68,
+    "ancho": 304,
+    "ancho_pct": 0.28
+   },
+   "max_px": 401,
+   "jerarquia": 3.71,
+   "protagonista": 0.177,
+   "titular_contraste": 15.33,
+   "juego": ""
   }
  },
  "C02|vertical|0": {
@@ -264,7 +264,7 @@
   "medida": {
    "ctas": 1,
    "palabras": 15,
-   "area": 0.347,
+   "area": 0.346,
    "min_px": 32,
    "min_texto": "4.º trimestre",
    "boton": {
@@ -372,7 +372,7 @@
   "medida": {
    "ctas": 1,
    "palabras": 9,
-   "area": 0.554,
+   "area": 0.553,
    "min_px": 32,
    "min_texto": "Indautxu",
    "boton": {
@@ -401,7 +401,7 @@
   "medida": {
    "ctas": 1,
    "palabras": 35,
-   "area": 0.124,
+   "area": 0.123,
    "min_px": 30,
    "min_texto": "Antes",
    "boton": {
@@ -419,7 +419,7 @@
    },
    "max_px": 60,
    "jerarquia": 1.58,
-   "protagonista": 0.052,
+   "protagonista": 0.051,
    "titular_contraste": 13.09,
    "juego": ""
   }
@@ -636,42 +636,6 @@
    "juego": "firma"
   }
  },
- "C11|historia|0": {
-  "ajustes": [
-   {
-    "campo": "grupos",
-    "escala": 0.92,
-    "desborda": false,
-    "llena": 1
-   }
-  ],
-  "zona": [],
-  "medida": {
-   "ctas": 1,
-   "palabras": 19,
-   "area": 0.292,
-   "min_px": 32,
-   "min_texto": "Indautxu · Bilbao",
-   "boton": {
-    "texto": 5.27,
-    "contra_fondo": 5.27,
-    "alto": 104
-   },
-   "lenguaje": "C",
-   "tema": "destacado",
-   "llena": true,
-   "logo": {
-    "alto": 80,
-    "ancho": 280,
-    "ancho_pct": 0.26
-   },
-   "max_px": 194,
-   "jerarquia": 2.31,
-   "protagonista": 0.218,
-   "titular_contraste": 17.33,
-   "juego": ""
-  }
- },
  "C11|cuadrado|0": {
   "ajustes": [
    {
@@ -704,6 +668,42 @@
    "max_px": 146,
    "jerarquia": 2.03,
    "protagonista": 0.22,
+   "titular_contraste": 17.33,
+   "juego": ""
+  }
+ },
+ "C11|historia|0": {
+  "ajustes": [
+   {
+    "campo": "grupos",
+    "escala": 0.92,
+    "desborda": false,
+    "llena": 1
+   }
+  ],
+  "zona": [],
+  "medida": {
+   "ctas": 1,
+   "palabras": 19,
+   "area": 0.292,
+   "min_px": 32,
+   "min_texto": "Indautxu · Bilbao",
+   "boton": {
+    "texto": 5.27,
+    "contra_fondo": 5.27,
+    "alto": 104
+   },
+   "lenguaje": "C",
+   "tema": "destacado",
+   "llena": true,
+   "logo": {
+    "alto": 80,
+    "ancho": 280,
+    "ancho_pct": 0.26
+   },
+   "max_px": 194,
+   "jerarquia": 2.31,
+   "protagonista": 0.218,
    "titular_contraste": 17.33,
    "juego": ""
   }
