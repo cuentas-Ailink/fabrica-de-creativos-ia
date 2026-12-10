@@ -11,7 +11,8 @@ Opciones:
 
 Motores para los PNG, de más rápido a más sencillo:
   playwright  si Node y Playwright ya están instalados (la nube de Claude los trae).
-  chrome      Google Chrome, Chromium, Edge o Brave instalados: los usa sin ventana. Nada que instalar.
+  chrome      Google Chrome, Chromium, Edge o Brave instalados: los usa sin ventana. Nada que instalar. Si no hay
+              ninguno, el que instala el panel en .herramientas/navegador/ (herramientas/navegador.py).
   ninguno     solo la galería: los PNG se descargan desde ella con «Descargar PNG» (en Chrome).
 
 Seguro con varios clientes: antes de nada valida los datos (validar.py) y, si algo está roto, para y dice qué.
@@ -373,7 +374,9 @@ def buscar_chrome():
             return c
         if not os.path.isabs(c) and shutil.which(c):
             return shutil.which(c)
-    return None
+    # El que instala el panel (herramientas/navegador.py) si el ordenador no tiene ninguno.
+    import navegador
+    return navegador.instalado()
 
 
 def _chrome_args(chrome, perfil):
@@ -546,6 +549,9 @@ def main():
         print(__doc__)
         return 0
     motor, paralelo = "auto", 4
+    # Solo las pruebas (pruebas/prueba_panel.py) eligen el motor sin argumento, y solo con FABRICA_PRUEBAS=1.
+    if os.environ.get("FABRICA_PRUEBAS") == "1" and os.environ.get("FABRICA_MOTOR"):
+        motor = os.environ["FABRICA_MOTOR"]
     demo = "--demo" in args
     try:
         if "--motor" in args:

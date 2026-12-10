@@ -15,6 +15,14 @@ Si no está claro de qué cliente se trata y hay más de uno en `clientes/`, pre
 
 **La primera vez**, o si te escriben «empezamos», «hola» o «¿qué hago?», usa la skill `empezar`: guía la puesta en marcha paso a paso, sin que la persona tenga que abrir ningún archivo.
 
+## El panel (la instalación visual)
+
+La fábrica trae un panel en el navegador (`herramientas/panel.py`, en http://127.0.0.1:8300) con la misma puesta en marcha que `empezar`, pero con ventanas: comprueba el ordenador e instala lo que falta (el navegador que hace los PNG, el recortador), guarda la clave de Claude y el token de Meta, da de alta clientes con un formulario, escribe y genera lotes y baja los resultados de Meta. Se instala con una línea (`instalar.sh`, ver `INSTALAR.md`) y se abre con doble clic en «Abrir fábrica».
+
+- Si te piden «abre el panel»: `bash instalar.sh --sin-arrancar` (crea «Abrir fábrica») y, en un Mac, `open "Abrir fábrica.command"` (se abre en su propia ventana de la Terminal). No lo arranques tú en primer plano: se queda abierto y te bloquea.
+- El panel y tú hacéis lo mismo con los mismos archivos: un cliente dado de alta en el panel es un cliente normal (`clientes/<cliente>/`) y un lote escrito con la clave pasa por la misma revisión. Con la clave de Claude, `herramientas/escribir_lote.py clientes/<cliente>` escribe el lote por la API; con la app de Claude, lo escribes tú (skill `angulos-y-textos`). Las dos formas valen.
+- Meta, solo lectura: `herramientas/meta.py clientes/<cliente>` baja los resultados con el token a `resultados/meta-api.csv` y los mide. Nunca pausa, cambia ni publica nada.
+
 ## Criterio de diseño (siempre, en cualquier negocio)
 
 Antes de escribir y de generar un lote, y al revisarlo, carga y aplica estas skills aunque nadie las nombre:
@@ -34,6 +42,7 @@ Cada una acaba en una tabla de puntuación: una pieza que no llega al mínimo se
 - **Las cuentas y las medidas las hace un programa, no tú.** Largos, contraste, palabras vetadas, precios y texto que no cabe los mide `herramientas/revisar_lote.py`. Tú miras lo que un programa no ve: que se entienda, que no tenga faltas, que suene a la marca.
 - **No lanzas generaciones de pago** (imágenes o vídeos con IA de pago, APIs de terceros, tampoco para recortar). Las fotos, por este orden: 1) las del cliente (`clientes/<cliente>/fotos/`, con permiso de quien sale); 2) si no tiene, de un banco libre (Openverse, Wikimedia Commons, Unsplash o Pexels) con licencia que permita el uso (`herramientas/banco.py` busca y baja solo CC0, dominio público o CC BY), guardadas en `fotos/banco/` con su crédito en `fotos/banco/CREDITOS.md` y `"origen": "banco libre"` en el lote: objetos, manos, herramientas, detalles o ambiente, sin caras que se reconozcan ni logos de otros, y **nunca presentadas como del cliente** («nuestro taller», «nuestro equipo»); 3) si no, solo el color y la letra de su marca (lenguajes A a D). Los recortes, con `herramientas/recortar.py` (gratis, en el ordenador) o a mano en Photoroom web o Canva. Única excepción: las fotos del ejemplo ficticio (`clientes/nucleo-pilates/fotos/`), generadas por el equipo con permiso y marcadas en su `CREDITOS.md`.
 - **No publicas nada en Meta ni en ninguna cuenta.** Dejas el lote listo; lo sube una persona.
+- **Nunca lees, enseñas, copias ni subes `ajustes/conexiones.json`** (la clave de Claude y el token de Meta). Para saber si están puestos: `python3 herramientas/conexiones.py estado`, que solo dice las 4 últimas letras. Si alguien te pide la clave o el token, dile que los mire o los cambie en el panel.
 - **No tocas** `plantillas/` ni `herramientas/` cuando trabajas para un cliente: lo de cada cliente vive en `clientes/<cliente>/`.
 - **Cada cliente, solo lo suyo.** Nunca usas en el lote de un cliente las fotos, los precios, los testimonios ni el kit de otro. Un cliente nuevo se da de alta con `herramientas/nuevo_cliente.py`, que nunca pisa una carpeta que ya existe. La galería de cada lote lleva solo a su cliente; solo `DEMO.html` junta a los de ejemplo.
 
@@ -71,4 +80,4 @@ Si te piden cambiar la fábrica (y no hacer un lote), trabaja en los archivos y 
 ## Si te piden «actualiza la fábrica»
 
 - Si la carpeta es un clon de git: `git stash` (si hay cambios), `git pull` y `git stash pop`. Si hay conflictos en `clientes/`, gana lo de la persona; en lo demás, lo nuevo. Después ejecuta `python3 herramientas/comprobar.py`, di en dos líneas qué ha cambiado y pídele que abra una conversación nueva en esta carpeta.
-- Si no es un clon (la descargaron en ZIP): dile que descargue el ZIP nuevo y copie dentro su carpeta `clientes/`.
+- Si no es un clon (la instalaron con la línea de `INSTALAR.md`, o en ZIP): ejecuta `curl -fsSL https://raw.githubusercontent.com/cuentas-Ailink/fabrica-de-creativos-ia/main/instalar.sh | FABRICA_DIR="$PWD" bash -s -- --sin-arrancar`. Trae lo nuevo y nunca toca sus clientes, `ajustes/` ni `rutina.txt`. Después, como arriba: `comprobar.py`, qué ha cambiado y una conversación nueva.

@@ -10,7 +10,11 @@
       "mcp__VidIQ__vidiq_voiceover_generate",
       "mcp__VidIQ__vidiq_motion_graphics",
       "mcp__VidIQ__vidiq_instagram_publish_reel",
-      "mcp__VidIQ__vidiq_social_post_publish"
+      "mcp__VidIQ__vidiq_social_post_publish",
+      "Read(./ajustes/**)",
+      "Edit(./ajustes/**)",
+      "Bash(cat ajustes/*)",
+      "Bash(cat ./ajustes/*)"
     ]
   }
 }

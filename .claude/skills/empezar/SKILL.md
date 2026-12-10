@@ -17,6 +17,9 @@ La persona no sabe programar y no tiene que abrir ningún archivo. Tú haces el 
 - Al acabar cada paso, di «Hecho» y cuál es el siguiente.
 - Si la persona quiere dejarlo, dile que escriba «empezamos» otro día y se sigue donde se dejó.
 
+## Con ventanas: el panel
+Si la persona prefiere hacerlo con formularios y botones en vez de en el chat (o lo pide: «abre el panel», «la instalación visual»), ofrécelo con botones al empezar: «¿Cómo lo prefieres?» («Aquí, en el chat» / «En el panel, con ventanas»). Con el panel: `bash instalar.sh --sin-arrancar` y, en un Mac, `open "Abrir fábrica.command"`. Dile que siga los 6 pasos del panel y que vuelva aquí si algo no va. Lo que se haga en el panel (clientes, oferta, lotes, rutina) es lo mismo que aquí: `estado.py` lo ve igual.
+
 ## 0. Dónde estamos
 Ejecuta `python3 herramientas/estado.py`. Saluda en una línea («Te preparo cada semana 20 a 30 anuncios para Instagram y Facebook de cada cliente, con sus textos, listos para subir») y enseña los 6 pasos con su estado en una lista corta. Empieza por el primero que no esté «Hecho» («Ejemplo» no cuenta como hecho).
 
