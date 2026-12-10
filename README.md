@@ -80,12 +80,27 @@ Lo que de verdad lleva tiempo es la revisión de una persona: unos 10 o 15 minut
 | `herramientas/comprobar.py` | Comprueba que todo está bien montado, y pasa la prueba con varios clientes. |
 | `pruebas/prueba_varios_clientes.py` | La prueba con varios clientes: en una copia, da de alta uno nuevo, mete dos rotos, genera todos a la vez y comprueba que ninguno pisa a otro. |
 | `herramientas/estado.py` | Dice qué pasos de la puesta en marcha están hechos. |
+| `instalar.sh` | La instalación de una línea: descarga o actualiza la fábrica (sin tocar tus clientes ni tus ajustes), comprueba Python, crea «Abrir fábrica» y abre el panel. |
+| `herramientas/panel.py`, `panel/` | El panel en el navegador (solo en este ordenador, 127.0.0.1:8300): la puesta en marcha con ventanas, los clientes, los lotes y Meta. |
+| `herramientas/conexiones.py` | La clave de Claude y el token de Meta (opcionales): los comprueba y los guarda en `ajustes/conexiones.json`, solo para tu usuario y fuera de git. |
+| `herramientas/escribir_lote.py` | Con la clave de Claude: escribe el lote por la API, lo genera, le devuelve a Claude lo que pille la revisión (hasta 3 vueltas) y apunta lo que ha costado. |
+| `herramientas/meta.py` | Con el token de Meta: baja los resultados por anuncio y por día (solo lectura) a `resultados/meta-api.csv` y los mide. |
+| `herramientas/navegador.py` | Si el ordenador no tiene Chrome, Edge ni Brave: baja Chrome Headless Shell (de Google) dentro de la fábrica. |
+| `pruebas/prueba_panel.py` | La prueba del panel con Claude y Meta simulados: seguridad, clave, cliente nuevo, lote con la clave y Meta. |
 
-Solo usa Python 3 (el que trae el Mac) y el Chrome, Edge o Brave del ordenador. Nada que instalar aparte.
+Solo usa Python 3 (el que trae el Mac, desde el 3.9) y el Chrome, Edge o Brave del ordenador. Si no hay ninguno, el panel instala uno con un botón.
 
 ## Instalarla
 
-En la app de Claude (Code), pide «Clona https://github.com/cuentas-Ailink/fabrica-de-creativos-ia en Documentos», abre esa carpeta y escribe **«empezamos»**. La fábrica te guía en 6 pasos y te dice en cada uno si ya está hecho: tu cliente, su marca, la oferta, el primer lote, revisar y entregar, y la tarea de cada noche. Más detalle en [INSTALAR.md](INSTALAR.md).
+En el Mac, abre la Terminal y pega:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/cuentas-Ailink/fabrica-de-creativos-ia/main/instalar.sh | bash
+```
+
+Se abre el panel en el navegador con la puesta en marcha en 6 pasos, y cada uno dice si ya está hecho: tu ordenador (lo que falte lo instala con un botón), Claude (con la app o pegando tu clave de API), tu primer cliente (un formulario con su marca y sus fotos), el primer lote, Meta Ads (opcional, pegando un token de solo lectura) y la tarea de cada semana. Para abrirlo otro día, doble clic en «Abrir fábrica».
+
+¿Sin Terminal? En la app de Claude (Code), pide «Clona https://github.com/cuentas-Ailink/fabrica-de-creativos-ia en Documentos», abre esa carpeta y escribe **«empezamos»**: la misma puesta en marcha, en el chat. Más detalle en [INSTALAR.md](INSTALAR.md).
 
 ## Con el Kit de marca IA
 
@@ -109,11 +124,13 @@ También se puede hacer un lote en Claude Design: se crea un sistema de diseño 
 
 - **La fábrica es gratis.**
 - **Claude:** con el plan Pro basta para unos pocos clientes; para lotes de muchos clientes cada semana, el plan Max.
-- **Por cliente y lote: 0 € más.** No hay generaciones de pago, ni claves de API, ni bancos de pago. Las fuentes, el recortador y las fotos de banco que use son libres.
+- **Por cliente y lote: 0 € más** con la app de Claude. No hay generaciones de pago ni bancos de pago. Las fuentes, el recortador y las fotos de banco que use son libres.
+- **Con tu clave de Claude (opcional):** el lote se escribe desde el panel sin abrir la app y se paga por uso en la cuenta de la clave, unos céntimos por lote. El panel enseña lo que ha costado cada uno, medido por la API.
+- **Meta:** el token de solo lectura no cuesta nada.
 
 ## Lo que no hace (todavía)
 
 - Vídeo: los reels salen como imagen fija 1080×1920.
 - Generar fotos: usa las del cliente, de un banco libre o, si no hay, el color y la letra de su marca.
-- Publicar en Meta ni aplicar cambios por su cuenta: propone y una persona aprueba y aplica. La conexión con la API de Marketing de Meta para bajar los resultados y aplicar lo aprobado queda para cuando haya una cuenta conectada; mientras, el CSV del Administrador de anuncios.
+- Publicar en Meta ni aplicar cambios por su cuenta: propone y una persona aprueba y aplica en el Administrador de anuncios. Con el token de Meta (solo lectura), los resultados se bajan solos; sin él, con el CSV del Administrador de anuncios.
 - Leer el kit de marca de un PDF: hace falta el `kit.json` del sistema «Kit de marca IA» o los colores, letras y logo a mano.

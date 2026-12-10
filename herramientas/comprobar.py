@@ -28,6 +28,8 @@ for ruta in ["CLAUDE.md", "README.md", "INSTALAR.md", "contrato-de-tarea.md", "D
              "plantillas/galeria.js", "plantillas/galeria.css", "plantillas/temas.json", "herramientas/generar_lote.py", "herramientas/render.cjs",
              "herramientas/revisar_lote.py", "herramientas/kit.py", "herramientas/estado.py", "herramientas/recortar.py", "herramientas/banco.py",
              "herramientas/seguro.py", "herramientas/validar.py", "herramientas/noche.py", "herramientas/nuevo_cliente.py", "pruebas/prueba_varios_clientes.py",
+             "instalar.sh", "herramientas/panel.py", "herramientas/conexiones.py", "herramientas/escribir_lote.py", "herramientas/meta.py",
+             "herramientas/navegador.py", "panel/index.html", "panel/panel.css", "panel/panel.js", "pruebas/prueba_panel.py",
              ".claude/skills/creativos-que-funcionan/references/fuentes.md", ".claude/skills/creativos-que-funcionan/references/metaforas-y-fotos.md"] + \
             [f".claude/skills/{s}/SKILL.md" for s in ("empezar", "angulos-y-textos", "generar-lote", "revisar-lote", "adaptar-negocio",
                                                        "diseno-grafico", "arquitectura-de-conversion", "ux-ui", "creativos-que-funcionan")] + \
@@ -202,8 +204,11 @@ malas = [k for k, v in lic.items() if bool(banco.licencia_valida(k)) != v]
 ej = os.path.join(RAIZ, "clientes", "nucleo-pilates", "lotes", "2026-11-30")
 if os.path.exists(os.path.join(ej, "lote.json")):
     r = revisar_lote.revisar(ej, guardar=False)   # comprobar no cambia nada
-    (ok(f"Lote de ejemplo: {r['totales']['comprobaciones']} comprobaciones, 0 errores") if not r["totales"]["errores"]
-     else error(f"El lote de ejemplo tiene {r['totales']['errores']} errores", "Ejecuta python3 herramientas/revisar_lote.py clientes/nucleo-pilates/lotes/2026-11-30."))
+    # Las fechas del ejemplo (plazas «hasta el …») caducan con el calendario: eso es la revisión funcionando, no un fallo.
+    errs = [x for v in r["por_creativo"].values() for x in v if x["nivel"] == "error" and x["campo"] != "caduca"]
+    errs += [x for x in r["contraste"] if x["nivel"] == "error"]
+    (ok(f"Lote de ejemplo: {r['totales']['comprobaciones']} comprobaciones, 0 errores (sin contar fechas caducadas del ejemplo)") if not errs
+     else error(f"El lote de ejemplo tiene {len(errs)} errores", "Ejecuta python3 herramientas/revisar_lote.py clientes/nucleo-pilates/lotes/2026-11-30."))
 
 # 6. La demo lleva los datos dentro (doble clic, sin internet)
 d = os.path.join(RAIZ, "DEMO.html")
@@ -259,6 +264,27 @@ if "--sin-prueba" not in sys.argv:
                 error(f"Varios clientes: {l[9:]}", "Ejecuta python3 pruebas/prueba_varios_clientes.py para ver el detalle.")
         if "FALLO" not in r.stdout:
             error(f"La prueba con varios clientes no ha terminado: {(r.stdout + r.stderr)[-300:]}", "Ejecuta python3 pruebas/prueba_varios_clientes.py.")
+
+# 9. El panel, con Claude y Meta simulados (en una copia: no toca nada de aquí ni llama a nadie de verdad)
+if "--sin-prueba" not in sys.argv:
+    r = subprocess.run([sys.executable, os.path.join(RAIZ, "pruebas", "prueba_panel.py"), "--rapida"], capture_output=True, text=True, timeout=600)
+    pasos = [l for l in r.stdout.splitlines() if l.startswith("  ok")]
+    if r.returncode == 0:
+        ok(f"Panel: {len(pasos)} comprobaciones (seguridad, clave de Claude, cliente nuevo, lote con la clave, Meta)")
+    else:
+        for l in r.stdout.splitlines():
+            if l.startswith("  FALLO"):
+                error(f"Panel: {l[9:]}", "Ejecuta python3 pruebas/prueba_panel.py para ver el detalle.")
+        if "FALLO" not in r.stdout:
+            error(f"La prueba del panel no ha terminado: {(r.stdout + r.stderr)[-300:]}", "Ejecuta python3 pruebas/prueba_panel.py.")
+
+# 10. Tu clave y tu token: solo para tu usuario y nunca en git
+aj = os.path.join(RAIZ, "ajustes", "conexiones.json")
+if os.path.exists(aj) and os.name == "posix" and os.stat(aj).st_mode & 0o077:
+    os.chmod(aj, 0o600)
+    aviso("ajustes/conexiones.json se podía leer desde otros usuarios: ya solo lo lee el tuyo.")
+gi = open(os.path.join(RAIZ, ".gitignore"), encoding="utf-8").read().split()
+(ok("ajustes/ (tu clave y tu token) está fuera de git") if "ajustes/" in gi else error("ajustes/ no está en .gitignore", "Añade la línea ajustes/ a .gitignore."))
 
 print()
 print("Sin errores." if not fallos else f"{fallos} error(es). Arregla lo que dice cada ERROR y vuelve a ejecutarlo.")

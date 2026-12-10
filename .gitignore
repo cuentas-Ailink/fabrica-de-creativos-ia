@@ -18,3 +18,11 @@ clientes/*/lotes/*/.generando*
 clientes/*/lotes/*/.anterior-*
 .*.tmp
 clientes/*/fotos/*/.ligeras/
+# lo tuyo y lo que instala el panel: nunca va a git
+ajustes/
+.herramientas/
+Abrir fábrica.command
+.fabrica-archivos
+.rutina.txt.quitada
+clientes/.*-incompleto-*/
+clientes/*/.meta.json.quitado

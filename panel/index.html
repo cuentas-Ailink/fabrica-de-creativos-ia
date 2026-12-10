@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica de anuncios</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141414'/%3E%3Cpath d='M9 22V10h14M9 16h10' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/panel/panel.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 16V8h8M8 12h6"/></svg>
+    Fábrica de anuncios
+  </div>
+  <nav class="pestanas" aria-label="Secciones">
+    <button data-vista="puesta" aria-current="page">Puesta en marcha</button>
+    <button data-vista="clientes">Clientes</button>
+  </nav>
+  <div class="derecha" id="carpeta"></div>
+</header>
+<main id="app" aria-live="polite">
+  <p class="sec">Cargando…</p>
+</main>
+<script src="/panel/panel.js"></script>
+</body>
+</html>
