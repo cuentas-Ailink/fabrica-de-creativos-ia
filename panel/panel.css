@@ -181,3 +181,4 @@ ol.pasos-mano b{color:var(--tinta);font-weight:500}
   .barra{gap:14px;padding:0 16px}
   .barra .derecha{display:none}
 }
+@media (prefers-reduced-motion:reduce){.progreso i{animation:none;width:100%;opacity:.35}}
