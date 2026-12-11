@@ -33,3 +33,5 @@ video/public/trabajo-*/
 video/out/
 # los vídeos del ejemplo sí van en el repositorio (para verlos sin montar nada)
 !clientes/mala-pinta/lotes/2026-12-11/video/
+# lo que el panel guarda para que Claude dé de alta un cliente (presentaciones, manuales de marca)
+entrada/

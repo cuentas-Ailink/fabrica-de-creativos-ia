@@ -10,6 +10,10 @@ let modoClaude = null;        // la opción de Claude elegida antes de guardarla
 let fotosNuevas = [];         // fotos elegidas en el alta de cliente: {nombre, datos, alt, url}
 let logoNuevo = null;
 let clienteLote = null;       // el cliente elegido en el paso del lote
+let modoAlta = null;          // paso 3: «marca» (ya tiene su marca hecha) o «mano»
+let archivosMarca = [];       // lo que sube en «Ya tiene su marca»: {nombre, datos, tam}
+let borrador = null;          // la ficha que ha sacado Claude de sus archivos, para revisarla en el formulario
+let entradaGuardada = null;   // sin clave: la carpeta de entrada/ donde se han guardado sus archivos
 const tareas = {};            // zona → {id, estado, lineas}
 
 const ICO = {
@@ -18,6 +22,9 @@ const ICO = {
   opc: '<svg class="ico opc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>',
   flecha: '<svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
   app: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M7.5 9.5h9M7.5 13h6"/></svg>',
+  doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  lapiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
+  ver: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg>',
   llave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2 2M14 9l2 2"/></svg>',
 };
 
@@ -60,33 +67,69 @@ function pintar() {
   document.querySelectorAll(".pestanas button").forEach((b) => b.setAttribute("aria-current", b.dataset.vista === vista ? "page" : "false"));
   app.innerHTML = vista === "puesta" ? vistaPuesta() : vistaClientes();
   for (const zona of Object.keys(tareas)) pintarTarea(zona);
+  muestra();
 }
 
-function paso(id, numero, titulo, sub, estado, cuerpo) {
+function irA(selector, abrir) {
+  const el = app.querySelector(selector);
+  if (!el) return;
+  if (abrir) el.open = true;
+  el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
+function paso(id, numero, titulo, sub, estado, cuerpo, pie) {
   const clase = estado === "ok" ? "hecho" : estado === "toca" ? "toca" : "";
   const pastilla = { ok: '<span class="pastilla ok">Hecho</span>', toca: '<span class="pastilla toca">Te toca</span>',
     opc: '<span class="pastilla gris">Opcional</span>', luego: '<span class="pastilla gris">Después</span>' }[estado] || "";
   return `<details class="paso ${clase}" data-paso="${id}" ${abierto === id ? "open" : ""}>
     <summary><span class="num">${estado === "ok" ? "✓" : numero}</span><span class="titulo"><h2>${titulo}</h2><small>${sub}</small></span>${pastilla}${ICO.flecha}</summary>
-    <div class="cuerpo">${cuerpo}</div></details>`;
+    <div class="cuerpo">${cuerpo}${pie ? `<div class="pie-paso">${pie}</div>` : ""}</div></details>`;
 }
 
 function vistaPuesta() {
   const p = E.pasos, o = E.ordenador, c = E.conexiones;
   const ordenadorOk = o.python.ok && o.navegador.ok;
   const st = (hecho, previo) => (hecho ? "ok" : previo ? "toca" : "luego");
+  const sig = (id, texto) => `<button class="btn claro" data-accion="ir-paso" data-paso="${id}">${texto} →</button>`;
   return `<p class="etiqueta">Puesta en marcha</p>
     <h1>Vamos a dejar tu fábrica lista</h1>
     <p class="entradilla">Cada semana prepara de 20 a 30 anuncios por cliente, con sus textos, listos para subir a Meta. Son 4 pasos y 2 opcionales. Cada uno dice si ya está hecho.</p>
     <div class="pasos">
-      ${paso("ordenador", 1, "Tu ordenador", "Lo que necesita para hacer las piezas. Lo que falte, lo instala la fábrica.", ordenadorOk ? "ok" : "toca", pasoOrdenador())}
-      ${paso("claude", 2, "Claude", "Quién escribe los ángulos y los textos: la app de Claude o tu clave.", st(p.claude, ordenadorOk), pasoClaude())}
-      ${paso("cliente", 3, "Tu primer cliente", "Su negocio, sus precios, su marca y sus fotos.", st(p.cliente, p.claude), pasoCliente())}
-      ${paso("lote", 4, "El primer lote", "Escribe los textos, hace las piezas y las revisa. No publica nada.", st(p.lote, p.cliente), pasoLote())}
-      ${paso("meta", 5, "Meta Ads", "Para que los resultados de los anuncios se bajen solos.", c.meta.conectado ? "ok" : "opc", pasoMeta())}
-      ${paso("noche", 6, "Cada semana, sola", "Los lotes de todos tus clientes, de noche, sin que estés.", p.noche ? "ok" : "opc", pasoNoche())}
+      ${paso("ordenador", 1, "Tu ordenador", "Lo que necesita para hacer las piezas y los vídeos. Lo que falte, lo instala la fábrica.", ordenadorOk ? "ok" : "toca", pasoOrdenador(), ordenadorOk ? sig("claude", "Siguiente: Claude") : "")}
+      ${paso("claude", 2, "Claude", "Quién escribe los ángulos y los textos: la app de Claude o tu clave.", st(p.claude, ordenadorOk), pasoClaude(), p.claude ? sig("cliente", "Siguiente: tu primer cliente") : "")}
+      ${paso("cliente", 3, "Tu primer cliente", "Su negocio, sus precios, su marca y sus fotos.", st(p.cliente, p.claude), pasoCliente(), p.cliente ? sig("lote", "Siguiente: el primer lote") : "")}
+      ${paso("lote", 4, "El primer lote", "Escribe los textos, hace las piezas y las revisa. No publica nada.", st(p.lote, p.cliente), pasoLote(), p.lote ? sig("meta", "Siguiente: Meta Ads") : "")}
+      ${paso("meta", 5, "Meta Ads", "Para que los resultados de los anuncios se bajen solos.", c.meta.conectado ? "ok" : "opc", pasoMeta(), sig("noche", c.meta.conectado ? "Siguiente: cada semana, sola" : "Ahora no · Siguiente"))}
+      ${paso("noche", 6, "Cada semana, sola", "Los lotes de todos tus clientes, de noche, sin que estés.", p.noche ? "ok" : "opc", pasoNoche(), `<button class="btn" data-accion="terminar">${p.noche ? "Terminar" : "Ahora no · Terminar"} →</button>`)}
     </div>
+    ${finalPuesta()}
     <p class="pie">¿Lo dejas a medias? Cierra esta ventana. Para volver, doble clic en «Abrir fábrica» dentro de la carpeta: sigue donde lo dejaste.</p>`;
+}
+
+// Adónde lleva la puesta en marcha al acabar: la galería del último lote de tu primer cliente, o la de ejemplo.
+function laFabrica() {
+  for (const c of propios()) {
+    const l = c.lotes.find((x) => x.galeria);
+    if (l) return { url: l.galeria, nombre: c.nombre };
+  }
+  const ej = ejemplos().find((c) => c.carpeta === "mala-pinta") || ejemplos()[0];
+  return { url: "/ver/DEMO.html" + (ej ? "#" + ej.carpeta : ""), nombre: ej ? ej.nombre : "", ejemplo: true };
+}
+
+function finalPuesta() {
+  const p = E.pasos, o = E.ordenador;
+  const faltan = [[o.python.ok && o.navegador.ok, "ordenador", "1 · Tu ordenador"], [p.claude, "claude", "2 · Claude"],
+    [p.cliente, "cliente", "3 · Tu primer cliente"], [p.lote, "lote", "4 · El primer lote"]].filter((x) => !x[0]);
+  const f = laFabrica();
+  const abrir = `<a class="btn" href="${f.url}" target="_blank" rel="noopener">${f.ejemplo ? "Ver la fábrica con el ejemplo" : "Abrir la fábrica"} →</a>`;
+  if (!faltan.length) {
+    return `<section class="final listo" id="final"><div><p class="etiqueta">Todo listo</p><h2>Tu fábrica ya funciona</h2>
+      <p class="sec">Aquí ves los anuncios de ${esc(f.nombre)}, sus vídeos para Reels, los textos para Meta y la revisión. Cada lote nuevo, en Clientes.</p></div>
+      <div class="acciones">${abrir}<button class="btn claro" data-accion="ir-clientes">Ir a Clientes</button></div></section>`;
+  }
+  return `<section class="final" id="final"><div><p class="etiqueta">Casi</p><h2>${faltan.length === 1 ? "Te falta un paso" : "Te faltan " + faltan.length + " pasos"}</h2>
+    <p class="sec">${faltan.map((x) => esc(x[2])).join(" · ")}. Mientras, puedes ver cómo queda con el negocio de ejemplo.</p></div>
+    <div class="acciones"><button class="btn" data-accion="ir-paso" data-paso="${faltan[0][1]}">Ir al paso ${esc(faltan[0][2].split(" ")[0])}</button>${f.ejemplo ? abrir.replace('class="btn"', 'class="btn claro"') : ""}</div></section>`;
 }
 
 function fila(ok, titulo, detalle, boton, opcional) {
@@ -101,11 +144,20 @@ function pasoOrdenador() {
       ${fila(o.navegador.ok, "Navegador para hacer las piezas", o.navegador.ok ? `${esc(o.navegador.texto)}.` : "Este ordenador no tiene Chrome, Edge ni Brave. La fábrica instala su propio Chrome sin ventanas (unos 90 MB, solo dentro de esta carpeta).",
         o.navegador.ok ? "" : `<button class="btn" data-accion="instalar-navegador">Instalar</button>`)}
       ${fila(o.internet.ok, "Letras de cada marca", o.internet.ok ? "Se bajan solas de Google Fonts la primera vez." : "Sin conexión con Google Fonts: las piezas usarán una letra de respaldo hasta que haya internet.")}
+      ${filaVideos(o.videos || {}, mac)}
       ${fila(o.recortador.ok, "Recortador de fotos", o.recortador.ok ? "Instalado: quita el fondo de un producto, gratis y en este ordenador." :
         `Opcional, para los anuncios de producto recortado. Gratis y en este ordenador (la primera vez baja ~1 GB).${mac ? " También vale Vista Previa → «Eliminar fondo»." : ""}`,
         o.recortador.ok ? "" : `<button class="btn claro" data-accion="instalar-recortador">Instalar</button>`, true)}
     </div>
     <div data-tarea="ordenador"></div>`;
+}
+
+function filaVideos(v, mac) {
+  if (v.ok) return fila(true, "Vídeos para Reels (Remotion)", `Node.js ${esc(v.node)} y Remotion: listos para montar vídeos 9:16.`);
+  if (!v.node) return fila(false, "Vídeos para Reels (Remotion)", `Para los vídeos 9:16 hace falta Node.js (gratis). Instálalo desde <a href="https://nodejs.org/es/download" target="_blank" rel="noopener">nodejs.org</a>${mac ? " (el instalador para Mac)" : ""}, vuelve aquí y pulsa «Instalar». Los anuncios en imagen no lo necesitan.`,
+    `<button class="btn claro" data-accion="recargar">Ya lo tengo</button>`, true);
+  return fila(false, "Vídeos para Reels (Remotion)", `Node.js ${esc(v.node)}: listo. Falta Remotion, que pone el logo, las letras y el precio en los vídeos (unos 300 MB, solo dentro de esta carpeta).`,
+    `<button class="btn claro" data-accion="instalar-remotion">Instalar</button>`, true);
 }
 
 function pasoClaude() {
@@ -134,57 +186,95 @@ function pasoClaude() {
 
 function ejemplos() { return E.clientes.filter((c) => c.ejemplo); }
 
-function probarEjemplo() {
-  const ej = ejemplos();
-  if (!ej.length) return "";
-  ej.sort((a, b) => (b.carpeta === "mala-pinta") - (a.carpeta === "mala-pinta"));   // el del vídeo, primero
-  const nombres = ej.slice(0, 3).map((c) => esc(c.nombre)).join(", ") + (ej.length > 3 ? "…" : "");
-  return `<div class="probar"><div><b>¿Lo pruebas antes con un ejemplo?</b><span class="sec">Trae negocios de ejemplo con sus anuncios ya hechos (${nombres}). Puedes dar de alta el tuyo después.</span></div>
-    <button type="button" class="btn claro" data-accion="probar-ejemplo">Probar con un ejemplo</button></div>`;
-}
-
 function pasoCliente() {
   const ps = propios();
+  const ej = ejemplos().sort((a, b) => (b.carpeta === "mala-pinta") - (a.carpeta === "mala-pinta"));   // el del vídeo, primero
   const lista = ps.length ? `<div class="filas">${ps.map((c) => fila(c.listo, esc(c.nombre), c.listo ? `${c.fotos.length} fotos · ${c.lotes.length} lotes` : esc(c.errores.join(" · ")))).join("")}</div>
-      <p class="sec">Puedes dar de alta todos los que quieras: cada uno va en su carpeta y no se mezclan.</p>` : `<p class="sec">Da de alta el negocio de tu cliente: son unos minutos.</p>`;
-  return `${lista}${probarEjemplo()}${formCliente()}<div data-tarea="cliente"></div>`;
+      <p class="leyenda" style="margin:18px 0 10px">Dar de alta otro cliente</p>` : `<p class="sec">¿Cómo quieres empezar? Puedes dar de alta todos los clientes que quieras: cada uno va en su carpeta y no se mezclan.</p>`;
+  const tarjeta = (modo, icono, titulo, texto, accion = "alta-modo") =>
+    `<button class="opcion" data-accion="${accion}" data-modo="${modo}" aria-pressed="${modoAlta === modo}"><span class="icono">${icono}</span><span><b>${titulo}</b><span>${texto}</span></span></button>`;
+  const tarjetas = `<div class="opciones tres">
+      ${tarjeta("marca", ICO.doc, "Ya tiene su marca hecha", "Sube su presentación, su manual o kit de marca, su carta, el logo y fotos (PDF, Word, PowerPoint, SVG, PNG o JPG). Se rellena la ficha sola y tú la revisas.")}
+      ${tarjeta("mano", ICO.lapiz, "Rellenarlo a mano", "Nombre, tipo de negocio, a qué se dedica, precios, colores, letras y fotos, campo a campo.")}
+      ${ej.length ? tarjeta("ejemplo", ICO.ver, "Probar con un ejemplo", `Mira un negocio de ejemplo con sus anuncios y vídeos ya hechos (${esc(ej[0].nombre)}). El tuyo, después.`, "probar-ejemplo") : ""}
+    </div>`;
+  let abajo = "";
+  if (modoAlta === "marca") abajo = zonaMarca();
+  if (modoAlta === "mano") abajo = avisoBorrador() + formCliente();
+  return `${lista}${tarjetas}${abajo}<div data-tarea="cliente"></div>`;
 }
 
-function formCliente() {
+function zonaMarca() {
+  const clave = E.conexiones.claude.modo === "clave";
+  const kb = (n) => (n > 1048576 ? `${(n / 1048576).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+  const lista = archivosMarca.length ? `<ul class="archivos">${archivosMarca.map((a, i) => `<li><span>${esc(a.nombre)}</span><small>${kb(a.tam)}</small><button type="button" data-accion="marca-quitar" data-i="${i}" aria-label="Quitar ${esc(a.nombre)}">×</button></li>`).join("")}</ul>` : "";
+  let boton;
+  if (clave) {
+    boton = `<div class="acciones"><button class="btn" data-accion="marca-leer" ${archivosMarca.length ? "" : "disabled"}>Leer y rellenar la ficha</button>
+      <span class="sec peque">Claude lo lee en menos de un minuto (unos céntimos con tu clave). No inventa nada: lo que no venga, te lo pregunta la ficha.</span></div>`;
+  } else if (entradaGuardada) {
+    const frase = `Da de alta el cliente con lo que hay en ${entradaGuardada}`;
+    boton = `<div class="aviso ok">Guardado en ${esc(entradaGuardada)}. Abre la app de Claude, entra en <b>Code</b> con la carpeta de la fábrica y pega:</div>
+      <div class="frase"><code>${esc(frase)}</code><button class="btn claro" data-accion="copiar" data-texto="${esc(frase)}">Copiar</button></div>
+      <p class="sec peque">Claude lee sus archivos, te enseña la ficha para que la revises y lo da de alta. Después vuelve aquí: el cliente aparece solo.</p>`;
+  } else {
+    boton = `<div class="acciones"><button class="btn" data-accion="marca-entrada" ${archivosMarca.length ? "" : "disabled"}>Guardar para Claude</button>
+      <span class="sec peque">Con la app de Claude: se guardan en esta carpeta y se los pides a Claude con una frase. Con tu clave (paso 2), se rellena aquí mismo.</span></div>`;
+  }
+  return `<div class="zona-marca">
+    <label class="soltar" id="soltar-marca">Arrastra aquí sus archivos o haz clic para elegirlos<br><small class="sec">PDF, Word (.docx), PowerPoint (.pptx), texto, SVG, PNG, JPG o WebP · hasta 30 MB cada uno</small>
+      <input type="file" multiple hidden data-accion="marca-archivos" accept=".pdf,.docx,.pptx,.txt,.md,.svg,.png,.jpg,.jpeg,.webp,application/pdf,image/svg+xml,image/png,image/jpeg,image/webp"></label>
+    ${lista}${boton}<div data-tarea="leer"></div></div>`;
+}
+
+function avisoBorrador() {
+  if (!borrador) return "";
+  const falta = borrador.faltan && borrador.faltan.length ? ` Falta: ${borrador.faltan.map(esc).join(", ")}.` : "";
+  const fotos = fotosNuevas.length ? ` ${fotosNuevas.length} fotos${logoNuevo ? " y el logo" : ""} ya van abajo.` : logoNuevo ? " El logo ya va abajo." : "";
+  return `<div class="aviso toca"><b>He rellenado la ficha con lo que viene en sus archivos.</b> Revísala antes de darla de alta: los colores y la letra pueden ser aproximados.${falta}${fotos}${borrador.notas ? `<br><small>${esc(borrador.notas)}</small>` : ""}${(borrador.avisos || []).length ? `<br><small>${borrador.avisos.map(esc).join(" · ")}</small>` : ""}</div>`;
+}
+
+function formCliente(v = borrador || {}) {
   const L = E.letras;
-  const perfiles = E.perfiles.map((p) => `<option value="${p}" ${p === "generico" ? "selected" : ""}>${{ "academia": "Academia o formación", "estudio-deporte": "Estudio de deporte o bienestar", "generico": "Otro tipo de negocio", "restaurante-cafeteria": "Restaurante, bar o cafetería", "servicios-locales": "Servicios locales (taller, peluquería, gestoría…)", "tienda-online": "Tienda" }[p] || p}</option>`).join("");
+  const perfiles = E.perfiles.map((p) => `<option value="${p}" ${p === (v.perfil || "generico") ? "selected" : ""}>${{ "academia": "Academia o formación", "estudio-deporte": "Estudio de deporte o bienestar", "generico": "Otro tipo de negocio", "restaurante-cafeteria": "Restaurante, bar o cafetería", "servicios-locales": "Servicios locales (taller, peluquería, gestoría…)", "tienda-online": "Tienda" }[p] || p}</option>`).join("");
+  const col = v.colores || {};
+  const letra = v.letras || "schibsted", car = v.caracter || "cercano";
   return `<form id="form-cliente" autocomplete="off">
     <fieldset><legend>El negocio</legend>
       <div class="campos">
-        <div class="campo"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" type="text" placeholder="Hamburguesería Mala Pinta" required></div>
+        <div class="campo"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" type="text" value="${esc(v.nombre)}" placeholder="Hamburguesería Mala Pinta" required></div>
         <div class="campo"><label for="c-perfil">Tipo de negocio</label><select id="c-perfil" name="perfil">${perfiles}</select></div>
-        <div class="campo ancho"><label for="c-que">A qué se dedica, en una frase</label><input id="c-que" name="que_hace" type="text" placeholder="Hamburguesas smash a la plancha, para comer allí o pedir para llevar." required></div>
-        <div class="campo"><label for="c-donde">Dónde</label><input id="c-donde" name="donde" type="text" placeholder="Calle, barrio y ciudad"></div>
-        <div class="campo"><label for="c-contacto">Contacto</label><input id="c-contacto" name="contacto" type="text" placeholder="WhatsApp, teléfono o correo"></div>
-        <div class="campo"><label for="c-insta">Instagram</label><input id="c-insta" name="instagram" type="text" placeholder="@usuario"></div>
-        <div class="campo"><label for="c-enlace">Enlace de los anuncios</label><input id="c-enlace" name="enlace" type="url" placeholder="https://… (web, reservas o WhatsApp)"></div>
-        <div class="campo ancho"><label for="c-quien">A quién le habla y qué le frena</label><input id="c-quien" name="a_quien" type="text" placeholder="Gente de 20 a 40 años del barrio. Les frena: «seguro que es caro», «habrá cola»."></div>
+        <div class="campo ancho"><label for="c-que">A qué se dedica, en una frase</label><input id="c-que" name="que_hace" type="text" value="${esc(v.que_hace)}" placeholder="Hamburguesas smash a la plancha, para comer allí o pedir para llevar." required></div>
+        <div class="campo"><label for="c-donde">Dónde</label><input id="c-donde" name="donde" type="text" value="${esc(v.donde)}" placeholder="Calle, barrio y ciudad"></div>
+        <div class="campo"><label for="c-contacto">Contacto</label><input id="c-contacto" name="contacto" type="text" value="${esc(v.contacto)}" placeholder="WhatsApp, teléfono o correo"></div>
+        <div class="campo"><label for="c-insta">Instagram</label><input id="c-insta" name="instagram" type="text" value="${esc(v.instagram)}" placeholder="@usuario"></div>
+        <div class="campo"><label for="c-enlace">Enlace de los anuncios</label><input id="c-enlace" name="enlace" type="url" value="${esc(v.enlace)}" placeholder="https://… (web, reservas o WhatsApp)"></div>
+        <div class="campo ancho"><label for="c-quien">A quién le habla y qué le frena</label><input id="c-quien" name="a_quien" type="text" value="${esc(v.a_quien)}" placeholder="Gente de 20 a 40 años del barrio. Les frena: «seguro que es caro», «habrá cola»."></div>
       </div>
     </fieldset>
     <fieldset class="bloque"><legend>Precios</legend>
       <p class="sec peque">Los anuncios solo pueden decir estos precios: la revisión no deja pasar ninguno que no esté aquí.</p>
-      <div class="precios" id="precios">${filaPrecio()}${filaPrecio()}</div>
+      <div class="precios" id="precios">${(v.precios && v.precios.length ? v.precios : [{}, {}]).map((x) => filaPrecio(x.que, x.precio, x.condiciones)).join("")}</div>
       <button type="button" class="enlace" data-accion="precio-mas">Añadir otro precio</button>
-      <div class="campo ancho" style="margin-top:16px"><label for="c-oferta">La oferta de este lote</label><textarea id="c-oferta" name="oferta" placeholder="Qué se anuncia esta vez, con precio y condiciones. Ej.: Menú doble smash 14,90 €, de lunes a jueves."></textarea><small>Si lleva un precio, ponlo también arriba.</small></div>
-      <div class="campo ancho" style="margin-top:12px"><label for="c-datos">Lo que se puede decir tal cual</label><textarea id="c-datos" name="datos" placeholder="Un dato real por línea: años abiertos, horario, nota en Google, reseñas…"></textarea></div>
+      <div class="campo ancho" style="margin-top:16px"><label for="c-oferta">La oferta de este lote</label><textarea id="c-oferta" name="oferta" placeholder="Qué se anuncia esta vez, con precio y condiciones. Ej.: Menú doble smash 14,90 €, de lunes a jueves.">${esc(v.oferta)}</textarea><small>Si lleva un precio, ponlo también arriba.</small></div>
+      <div class="campo ancho" style="margin-top:12px"><label for="c-datos">Lo que se puede decir tal cual</label><textarea id="c-datos" name="datos" placeholder="Un dato real por línea: años abiertos, horario, nota en Google, reseñas…">${esc(v.datos)}</textarea></div>
     </fieldset>
     <fieldset class="bloque"><legend>Su marca</legend>
       <div class="colores">
-        ${color("fondo", "Fondo", "#F7EFE2")}${color("texto", "Texto", "#17130F")}${color("primario", "Botón", "#FFB21A")}${color("acento", "Acento", "#E8402A")}
+        ${color("fondo", "Fondo", col.fondo || "#F7EFE2")}${color("texto", "Texto", col.texto || "#17130F")}${color("primario", "Botón", col.primario || "#FFB21A")}${color("acento", "Acento", col.acento || "#E8402A")}
       </div>
       <div class="muestra" id="muestra"><b>Así se verán sus anuncios</b><span>Un texto de ejemplo con sus colores.</span><span class="btn-m">Pide ahora</span></div>
       <p class="leyenda" style="margin:18px 0 8px">Letras</p>
-      <div class="elegir">${Object.entries(L).map(([k, v], i) => `<label><input type="radio" name="letras" value="${k}" ${i === 2 ? "checked" : ""}><b>${esc(v.titulares)}</b><small>${esc(v.para)}</small></label>`).join("")}</div>
+      <div class="elegir">${Object.entries(L).map(([k, x]) => `<label><input type="radio" name="letras" value="${k}" ${k === letra ? "checked" : ""}><b>${esc(x.titulares)}</b><small>${esc(x.para)}</small></label>`).join("")}
+        <label><input type="radio" name="letras" value="otra" ${letra === "otra" ? "checked" : ""}><b>Otra</b><small>La de su manual (de Google Fonts).</small></label></div>
+      <div class="campos" id="otra-letra" ${letra === "otra" ? "" : "hidden"} style="margin-top:10px">
+        <div class="campo"><label for="c-lt">Letra de los titulares</label><input id="c-lt" name="letra_titulares" type="text" value="${esc(v.letra_titulares)}" placeholder="Bungee"></div>
+        <div class="campo"><label for="c-lx">Letra del texto</label><input id="c-lx" name="letra_texto" type="text" value="${esc(v.letra_texto)}" placeholder="Archivo"></div></div>
       <p class="leyenda" style="margin:18px 0 8px">Carácter de las piezas</p>
       <div class="elegir">
-        <label><input type="radio" name="caracter" value="contundente"><b>Contundente</b><small>Mayúsculas, botón en bloque, bandas.</small></label>
-        <label><input type="radio" name="caracter" value="cercano" checked><b>Cercano</b><small>Minúsculas, botón redondeado, limpio.</small></label>
-        <label><input type="radio" name="caracter" value="sobrio"><b>Sobrio</b><small>Ordenado, retícula, botón en bloque.</small></label>
+        <label><input type="radio" name="caracter" value="contundente" ${car === "contundente" ? "checked" : ""}><b>Contundente</b><small>Mayúsculas, botón en bloque, bandas.</small></label>
+        <label><input type="radio" name="caracter" value="cercano" ${car === "cercano" ? "checked" : ""}><b>Cercano</b><small>Minúsculas, botón redondeado, limpio.</small></label>
+        <label><input type="radio" name="caracter" value="sobrio" ${car === "sobrio" ? "checked" : ""}><b>Sobrio</b><small>Ordenado, retícula, botón en bloque.</small></label>
       </div>
       <p class="leyenda" style="margin:18px 0 8px">Logo</p>
       <label class="soltar" id="soltar-logo">${logoNuevo ? `Logo: ${esc(logoNuevo.nombre)} · <span class="enlace">cambiar</span>` : "Sube su logo en SVG (mejor) o PNG con fondo transparente. Sin logo, se usa su nombre con su letra."}<input type="file" accept=".svg,image/svg+xml,image/png" hidden data-accion="logo"></label>
@@ -196,10 +286,10 @@ function formCliente() {
     </fieldset>
     <fieldset class="bloque"><legend>Cómo suena</legend>
       <div class="campos">
-        <div class="campo"><label for="c-trato">Trato</label><select id="c-trato" name="trato"><option value="tu">De tú</option><option value="usted">De usted</option></select></div>
+        <div class="campo"><label for="c-trato">Trato</label><select id="c-trato" name="trato"><option value="tu">De tú</option><option value="usted" ${v.trato === "usted" ? "selected" : ""}>De usted</option></select></div>
         <div class="campo"></div>
-        <div class="campo"><label for="c-si">Palabras que sí usa</label><input id="c-si" name="palabras_si" type="text" placeholder="smash, plancha, barrio (separadas por comas)"></div>
-        <div class="campo"><label for="c-no">Palabras que nunca usa</label><input id="c-no" name="palabras_no" type="text" placeholder="gourmet, premium, experiencia"></div>
+        <div class="campo"><label for="c-si">Palabras que sí usa</label><input id="c-si" name="palabras_si" type="text" value="${esc(v.palabras_si)}" placeholder="smash, plancha, barrio (separadas por comas)"></div>
+        <div class="campo"><label for="c-no">Palabras que nunca usa</label><input id="c-no" name="palabras_no" type="text" value="${esc(v.palabras_no)}" placeholder="gourmet, premium, experiencia"></div>
       </div>
     </fieldset>
     <div class="acciones"><button class="btn" type="submit">Dar de alta el cliente</button></div>
@@ -243,7 +333,7 @@ function pasoLote() {
 function lotesDe(c) {
   if (!c.lotes.length) return "";
   return `<div class="lotes">${c.lotes.map((l) => `<div class="lote"><span class="f">${esc(l.fecha)}</span><span class="d">${l.png ? `${l.png} piezas` : "Sin generar"}${l.errores ? ` · <span class="pastilla error">${l.errores} errores</span>` : l.png ? ` · <span class="pastilla ok">revisado</span>` : ""}${l.avisos ? ` <span class="sec peque">${l.avisos} avisos</span>` : ""}${l.coste != null ? ` <span class="sec peque">· Claude: ${String(l.coste.toFixed(2)).replace(".", ",")} €</span>` : ""}</span>
-    ${l.galeria ? `<a class="btn claro" href="${l.galeria}" target="_blank" rel="noopener">Abrir la galería</a>` : c.ejemplo ? `<a class="btn claro" href="/ver/DEMO.html" target="_blank" rel="noopener">Ver sus anuncios en la demo</a>` : ""}${l.videos ? `<a class="btn claro" href="${l.videos}" target="_blank" rel="noopener">Ver los vídeos</a>` : ""}<button class="enlace sec" data-accion="abrir-carpeta" data-cliente="${c.carpeta}" data-lote="${esc(l.fecha)}">Carpeta</button></div>`).join("")}</div>`;
+    ${l.galeria ? `<a class="btn claro" href="${l.galeria}" target="_blank" rel="noopener">Abrir la galería</a>` : c.ejemplo ? `<a class="btn claro" href="/ver/DEMO.html#${c.carpeta}" target="_blank" rel="noopener">Ver sus anuncios en la demo</a>` : ""}${l.videos ? `<a class="btn claro" href="${l.videos}" target="_blank" rel="noopener">Ver los vídeos</a>` : ""}<button class="enlace sec" data-accion="abrir-carpeta" data-cliente="${c.carpeta}" data-lote="${esc(l.fecha)}">Carpeta</button></div>`).join("")}</div>`;
 }
 
 function pasoMeta() {
@@ -360,6 +450,34 @@ function leerArchivo(f) {
   return new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => mal(new Error("No se ha podido leer " + f.name)); r.readAsDataURL(f); });
 }
 
+async function anadirMarca(lista) {
+  for (const f of lista) {
+    if (f.size > 30 * 1024 * 1024) { aviso("leer", `${f.name} pasa de 30 MB: expórtalo más pequeño.`); continue; }
+    if (archivosMarca.some((a) => a.nombre === f.name && a.tam === f.size)) continue;
+    archivosMarca.push({ nombre: f.name, datos: await leerArchivo(f), tam: f.size });
+  }
+  const total = archivosMarca.reduce((n, a) => n + a.tam, 0);
+  if (total > 40 * 1024 * 1024) aviso("leer", "Entre todos pasan de 40 MB: quita alguno o expórtalos más ligeros.", "toca");
+  entradaGuardada = null;
+  pintar();
+}
+
+// La ficha que ha sacado Claude → el formulario a mano, relleno, con su logo y sus fotos.
+function aplicarFicha(f) {
+  borrador = f;
+  logoNuevo = null; fotosNuevas = [];
+  for (const img of f.imagenes || []) {
+    const subida = archivosMarca.find((a) => a.nombre === img.nombre);
+    const datos = img.datos || (img.origen === "subida" && subida ? subida.datos : null);
+    if (!datos) continue;
+    if (img.uso === "logo" && !logoNuevo) logoNuevo = { nombre: img.nombre, datos };
+    if (img.uso === "foto" && /^data:image\/(jpeg|png|webp)/.test(datos)) fotosNuevas.push({ nombre: img.nombre, datos, alt: img.alt || "", url: datos });
+  }
+  modoAlta = "mano";
+  pintar();
+  irA("#form-cliente");
+}
+
 async function anadirFotos(lista) {
   for (const f of lista) {
     if (!/^image\/(jpeg|png|webp)$/.test(f.type)) continue;
@@ -407,6 +525,8 @@ app.addEventListener("input", (e) => {
 app.addEventListener("change", async (e) => {
   const t = e.target;
   if (t.name === "caracter") muestra();
+  if (t.name === "letras") { const o = document.getElementById("otra-letra"); if (o) o.hidden = t.value !== "otra"; }
+  if (t.dataset.accion === "marca-archivos") { await anadirMarca(t.files); t.value = ""; }
   if (t.dataset.accion === "fotos") { await anadirFotos(t.files); t.value = ""; }
   if (t.dataset.accion === "logo" && t.files[0]) {
     logoNuevo = { nombre: t.files[0].name, datos: await leerArchivo(t.files[0]) };
@@ -421,11 +541,11 @@ app.addEventListener("change", async (e) => {
 });
 
 ["dragover", "dragleave", "drop"].forEach((ev) => app.addEventListener(ev, async (e) => {
-  const z = e.target.closest && e.target.closest("#soltar-fotos");
+  const z = e.target.closest && e.target.closest("#soltar-fotos, #soltar-marca");
   if (!z) return;
   e.preventDefault();
   z.classList.toggle("encima", ev === "dragover");
-  if (ev === "drop") await anadirFotos(e.dataTransfer.files);
+  if (ev === "drop") await (z.id === "soltar-marca" ? anadirMarca(e.dataTransfer.files) : anadirFotos(e.dataTransfer.files));
 }));
 
 app.addEventListener("submit", async (e) => {
@@ -436,7 +556,7 @@ app.addEventListener("submit", async (e) => {
   const datos = {
     nombre: g("nombre"), perfil: g("perfil"), que_hace: g("que_hace"), donde: g("donde"), contacto: g("contacto"), instagram: g("instagram"),
     enlace: g("enlace"), a_quien: g("a_quien"), oferta: g("oferta"), datos: g("datos"), trato: g("trato"), palabras_si: g("palabras_si"), palabras_no: g("palabras_no"),
-    letras: (f.querySelector('[name="letras"]:checked') || {}).value, caracter: (f.querySelector('[name="caracter"]:checked') || {}).value,
+    letras: (f.querySelector('[name="letras"]:checked') || {}).value, letra_titulares: g("letra_titulares"), letra_texto: g("letra_texto"), caracter: (f.querySelector('[name="caracter"]:checked') || {}).value,
     colores: { fondo: g("col-fondo"), texto: g("col-texto"), primario: g("col-primario"), acento: g("col-acento") },
     precios: [...f.querySelectorAll(".precio")].map((p) => { const i = p.querySelectorAll("input"); return { que: i[0].value, precio: i[1].value, condiciones: i[2].value }; }).filter((p) => p.que || p.precio),
     fotos: fotosNuevas.map((x) => ({ nombre: x.nombre, datos: x.datos, alt: x.alt })), logo: logoNuevo,
@@ -446,7 +566,7 @@ app.addEventListener("submit", async (e) => {
   const boton = f.querySelector('button[type="submit"]');
   boton.disabled = true;
   await seguir("cliente", api("/api/cliente", datos), async (t) => {
-    fotosNuevas = []; logoNuevo = null;
+    fotosNuevas = []; logoNuevo = null; borrador = null; archivosMarca = []; modoAlta = null;
     const carpeta = t.resultado && t.resultado.carpeta;
     await cargar();
     if (carpeta) { clienteLote = carpeta; abierto = "lote"; pintar(); }
@@ -461,6 +581,23 @@ app.addEventListener("click", async (e) => {
   try {
     if (a === "instalar-navegador") return seguir("ordenador", api("/api/ordenador/navegador", {}));
     if (a === "instalar-recortador") return seguir("ordenador", api("/api/ordenador/recortador", {}));
+    if (a === "instalar-remotion") { b.disabled = true; return seguir("ordenador", api("/api/ordenador/remotion", {})); }
+    if (a === "recargar") { b.disabled = true; return cargar(); }
+    if (a === "alta-modo") { modoAlta = modoAlta === b.dataset.modo ? null : b.dataset.modo; pintar(); if (modoAlta) irA(modoAlta === "mano" ? "#form-cliente" : ".zona-marca"); return; }
+    if (a === "marca-quitar") { archivosMarca.splice(+b.dataset.i, 1); entradaGuardada = null; pintar(); return; }
+    if (a === "marca-leer") {
+      b.disabled = true; b.textContent = "Leyendo…";
+      return seguir("leer", api("/api/cliente/leer", { archivos: archivosMarca.map((x) => ({ nombre: x.nombre, datos: x.datos })) }), async (t) => aplicarFicha(t.resultado || {}));
+    }
+    if (a === "marca-entrada") {
+      b.disabled = true;
+      try { entradaGuardada = (await api("/api/cliente/entrada", { archivos: archivosMarca.map((x) => ({ nombre: x.nombre, datos: x.datos })) })).carpeta; pintar(); }
+      catch (err) { b.disabled = false; aviso("leer", err.message); }
+      return;
+    }
+    if (a === "ir-paso") { vista = "puesta"; abierto = b.dataset.paso; pintar(); irA(`details[data-paso="${abierto}"]`, true); return; }
+    if (a === "terminar") { abierto = null; pintar(); irA("#final"); const fin = document.getElementById("final"); if (fin) fin.classList.add("resalta"); return; }
+    if (a === "ir-clientes") { vista = "clientes"; pintar(); window.scrollTo(0, 0); return; }
     if (a === "claude-modo") { modoClaude = b.dataset.modo; pintar(); return; }
     if (a === "claude-app") { await api("/api/claude", { modo: "app" }); modoClaude = null; abierto = "cliente"; return cargar(); }
     if (a === "claude-quitar") { await api("/api/claude", { modo: "quitar" }); modoClaude = "clave"; return cargar(); }
@@ -497,7 +634,10 @@ app.addEventListener("click", async (e) => {
     }
     if (a === "abrir-carpeta") { await api("/api/abrir", { cliente: b.dataset.cliente, lote: b.dataset.lote }); return; }
     if (a === "copiar") { await navigator.clipboard.writeText(b.dataset.texto); b.textContent = "Copiado"; setTimeout(() => { b.textContent = "Copiar"; }, 1600); return; }
-    if (a === "rutina") { await api("/api/rutina", { rutina: document.getElementById("rutina").value }); return cargar(); }
+    if (a === "rutina") {
+      await api("/api/rutina", { rutina: document.getElementById("rutina").value });
+      abierto = null; await cargar(); irA("#final"); const fin = document.getElementById("final"); if (fin) fin.classList.add("resalta"); return;
+    }
     if (a === "ir-alta") { vista = "puesta"; abierto = "cliente"; pintar(); return; }
     if (a === "probar-ejemplo") {
       const ej = ejemplos();
@@ -513,4 +653,4 @@ app.addEventListener("click", async (e) => {
   }
 });
 
-cargar().then(muestra).catch((e) => { app.innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; });
+cargar().catch((e) => { app.innerHTML = `<div class="aviso error">${esc(e.message)}</div>`; });

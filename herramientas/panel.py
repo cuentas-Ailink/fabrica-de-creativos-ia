@@ -22,6 +22,7 @@ import base64, glob, http.server, json, mimetypes, os, platform, re, shutil, soc
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import conexiones
 import kit as kitmod
+import leer_marca
 import meta as metamod
 import navegador
 import nuevo_cliente
@@ -122,6 +123,43 @@ def hay_internet():
     return ok
 
 
+def node_version():
+    """(mayor, texto) de Node.js, o (0, "") si no está."""
+    if not shutil.which("node"):
+        return 0, ""
+    try:
+        r = subprocess.run(["node", "-v"], capture_output=True, text=True, timeout=10)
+        t = r.stdout.strip()
+        return int(t.lstrip("v").split(".")[0]), t
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return 0, ""
+
+
+def hay_remotion():
+    return os.path.isfile(os.path.join(RAIZ, "video", "node_modules", "remotion", "package.json"))
+
+
+def instalar_remotion(decir):
+    """npm ci en video/ y el navegador de Remotion: lo que hace falta para montar los vídeos 9:16."""
+    mayor, _ = node_version()
+    if mayor < 18 or not shutil.which("npm"):
+        raise RuntimeError("Primero instala Node.js (18 o superior) desde nodejs.org/es/download y vuelve a pulsar «Instalar».")
+    carpeta = os.path.join(RAIZ, "video")
+    orden = ["npm", "ci", "--no-audit", "--no-fund"] if os.path.exists(os.path.join(carpeta, "package-lock.json")) else ["npm", "install", "--no-audit", "--no-fund"]
+    for paso, que in ((orden, "Instalando Remotion (unos minutos, solo la primera vez)…"),
+                      (["npx", "--no-install", "remotion", "browser", "ensure"], "Bajando el navegador con el que Remotion monta los vídeos…")):
+        decir(que)
+        p = subprocess.Popen(paso, cwd=carpeta, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        for linea in p.stdout:
+            linea = re.sub(r"\x1b\[[0-9;]*m", "", linea.rstrip())
+            if linea:
+                decir(linea[:300])
+        if p.wait():
+            raise RuntimeError("No se ha podido instalar. Lo de arriba dice por qué; con internet, vuelve a probar.")
+    decir("Listo: ya se pueden montar vídeos 9:16.")
+    return {"ok": True}
+
+
 def hay_recortador():
     r = subprocess.run([PY, "-c", "import rembg"], capture_output=True)
     return r.returncode == 0
@@ -145,6 +183,7 @@ def ordenador():
         "navegador": nav,
         "internet": {"ok": hay_internet(), "texto": "Conexión con Google Fonts (las letras de cada marca)"},
         "recortador": {"ok": hay_recortador(), "texto": "Recortador de fotos (opcional)"},
+        "videos": {"ok": node_version()[0] >= 18 and hay_remotion(), "node": node_version()[1], "remotion": hay_remotion()},
         "sistema": platform.system(),
     }
 
@@ -508,8 +547,20 @@ class Panel(http.server.BaseHTTPRequestHandler):
         tipo = mimetypes.guess_type(ruta)[0] or "application/octet-stream"
         if tipo.startswith("text/") or tipo in ("application/javascript", "application/json", "image/svg+xml"):
             tipo += "; charset=utf-8"
+        tam = os.path.getsize(ruta)
+        rango = re.fullmatch(r"bytes=(\d*)-(\d*)", (self.headers.get("Range") or "").strip())
+        if rango and tipo.startswith(("video/", "audio/")):
+            # Safari solo reproduce un vídeo si el servidor le da los trozos que pide (Range).
+            a, b = rango.groups()
+            ini = int(a) if a else max(0, tam - int(b or 0))
+            fin = min(int(b), tam - 1) if a and b else tam - 1
+            if ini > fin or ini >= tam:
+                return self._enviar(416, b"", tipo, {"Content-Range": f"bytes */{tam}"})
+            with open(ruta, "rb") as f:
+                f.seek(ini)
+                return self._enviar(206, f.read(fin - ini + 1), tipo, {"Content-Range": f"bytes {ini}-{fin}/{tam}", "Accept-Ranges": "bytes"})
         with open(ruta, "rb") as f:
-            self._enviar(200, f.read(), tipo)
+            self._enviar(200, f.read(), tipo, {"Accept-Ranges": "bytes"} if tipo.startswith(("video/", "audio/")) else None)
 
     def do_GET(self):
         if not self._host_ok():
@@ -590,6 +641,8 @@ class Panel(http.server.BaseHTTPRequestHandler):
             return {"tarea": tarea("Bajar resultados de Meta", lambda decir: programa(["herramientas/meta.py", c], decir))}
         if ruta == "/api/ordenador/navegador":
             return {"tarea": tarea("Instalar el navegador", lambda decir: {"ruta": navegador.instalar(decir)})}
+        if ruta == "/api/ordenador/remotion":
+            return {"tarea": tarea("Instalar Remotion", instalar_remotion)}
         if ruta == "/api/ordenador/recortador":
             def instalar_recortador(decir):
                 decir("Instalando el recortador libre (rembg). Tarda unos minutos…")
@@ -597,6 +650,17 @@ class Panel(http.server.BaseHTTPRequestHandler):
             return {"tarea": tarea("Instalar el recortador", instalar_recortador)}
         if ruta == "/api/cliente":
             return {"tarea": tarea("Dar de alta el cliente", lambda decir: crear_cliente(d, decir))}
+        if ruta == "/api/cliente/leer":
+            # «Ya tengo su marca»: Claude lee su presentación, su manual o su carta y devuelve la ficha para revisarla.
+            archivos = d.get("archivos") or []
+            if not conexiones.clave_claude():
+                raise ValueError("Para leer los archivos desde aquí hace falta la clave de Claude. Sin clave: «Guardar para Claude».")
+            for a in archivos:
+                leer_marca.tipo_de(str(a.get("nombre") or ""))
+            return {"tarea": tarea("Leer lo que ya tiene", lambda decir: leer_marca.leer(archivos, PERFILES, LETRAS, decir))}
+        if ruta == "/api/cliente/entrada":
+            # Sin clave: los archivos van a entrada/ y se le pide a Claude en su app que dé de alta el cliente con ellos.
+            return {"carpeta": leer_marca.guardar_entrada(d.get("archivos") or [], decir=lambda t: None)}
         if ruta == "/api/cliente/oferta":
             return cambiar_oferta(cliente_por_nombre(d.get("cliente")), str(d.get("oferta") or ""))
         if ruta == "/api/cliente/fotos":

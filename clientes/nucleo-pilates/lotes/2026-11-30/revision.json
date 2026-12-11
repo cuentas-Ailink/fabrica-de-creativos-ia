@@ -1,6 +1,6 @@
 {
  "lote": "2026-11-30",
- "revisado": "2026-12-11T08:47:47",
+ "revisado": "2026-12-11T09:08:00",
  "totales": {
   "comprobaciones": 1191,
   "errores": 0,
@@ -47,6 +47,16 @@
    },
    {
     "nivel": "aviso",
+    "campo": "jerarquia",
+    "mensaje": "En historia, la letra más grande es solo 1.62 veces la siguiente: sin un protagonista claro (mejor 2 veces o más)."
+   },
+   {
+    "nivel": "aviso",
+    "campo": "jerarquia",
+    "mensaje": "En historia, el protagonista sale a 136 px: sin foto, el texto es la imagen y tiene que verse desde lejos (acórtalo)."
+   },
+   {
+    "nivel": "aviso",
     "campo": "texto",
     "mensaje": "En cuadrado, 42 palabras que ocupan el 22 % de la imagen (como mucho 20 palabras o el 20 %): pasa lo demás al texto del anuncio."
    },
@@ -59,16 +69,6 @@
     "nivel": "aviso",
     "campo": "jerarquia",
     "mensaje": "En cuadrado, el protagonista sale a 96 px: sin foto, el texto es la imagen y tiene que verse desde lejos (acórtalo)."
-   },
-   {
-    "nivel": "aviso",
-    "campo": "jerarquia",
-    "mensaje": "En historia, la letra más grande es solo 1.62 veces la siguiente: sin un protagonista claro (mejor 2 veces o más)."
-   },
-   {
-    "nivel": "aviso",
-    "campo": "jerarquia",
-    "mensaje": "En historia, el protagonista sale a 136 px: sin foto, el texto es la imagen y tiene que verse desde lejos (acórtalo)."
    }
   ],
   "C10": [],

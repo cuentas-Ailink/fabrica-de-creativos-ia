@@ -324,6 +324,7 @@
     document.querySelectorAll('.vista').forEach(function (s) { s.classList.toggle('activa', s.id === 'v-' + v); });
     if (v === 'creativos') colocar();
     if (v === 'movil') { iniciarMovil(); escalarTelefonos(); }
+    if (v !== 'videos') document.querySelectorAll('#videos-g video').forEach(function (x) { x.pause(); });
     window.scrollTo(0, 0);
   }
   $('#pestanas').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) cambiarVista(b.dataset.vista); });
@@ -633,6 +634,25 @@
     } else $('#res-variaciones').innerHTML = '<p class="mut">Aún no hay variaciones: python3 herramientas/variar.py clientes/&lt;cliente&gt;</p>';
     $('#res-aviso').textContent = R.aviso;
     $('#res-anuncios').addEventListener('click', function (e) { var b = e.target.closest('[data-ver]'); if (b) abrirCreativo(b.dataset.ver); });
+  }
+  /* ---------- Vídeos 9:16 (video.py) ---------- */
+  var VID = DATOS.videos;
+  if (VID && VID.items && VID.items.length) {
+    var base = DATOS.demo ? VID.desde_raiz : VID.desde_lote;
+    document.querySelector('#pestanas [data-vista="videos"]').hidden = false;
+    var conIA = VID.items.filter(function (v) { return v.ia; }).length;
+    $('#vid-intro').textContent = VID.items.length + ' vídeos 9:16, cada uno a partir de un anuncio de la competencia que funciona. El logo, las letras y el precio los pone la fábrica con el kit de la marca.' +
+      (conIA ? ' ' + conIA + ' llevan planos hechos con IA: lo dice su ficha.' : '');
+    $('#vid-pagina').href = base + VID.pagina;
+    $('#videos-g').innerHTML = VID.items.map(function (v) {
+      return '<article class="video-g"><div class="video-marco"><video controls playsinline preload="none"' + (v.portada ? ' poster="' + h(base + v.portada) + '"' : '') + ' src="' + h(base + v.archivo) + '"></video></div>' +
+        '<div class="video-info"><header><span class="ad-id">' + h(v.id) + '</span><span>' + h(NOMBRE_ANG(v.angulo)) + '</span>' + (v.segundos ? '<span class="mut">' + num(v.segundos, 0) + ' s</span>' : '') +
+        (v.ia ? '<span class="tag">Con planos de IA</span>' : '') + '</header>' +
+        '<p class="video-texto">' + h(v.texto_principal) + '</p>' +
+        '<p class="mut"><b>' + h(v.titular) + '</b>' + (v.cta ? ' · ' + h(v.cta) : '') + '</p>' +
+        (v.idea ? '<details><summary>De dónde sale</summary><p class="mut">' + h(v.idea) + (v.referencia ? ' (anuncios ' + h(v.referencia) + ')' : '') + '</p></details>' : '') +
+        '<a class="btn-mini" href="' + h(base + v.archivo) + '" download>Descargar MP4</a></div></article>';
+    }).join('');
   }
   document.body.dataset.vista = 'creativos';
   cabecera(); pintarFiltros(); crearTarjetas(); colocar(); pintarTabla(); pintarRevision();
