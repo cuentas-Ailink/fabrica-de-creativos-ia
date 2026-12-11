@@ -243,7 +243,7 @@ function pasoLote() {
 function lotesDe(c) {
   if (!c.lotes.length) return "";
   return `<div class="lotes">${c.lotes.map((l) => `<div class="lote"><span class="f">${esc(l.fecha)}</span><span class="d">${l.png ? `${l.png} piezas` : "Sin generar"}${l.errores ? ` · <span class="pastilla error">${l.errores} errores</span>` : l.png ? ` · <span class="pastilla ok">revisado</span>` : ""}${l.avisos ? ` <span class="sec peque">${l.avisos} avisos</span>` : ""}${l.coste != null ? ` <span class="sec peque">· Claude: ${String(l.coste.toFixed(2)).replace(".", ",")} €</span>` : ""}</span>
-    ${l.galeria ? `<a class="btn claro" href="${l.galeria}" target="_blank" rel="noopener">Abrir la galería</a>` : c.ejemplo ? `<a class="btn claro" href="/ver/DEMO.html" target="_blank" rel="noopener">Ver sus anuncios en la demo</a>` : ""}<button class="enlace sec" data-accion="abrir-carpeta" data-cliente="${c.carpeta}" data-lote="${esc(l.fecha)}">Carpeta</button></div>`).join("")}</div>`;
+    ${l.galeria ? `<a class="btn claro" href="${l.galeria}" target="_blank" rel="noopener">Abrir la galería</a>` : c.ejemplo ? `<a class="btn claro" href="/ver/DEMO.html" target="_blank" rel="noopener">Ver sus anuncios en la demo</a>` : ""}${l.videos ? `<a class="btn claro" href="${l.videos}" target="_blank" rel="noopener">Ver los vídeos</a>` : ""}<button class="enlace sec" data-accion="abrir-carpeta" data-cliente="${c.carpeta}" data-lote="${esc(l.fecha)}">Carpeta</button></div>`).join("")}</div>`;
 }
 
 function pasoMeta() {

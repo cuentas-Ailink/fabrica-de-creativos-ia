@@ -26,3 +26,9 @@ Abrir fábrica.command
 .rutina.txt.quitada
 clientes/.*-incompleto-*/
 clientes/*/.meta.json.quitado
+# vídeos: lo que instala Remotion y los restos de un montaje cortado
+video/node_modules/
+video/public/trabajo-*/
+video/out/
+# los vídeos del ejemplo sí van en el repositorio (para verlos sin montar nada)
+!clientes/mala-pinta/lotes/2026-12-11/video/
