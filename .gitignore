@@ -18,6 +18,7 @@ clientes/*/lotes/*/.generando*
 clientes/*/lotes/*/.anterior-*
 .*.tmp
 clientes/*/fotos/*/.ligeras/
+clientes/*/videos/.ligeras/
 # lo tuyo y lo que instala el panel: nunca va a git
 ajustes/
 .herramientas/

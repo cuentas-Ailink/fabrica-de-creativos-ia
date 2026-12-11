@@ -16,11 +16,13 @@ Cada vídeo parte de un anuncio concreto de `clientes/<cliente>/competencia/<fec
 ## 2. La imagen, por este orden
 
 1. **Fotos reales del cliente** (`fotos/`) o sus propios vídeos. Gratis. Una foto con zoom y cortes rápidos ya es un buen vídeo.
-2. **Un clip hecho con IA**, solo si la persona lo pide y da el OK a cada generación (es de pago, con su cuenta). Cómo:
-   - Imagen de partida con un modelo de foto de producto (GPT Image 2.6 en Higgsfield, alta, 9:16) **a partir de una foto real del cliente**.
-   - De imagen a vídeo con Kling 3.0 pro (5 s, 9:16, sin sonido): aguanta bien la física de la comida y los líquidos.
-   - **Nunca caras generadas.** Como mucho una mano, un brazo o un torso. Sin letras ni logos en la imagen.
-   - Guárdalo en `clientes/<cliente>/videos/` y apúntalo en su `CREDITOS.md` (qué se ve, con qué modelo, desde qué foto). En el vídeo, `"ia": true`.
+2. **Clips hechos con IA**, solo si la persona lo pide y da el OK a cada tanda (es de pago, con su cuenta). La receta que funciona es la de **proceso**, plano a plano (como Machaka): varios planos cortos de cocina o de taller, de la materia prima al producto acabado, en lugar de un solo clip largo.
+   - **Una imagen nueva por plano**, con un modelo de foto de producto (GPT Image 2.6 en Higgsfield, alta, 2K, 9:16) **usando las fotos reales del cliente como referencia** del producto. Nunca una sola imagen reciclada en todos los vídeos: se nota.
+   - De imagen a vídeo con Kling 3.0 pro, 4 s por plano, 9:16, `"sound": "off"` (escrito así: con `false` sale con sonido, que cuesta más). Movimiento sencillo y físico: caer, fundirse, aplastar, humo, un acercamiento lento.
+   - **La acción la hace una herramienta** (espátula, prensa, cuchillo), no una mano: las manos generadas se ven falsas. **Nunca caras generadas.** Sin letras ni logos en la imagen.
+   - Guarda clips y fotogramas en `clientes/<cliente>/videos/` y apúntalos en su `CREDITOS.md` (qué se ve, con qué modelo, desde qué foto). En el vídeo, `"ia": true`.
+   - Los fotogramas de partida sirven también de foto en los estáticos del mismo cliente (así no se repiten siempre las mismas fotos): esas piezas llevan `"ia": true` en el lote.
+   - Coste orientativo (Higgsfield, diciembre de 2026): 2 créditos por imagen y 6 por plano de 4 s sin sonido; un vídeo de 6 planos, unos 48.
 
 ## 3. Escribe `lotes/<fecha>/videos.json`
 
@@ -29,14 +31,16 @@ Cada vídeo parte de un anuncio concreto de `clientes/<cliente>/competencia/<fec
  "videos": [{
    "id": "V01", "angulo": "objecion", "ia": true, "competencia": ["A8"], "idea": "…",
    "escenas": [
-     {"tipo": "clip", "src": "videos/apreton.mp4", "dura": 5.5, "velocidad": 0.85, "posicion": "arriba",
-      "lineas": [{"texto": "Tiene *mala pinta*.", "desde": 0.15}, {"texto": "Sabe a gloria.", "desde": 2.6}]}],
+     {"tipo": "clip", "src": "videos/proceso-3-cheddar.mp4", "dura": 2.6, "desde_clip": 0.4, "posicion": "arriba",
+      "lineas": [{"texto": "Tiene *mala pinta*.", "desde": 0.1}]},
+     {"tipo": "clip", "src": "videos/proceso-6-emplatado.mp4", "dura": 3, "posicion": "arriba",
+      "lineas": [{"texto": "Sabe a gloria.", "desde": 0.2}]}],
    "cierre": {"dura": 3, "antetitulo": "Doble smash", "titular": "Dos carnes. Doble cheddar.", "precio": "10,90 €",
-              "cta": "Pide tu doble", "pie": "@usuario", "foto": "videos/apreton-inicio.jpg"},
+              "cta": "Pide tu doble", "pie": "@usuario", "foto": "videos/proceso-5-montaje.jpg"},
    "anuncio": {"texto_principal": "…", "titular": "…", "descripcion": "…", "cta": "Pedir ahora"}}]}
 ```
 
-- **Escenas**: `clip` (un vídeo del cliente), `foto` (id de una foto del kit o ruta, con `zoom`: entra, sale, golpe o quieto) o `color` (`fondo`: fondo, texto, primario, secundario o claro). `posicion`: arriba, centro o abajo. `oscurecer` (0 a 1) pone sombra detrás del texto.
+- **Escenas**: `clip` (un vídeo del cliente o de IA; `desde_clip` dice desde qué segundo, `velocidad` lo frena o acelera), `foto` (id de una foto del kit o ruta, con `zoom`: entra, sale, golpe o quieto) o `color` (`fondo`: fondo, texto, primario, secundario o claro). `posicion`: arriba, centro o abajo. `oscurecer` (0 a 1) pone sombra detrás del texto.
 - **Líneas**: `desde` en segundos dentro de la escena; `*palabra*` va en caja con el color de la marca; `cuerpo: true` para una línea de texto normal (listas).
 - **El gancho, antes del segundo 1.** De 6 a 15 s en total. Un mensaje por vídeo y pocas palabras: tiene que entenderse sin sonido.
 - **Cierre**: la marca, el producto, el precio (solo uno de `cliente.md`), un botón y, si hay, una foto del producto que llena la franja de abajo (la tapan los botones de Reels: ahí nunca va texto).

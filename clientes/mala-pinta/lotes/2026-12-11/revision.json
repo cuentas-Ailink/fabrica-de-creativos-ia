@@ -1,6 +1,6 @@
 {
  "lote": "2026-12-11",
- "revisado": "2026-12-11T06:57:58",
+ "revisado": "2026-12-11T08:47:44",
  "totales": {
   "comprobaciones": 1001,
   "errores": 0,
@@ -14,12 +14,12 @@
    {
     "nivel": "aviso",
     "campo": "precio",
-    "mensaje": "En historia, «precio» se ha encogido al 61 %: quedaría mejor más corto."
+    "mensaje": "En cuadrado, «precio» se ha encogido al 59 %: quedaría mejor más corto."
    },
    {
     "nivel": "aviso",
     "campo": "precio",
-    "mensaje": "En cuadrado, «precio» se ha encogido al 59 %: quedaría mejor más corto."
+    "mensaje": "En historia, «precio» se ha encogido al 61 %: quedaría mejor más corto."
    }
   ],
   "C04": [],
@@ -40,16 +40,6 @@
    },
    {
     "nivel": "aviso",
-    "campo": "jerarquia",
-    "mensaje": "En historia, la letra más grande es solo 1.62 veces la siguiente: sin un protagonista claro (mejor 2 veces o más)."
-   },
-   {
-    "nivel": "aviso",
-    "campo": "jerarquia",
-    "mensaje": "En historia, el protagonista sale a 136 px: sin foto, el texto es la imagen y tiene que verse desde lejos (acórtalo)."
-   },
-   {
-    "nivel": "aviso",
     "campo": "logo",
     "mensaje": "En cuadrado, el logo mide 133 × 68 px: casi no se ve (mínimo 140 × 40)."
    },
@@ -62,6 +52,16 @@
     "nivel": "aviso",
     "campo": "jerarquia",
     "mensaje": "En cuadrado, el protagonista sale a 139 px: sin foto, el texto es la imagen y tiene que verse desde lejos (acórtalo)."
+   },
+   {
+    "nivel": "aviso",
+    "campo": "jerarquia",
+    "mensaje": "En historia, la letra más grande es solo 1.62 veces la siguiente: sin un protagonista claro (mejor 2 veces o más)."
+   },
+   {
+    "nivel": "aviso",
+    "campo": "jerarquia",
+    "mensaje": "En historia, el protagonista sale a 136 px: sin foto, el texto es la imagen y tiene que verse desde lejos (acórtalo)."
    }
   ],
   "C09": [

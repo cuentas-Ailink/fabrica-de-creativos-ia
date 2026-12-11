@@ -1,5 +1,6 @@
 video,archivo,angulo,texto_principal,titular,descripcion,cta,cta_meta,url,hecho_con_ia,referencia
-V01,V01.mp4,objecion,"Tiene mala pinta. Sabe a gloria. Doble smash aplastada a mano, al momento, con doble cheddar.","Doble smash, 10,90 €","Ruzafa, Valencia",Pedir ahora,ORDER_NOW,https://malapinta.example/pedir,sí,A8 A5
+V01,V01.mp4,objecion,"Tiene mala pinta. Sabe a gloria. Doble smash aplastada a mano en la plancha, al momento, con doble cheddar.","Doble smash, 10,90 €","Ruzafa, Valencia",Pedir ahora,ORDER_NOW,https://malapinta.example/pedir,sí,A8 A5
 V02,V02.mp4,oferta,"Simple, doble o triple. Aplastadas a mano, al momento. El menú doble, con patatas y bebida, a 14,90 €.","Menú doble, 14,90 €","Ruzafa, Valencia",Ver menú,SEE_MENU,https://malapinta.example/pedir,no,A10 A9
 V03,V03.mp4,prueba-social,Todos tenemos uno. Etiquétalo aquí y que te invite a una doble smash en Ruzafa.,Te deben una doble,"Ruzafa, Valencia",Pedir ahora,ORDER_NOW,https://malapinta.example/pedir,no,A4
 V04,V04.mp4,objecion,"¿Fotos bonitas? No nos dio tiempo: estábamos aplastando carne. La simple, con cheddar, cebolla y pepinillo.","La simple, 8,50 €","Ruzafa, Valencia",Pedir ahora,ORDER_NOW,https://malapinta.example/pedir,sí,A6 A1
+V05,V05.mp4,como-funciona,"De la plancha a tu boca: aplastada a mano, al momento, con cheddar fundido, cebolla y pepinillo. La doble, 10,90 €.","Doble smash, 10,90 €","Ruzafa, Valencia",Pedir ahora,ORDER_NOW,https://malapinta.example/pedir,sí,A5
