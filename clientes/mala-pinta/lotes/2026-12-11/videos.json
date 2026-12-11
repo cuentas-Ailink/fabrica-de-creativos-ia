@@ -12,23 +12,33 @@
     "A8",
     "A5"
    ],
-   "idea": "Desbarío lleva desde julio con un vídeo corto de la smash y «Ensúciate y disfruta»; Machaka enseña la burger de cerca sin nadie. Lo nuestro: una mano aprieta la doble y chorrea, con el lema de la marca. Sin caras.",
+   "idea": "Desbarío lleva desde julio con un vídeo corto de la smash y «Ensúciate y disfruta»; Machaka enseña la burger de cerca sin nadie. Lo nuestro: el cheddar fundiéndose en la plancha y la doble emplatada, con el lema de la marca. Sin caras ni manos.",
    "escenas": [
     {
      "tipo": "clip",
-     "src": "videos/apreton.mp4",
-     "dura": 5.5,
-     "velocidad": 0.85,
+     "src": "videos/proceso-3-cheddar.mp4",
+     "dura": 2.6,
+     "desde_clip": 0.4,
      "posicion": "arriba",
-     "oscurecer": 0.6,
+     "oscurecer": 0.55,
      "lineas": [
       {
        "texto": "Tiene *mala pinta*.",
-       "desde": 0.15
-      },
+       "desde": 0.1
+      }
+     ]
+    },
+    {
+     "tipo": "clip",
+     "src": "videos/proceso-6-emplatado.mp4",
+     "dura": 3.0,
+     "desde_clip": 0.3,
+     "posicion": "arriba",
+     "oscurecer": 0.55,
+     "lineas": [
       {
        "texto": "Sabe a gloria.",
-       "desde": 2.6
+       "desde": 0.2
       }
      ]
     }
@@ -40,10 +50,10 @@
     "precio": "10,90 €",
     "cta": "Pide tu doble",
     "pie": "@malapinta.ejemplo",
-    "foto": "videos/apreton-inicio.jpg"
+    "foto": "videos/proceso-5-montaje.jpg"
    },
    "anuncio": {
-    "texto_principal": "Tiene mala pinta. Sabe a gloria. Doble smash aplastada a mano, al momento, con doble cheddar.",
+    "texto_principal": "Tiene mala pinta. Sabe a gloria. Doble smash aplastada a mano en la plancha, al momento, con doble cheddar.",
     "titular": "Doble smash, 10,90 €",
     "descripcion": "Ruzafa, Valencia",
     "cta": "Pedir ahora"
@@ -206,7 +216,7 @@
     "A6",
     "A1"
    ],
-   "idea": "Garage y GOIKO se ríen de sí mismos (el influencer que no pagan, el Excel que ya no manda). Lo nuestro: «¿Fotos bonitas? No nos dio tiempo», y la burger chorreando. Sin caras.",
+   "idea": "Garage y GOIKO se ríen de sí mismos (el influencer que no pagan, el Excel que ya no manda). Lo nuestro: «¿Fotos bonitas? No nos dio tiempo», y la carne aplastándose en la plancha. Sin caras ni manos.",
    "escenas": [
     {
      "tipo": "color",
@@ -222,9 +232,9 @@
     },
     {
      "tipo": "clip",
-     "src": "videos/apreton.mp4",
-     "dura": 3.8,
-     "desde_clip": 1.0,
+     "src": "videos/proceso-2-smash.mp4",
+     "dura": 3.6,
+     "desde_clip": 0.2,
      "posicion": "arriba",
      "oscurecer": 0.6,
      "lineas": [
@@ -250,6 +260,116 @@
    "anuncio": {
     "texto_principal": "¿Fotos bonitas? No nos dio tiempo: estábamos aplastando carne. La simple, con cheddar, cebolla y pepinillo.",
     "titular": "La simple, 8,50 €",
+    "descripcion": "Ruzafa, Valencia",
+    "cta": "Pedir ahora"
+   }
+  },
+  {
+   "id": "V05",
+   "angulo": "como-funciona",
+   "ia": true,
+   "competencia": [
+    "A5"
+   ],
+   "idea": "Machaka lleva semanas con la burger montándose plano a plano, sin nadie en cuadro. Lo nuestro: el proceso entero en seis planos de cocina, de la carne en la plancha a la doble emplatada, con una frase por plano. Sin caras ni manos.",
+   "escenas": [
+    {
+     "tipo": "clip",
+     "src": "videos/proceso-1-plancha.mp4",
+     "dura": 2.0,
+     "desde_clip": 0.5,
+     "posicion": "arriba",
+     "oscurecer": 0.5,
+     "lineas": [
+      {
+       "texto": "De la *plancha*…",
+       "desde": 0.1
+      }
+     ]
+    },
+    {
+     "tipo": "clip",
+     "src": "videos/proceso-2-smash.mp4",
+     "dura": 3.4,
+     "desde_clip": 0.2,
+     "posicion": "arriba",
+     "oscurecer": 0.5,
+     "lineas": [
+      {
+       "texto": "*Aplastada* a mano.",
+       "desde": 0.3
+      }
+     ]
+    },
+    {
+     "tipo": "clip",
+     "src": "videos/proceso-3-cheddar.mp4",
+     "dura": 2.2,
+     "desde_clip": 0.5,
+     "posicion": "arriba",
+     "oscurecer": 0.5,
+     "lineas": [
+      {
+       "texto": "Cheddar *fundido*.",
+       "desde": 0.1
+      }
+     ]
+    },
+    {
+     "tipo": "clip",
+     "src": "videos/proceso-4-pepinillo.mp4",
+     "dura": 2.5,
+     "desde_clip": 0.4,
+     "posicion": "abajo",
+     "oscurecer": 0.5,
+     "lineas": [
+      {
+       "texto": "Cebolla y *pepinillo*.",
+       "desde": 0.1
+      }
+     ]
+    },
+    {
+     "tipo": "clip",
+     "src": "videos/proceso-5-montaje.mp4",
+     "dura": 2.8,
+     "desde_clip": 0.2,
+     "posicion": "arriba",
+     "oscurecer": 0.5,
+     "lineas": [
+      {
+       "texto": "Al *momento*.",
+       "desde": 0.2
+      }
+     ]
+    },
+    {
+     "tipo": "clip",
+     "src": "videos/proceso-6-emplatado.mp4",
+     "dura": 3.0,
+     "desde_clip": 0.2,
+     "posicion": "arriba",
+     "oscurecer": 0.5,
+     "lineas": [
+      {
+       "texto": "…a tu *boca*.",
+       "desde": 0.2
+      }
+     ]
+    }
+   ],
+   "cierre": {
+    "dura": 3,
+    "antetitulo": "Doble smash · Ruzafa",
+    "titular": "Dos carnes. Doble cheddar.",
+    "precio": "10,90 €",
+    "cta": "Pide tu doble",
+    "pie": "@malapinta.ejemplo",
+    "foto": "videos/proceso-6-emplatado.jpg"
+   },
+   "anuncio": {
+    "texto_principal": "De la plancha a tu boca: aplastada a mano, al momento, con cheddar fundido, cebolla y pepinillo. La doble, 10,90 €.",
+    "titular": "Doble smash, 10,90 €",
     "descripcion": "Ruzafa, Valencia",
     "cta": "Pedir ahora"
    }

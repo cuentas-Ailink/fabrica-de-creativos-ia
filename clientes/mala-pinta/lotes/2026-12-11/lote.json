@@ -53,11 +53,12 @@
     "descripcion": "Para llevar o a domicilio",
     "cta": "Pedir ahora"
    },
-   "foto": "bacon-queso",
+   "foto": "videos/proceso-3-cheddar.jpg",
    "foco": [
     0.5,
-    0.8
-   ]
+    0.62
+   ],
+   "ia": true
   },
   {
    "id": "C03",
@@ -89,7 +90,7 @@
    "angulo": "oferta",
    "plantilla": "beneficios",
    "fondo": "claro",
-   "foto": "doble-pepinillos",
+   "foto": "videos/proceso-5-montaje.jpg",
    "formatos": [
     "cuadrado",
     "vertical"
@@ -109,7 +110,12 @@
     "texto_principal": "El menú doble lleva dos carnes aplastadas a mano, doble cheddar, patatas y bebida. Todo por 14,90 €.",
     "descripcion": "Menú doble, 14,90 €",
     "cta": "Pedir ahora"
-   }
+   },
+   "foco": [
+    0.5,
+    0.55
+   ],
+   "ia": true
   },
   {
    "id": "C05",
@@ -161,7 +167,12 @@
     "A1",
     "A6"
    ],
-   "foto": "doble-salsa"
+   "foto": "videos/proceso-2-smash.jpg",
+   "foco": [
+    0.5,
+    0.62
+   ],
+   "ia": true
   },
   {
    "id": "C07",
@@ -332,7 +343,7 @@
    "angulo": "como-funciona",
    "plantilla": "pasos",
    "fondo": "claro",
-   "foto": "brioche-tabla",
+   "foto": "videos/proceso-4-pepinillo.jpg",
    "formatos": [
     "cuadrado",
     "vertical",
@@ -362,7 +373,12 @@
     "texto_principal": "Elige tu smash, pídela para comer aquí, para llevar o a domicilio, y muerde con las dos manos. Desde 8,50 €.",
     "descripcion": "Smash desde 8,50 €",
     "cta": "Pedir ahora"
-   }
+   },
+   "foco": [
+    0.5,
+    0.6
+   ],
+   "ia": true
   },
   {
    "id": "C13",
@@ -412,7 +428,7 @@
       "tipo": "portada",
       "titular": "Smash, del uno al tres",
       "subtitulo": "Elige cuántas carnes.",
-      "foto": "doble-salsa"
+      "foto": "videos/proceso-1-plancha.jpg"
      },
      {
       "tipo": "punto",
@@ -448,7 +464,8 @@
     "texto_principal": "Simple 8,50 €, doble 10,90 €, triple 13,50 €. Todas aplastadas a mano en la plancha, con cheddar y pan de patata.",
     "descripcion": "Smash desde 8,50 €",
     "cta": "Ver menú"
-   }
+   },
+   "ia": true
   },
   {
    "id": "C15",
@@ -481,7 +498,7 @@
    "angulo": "objecion",
    "plantilla": "foto-panel",
    "fondo": "secundario",
-   "foto": "doble-salsa",
+   "foto": "videos/proceso-6-emplatado.jpg",
    "juego": "ventana",
    "formatos": [
     "cuadrado",
@@ -497,7 +514,12 @@
     "texto_principal": "Tiene mala pinta, sabe a gloria. Smash aplastada a mano, cheddar fundido y pan de patata. Sin vergüenza.",
     "descripcion": "Smash desde 8,50 €",
     "cta": "Pedir ahora"
-   }
+   },
+   "foco": [
+    0.5,
+    0.55
+   ],
+   "ia": true
   }
  ],
  "revision_claude": [
@@ -584,6 +606,48 @@
    "antes": "tipografica, sin foto",
    "despues": "foto-franja con doble-pepinillos; titular más corto («¿Te deben una doble?») para que quepa con la foto",
    "motivo": "La competencia gana con comida que llena el plano: las piezas solo de letra pasan a llevar foto real."
+  },
+  {
+   "id": "C02",
+   "campo": "foto",
+   "antes": "bacon-queso",
+   "despues": "videos/proceso-3-cheddar.jpg",
+   "motivo": "El equipo vio las mismas fotos repetidas en todo el lote: ahora usa un fotograma de los planos de cocina (IA, desde foto real, sin caras)."
+  },
+  {
+   "id": "C06",
+   "campo": "foto",
+   "antes": "doble-salsa",
+   "despues": "videos/proceso-2-smash.jpg",
+   "motivo": "El equipo vio las mismas fotos repetidas en todo el lote: ahora usa un fotograma de los planos de cocina (IA, desde foto real, sin caras)."
+  },
+  {
+   "id": "C04",
+   "campo": "foto",
+   "antes": "doble-pepinillos",
+   "despues": "videos/proceso-5-montaje.jpg",
+   "motivo": "El equipo vio las mismas fotos repetidas en todo el lote: ahora usa un fotograma de los planos de cocina (IA, desde foto real, sin caras)."
+  },
+  {
+   "id": "C12",
+   "campo": "foto",
+   "antes": "brioche-tabla",
+   "despues": "videos/proceso-4-pepinillo.jpg",
+   "motivo": "El equipo vio las mismas fotos repetidas en todo el lote: ahora usa un fotograma de los planos de cocina (IA, desde foto real, sin caras)."
+  },
+  {
+   "id": "C16",
+   "campo": "foto",
+   "antes": "doble-salsa",
+   "despues": "videos/proceso-6-emplatado.jpg",
+   "motivo": "El equipo vio las mismas fotos repetidas en todo el lote: ahora usa un fotograma de los planos de cocina (IA, desde foto real, sin caras)."
+  },
+  {
+   "id": "C14",
+   "campo": "imagen.laminas[0].foto",
+   "antes": "doble-salsa",
+   "despues": "videos/proceso-1-plancha.jpg",
+   "motivo": "Portada del carrusel con la carne en la plancha: abre el «del uno al tres» por el principio."
   }
  ]
 }
