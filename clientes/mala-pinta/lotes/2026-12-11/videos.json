@@ -1,0 +1,258 @@
+{
+ "cliente": "mala-pinta",
+ "fecha": "2026-12-11",
+ "url": "https://malapinta.example/pedir",
+ "nota": "Vídeos 9:16 para Reels e historias. Cada uno parte de un anuncio ganador de la competencia (competencia/2026-12-11) y lo lleva al tono de Mala Pinta. El texto, el logo, el precio y el cierre los pone herramientas/video.py con el kit.",
+ "videos": [
+  {
+   "id": "V01",
+   "angulo": "objecion",
+   "ia": true,
+   "competencia": [
+    "A8",
+    "A5"
+   ],
+   "idea": "Desbarío lleva desde julio con un vídeo corto de la smash y «Ensúciate y disfruta»; Machaka enseña la burger de cerca sin nadie. Lo nuestro: una mano aprieta la doble y chorrea, con el lema de la marca. Sin caras.",
+   "escenas": [
+    {
+     "tipo": "clip",
+     "src": "videos/apreton.mp4",
+     "dura": 5.5,
+     "velocidad": 0.85,
+     "posicion": "arriba",
+     "oscurecer": 0.6,
+     "lineas": [
+      {
+       "texto": "Tiene *mala pinta*.",
+       "desde": 0.15
+      },
+      {
+       "texto": "Sabe a gloria.",
+       "desde": 2.6
+      }
+     ]
+    }
+   ],
+   "cierre": {
+    "dura": 3,
+    "antetitulo": "Doble smash · Ruzafa",
+    "titular": "Dos carnes. Doble cheddar.",
+    "precio": "10,90 €",
+    "cta": "Pide tu doble",
+    "pie": "@malapinta.ejemplo",
+    "foto": "videos/apreton-inicio.jpg"
+   },
+   "anuncio": {
+    "texto_principal": "Tiene mala pinta. Sabe a gloria. Doble smash aplastada a mano, al momento, con doble cheddar.",
+    "titular": "Doble smash, 10,90 €",
+    "descripcion": "Ruzafa, Valencia",
+    "cta": "Pedir ahora"
+   }
+  },
+  {
+   "id": "V02",
+   "angulo": "oferta",
+   "competencia": [
+    "A10",
+    "A9"
+   ],
+   "idea": "labocaagua y Temple llevan semanas con el precio por debajo de 10 € como gancho. Lo nuestro: la carta en tres golpes, de la simple a la triple, y «Tú verás». Fotos reales, sin IA.",
+   "escenas": [
+    {
+     "tipo": "color",
+     "fondo": "primario",
+     "dura": 1.5,
+     "posicion": "centro",
+     "lineas": [
+      {
+       "texto": "La simple, *8,50 €*.",
+       "desde": 0.05
+      }
+     ]
+    },
+    {
+     "tipo": "foto",
+     "src": "doble-pepinillos",
+     "dura": 1.4,
+     "zoom": "golpe",
+     "posicion": "abajo",
+     "lineas": [
+      {
+       "texto": "La doble, *10,90 €*.",
+       "desde": 0.05
+      }
+     ]
+    },
+    {
+     "tipo": "foto",
+     "src": "triple-manos",
+     "dura": 1.6,
+     "zoom": "golpe",
+     "posicion": "abajo",
+     "lineas": [
+      {
+       "texto": "La triple, *13,50 €*.",
+       "desde": 0.05
+      }
+     ]
+    },
+    {
+     "tipo": "color",
+     "fondo": "texto",
+     "dura": 1.3,
+     "posicion": "centro",
+     "lineas": [
+      {
+       "texto": "Tú verás.",
+       "desde": 0.05,
+       "tamano": 150
+      }
+     ]
+    }
+   ],
+   "cierre": {
+    "dura": 3,
+    "antetitulo": "Menú doble",
+    "titular": "Doble, patatas y bebida.",
+    "precio": "14,90 €",
+    "cta": "Pide tu menú",
+    "pie": "Ruzafa · Valencia",
+    "foto": "doble-salsa"
+   },
+   "anuncio": {
+    "texto_principal": "Simple, doble o triple. Aplastadas a mano, al momento. El menú doble, con patatas y bebida, a 14,90 €.",
+    "titular": "Menú doble, 14,90 €",
+    "descripcion": "Ruzafa, Valencia",
+    "cta": "Ver menú"
+   }
+  },
+  {
+   "id": "V03",
+   "angulo": "prueba-social",
+   "competencia": [
+    "A4"
+   ],
+   "idea": "Delacalle pide que te etiquetes si debes una smash. Lo nuestro: la lista de los que te deben una doble, en vídeo, y que la pague él. Fotos reales, sin IA.",
+   "escenas": [
+    {
+     "tipo": "color",
+     "fondo": "texto",
+     "dura": 4.4,
+     "posicion": "arriba",
+     "lineas": [
+      {
+       "texto": "Te deben una *doble*:",
+       "desde": 0.05
+      },
+      {
+       "texto": "· El de «la próxima pago yo».",
+       "desde": 1.0,
+       "cuerpo": true,
+       "tamano": 64
+      },
+      {
+       "texto": "· El que se dejó la cartera.",
+       "desde": 2.0,
+       "cuerpo": true,
+       "tamano": 64
+      },
+      {
+       "texto": "· El que «solo quería una patata».",
+       "desde": 3.0,
+       "cuerpo": true,
+       "tamano": 64
+      }
+     ]
+    },
+    {
+     "tipo": "foto",
+     "src": "doble-salsa",
+     "dura": 2.2,
+     "zoom": "golpe",
+     "posicion": "abajo",
+     "lineas": [
+      {
+       "texto": "Etiquétalo.",
+       "desde": 0.05
+      },
+      {
+       "texto": "Y que pague *él*.",
+       "desde": 0.9
+      }
+     ]
+    }
+   ],
+   "cierre": {
+    "dura": 3,
+    "antetitulo": "Doble smash",
+    "titular": "La paga él. Tú solo muerdes.",
+    "precio": "10,90 €",
+    "cta": "Pide tu doble",
+    "pie": "@malapinta.ejemplo",
+    "foto": "doble-pepinillos"
+   },
+   "anuncio": {
+    "texto_principal": "Todos tenemos uno. Etiquétalo aquí y que te invite a una doble smash en Ruzafa.",
+    "titular": "Te deben una doble",
+    "descripcion": "Ruzafa, Valencia",
+    "cta": "Pedir ahora"
+   }
+  },
+  {
+   "id": "V04",
+   "angulo": "objecion",
+   "ia": true,
+   "competencia": [
+    "A6",
+    "A1"
+   ],
+   "idea": "Garage y GOIKO se ríen de sí mismos (el influencer que no pagan, el Excel que ya no manda). Lo nuestro: «¿Fotos bonitas? No nos dio tiempo», y la burger chorreando. Sin caras.",
+   "escenas": [
+    {
+     "tipo": "color",
+     "fondo": "fondo",
+     "dura": 1.3,
+     "posicion": "centro",
+     "lineas": [
+      {
+       "texto": "¿Fotos *bonitas*?",
+       "desde": 0.05
+      }
+     ]
+    },
+    {
+     "tipo": "clip",
+     "src": "videos/apreton.mp4",
+     "dura": 3.8,
+     "desde_clip": 1.0,
+     "posicion": "arriba",
+     "oscurecer": 0.6,
+     "lineas": [
+      {
+       "texto": "No nos dio tiempo.",
+       "desde": 0.1
+      },
+      {
+       "texto": "Estábamos aplastando *carne*.",
+       "desde": 1.5
+      }
+     ]
+    }
+   ],
+   "cierre": {
+    "dura": 3,
+    "antetitulo": "La simple",
+    "titular": "Aplastada a mano, al momento.",
+    "precio": "8,50 €",
+    "cta": "Pide tu smash",
+    "pie": "Ruzafa · Valencia"
+   },
+   "anuncio": {
+    "texto_principal": "¿Fotos bonitas? No nos dio tiempo: estábamos aplastando carne. La simple, con cheddar, cebolla y pepinillo.",
+    "titular": "La simple, 8,50 €",
+    "descripcion": "Ruzafa, Valencia",
+    "cta": "Pedir ahora"
+   }
+  }
+ ]
+}

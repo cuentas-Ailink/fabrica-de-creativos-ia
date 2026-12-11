@@ -1,0 +1,19 @@
+{
+  "name": "fabrica-video",
+  "private": true,
+  "description": "Vídeos 9:16 de la fábrica: la capa de marca (logo, letras, precio y cierre) con Remotion. Lo usa herramientas/video.py.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "estudio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "5.9.3"
+  }
+}

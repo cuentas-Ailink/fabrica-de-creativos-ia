@@ -254,7 +254,7 @@
 
 /* B · una palabra en caja (o tachada) */
 .l-B .tit{line-height:max(var(--tlh),.98);max-width:100%}
-.l-B .tit .m{background:var(--bx);color:var(--bxt);padding:0 .14em;margin:0 .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.l-B .tit .m{display:inline-block;line-height:1;background:var(--bx);color:var(--bxt);padding:.04em .14em 0;margin:0 .02em}
 .l-B .tit .tacha{text-decoration-color:var(--bx);text-decoration-thickness:.13em;opacity:.92}
 .l-B .cita{font-family:var(--f-tit);font-weight:var(--tw)}
 .l-B .autor{display:flex;flex-direction:column;gap:2px;margin-bottom:34px}

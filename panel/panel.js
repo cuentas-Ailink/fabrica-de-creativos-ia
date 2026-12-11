@@ -132,11 +132,22 @@ function pasoClaude() {
     <div data-tarea="claude"></div>`;
 }
 
+function ejemplos() { return E.clientes.filter((c) => c.ejemplo); }
+
+function probarEjemplo() {
+  const ej = ejemplos();
+  if (!ej.length) return "";
+  ej.sort((a, b) => (b.carpeta === "mala-pinta") - (a.carpeta === "mala-pinta"));   // el del vídeo, primero
+  const nombres = ej.slice(0, 3).map((c) => esc(c.nombre)).join(", ") + (ej.length > 3 ? "…" : "");
+  return `<div class="probar"><div><b>¿Lo pruebas antes con un ejemplo?</b><span class="sec">Trae negocios de ejemplo con sus anuncios ya hechos (${nombres}). Puedes dar de alta el tuyo después.</span></div>
+    <button type="button" class="btn claro" data-accion="probar-ejemplo">Probar con un ejemplo</button></div>`;
+}
+
 function pasoCliente() {
   const ps = propios();
   const lista = ps.length ? `<div class="filas">${ps.map((c) => fila(c.listo, esc(c.nombre), c.listo ? `${c.fotos.length} fotos · ${c.lotes.length} lotes` : esc(c.errores.join(" · ")))).join("")}</div>
-      <p class="sec">Puedes dar de alta todos los que quieras: cada uno va en su carpeta y no se mezclan.</p>` : `<p class="sec">Viene con negocios de ejemplo para probar (Núcleo Pilates, Taller Bielas…). Da de alta el tuyo: son unos minutos.</p>`;
-  return `${lista}${formCliente()}<div data-tarea="cliente"></div>`;
+      <p class="sec">Puedes dar de alta todos los que quieras: cada uno va en su carpeta y no se mezclan.</p>` : `<p class="sec">Da de alta el negocio de tu cliente: son unos minutos.</p>`;
+  return `${lista}${probarEjemplo()}${formCliente()}<div data-tarea="cliente"></div>`;
 }
 
 function formCliente() {
@@ -208,8 +219,7 @@ function miniaturas() {
 }
 
 function pasoLote() {
-  const ps = propios();
-  const todos = ps.length ? ps : E.clientes;
+  const todos = [...propios(), ...ejemplos()];   // los tuyos primero; los de ejemplo, para probar
   if (!todos.length) return `<p class="sec">Primero, da de alta un cliente.</p>`;
   if (!clienteLote || !todos.some((c) => c.carpeta === clienteLote)) clienteLote = todos[0].carpeta;
   const c = todos.find((x) => x.carpeta === clienteLote);
@@ -233,7 +243,7 @@ function pasoLote() {
 function lotesDe(c) {
   if (!c.lotes.length) return "";
   return `<div class="lotes">${c.lotes.map((l) => `<div class="lote"><span class="f">${esc(l.fecha)}</span><span class="d">${l.png ? `${l.png} piezas` : "Sin generar"}${l.errores ? ` · <span class="pastilla error">${l.errores} errores</span>` : l.png ? ` · <span class="pastilla ok">revisado</span>` : ""}${l.avisos ? ` <span class="sec peque">${l.avisos} avisos</span>` : ""}${l.coste != null ? ` <span class="sec peque">· Claude: ${String(l.coste.toFixed(2)).replace(".", ",")} €</span>` : ""}</span>
-    ${l.galeria ? `<a class="btn claro" href="${l.galeria}" target="_blank" rel="noopener">Abrir la galería</a>` : ""}<button class="enlace sec" data-accion="abrir-carpeta" data-cliente="${c.carpeta}" data-lote="${esc(l.fecha)}">Carpeta</button></div>`).join("")}</div>`;
+    ${l.galeria ? `<a class="btn claro" href="${l.galeria}" target="_blank" rel="noopener">Abrir la galería</a>` : c.ejemplo ? `<a class="btn claro" href="/ver/DEMO.html" target="_blank" rel="noopener">Ver sus anuncios en la demo</a>` : ""}${l.videos ? `<a class="btn claro" href="${l.videos}" target="_blank" rel="noopener">Ver los vídeos</a>` : ""}<button class="enlace sec" data-accion="abrir-carpeta" data-cliente="${c.carpeta}" data-lote="${esc(l.fecha)}">Carpeta</button></div>`).join("")}</div>`;
 }
 
 function pasoMeta() {
@@ -489,6 +499,14 @@ app.addEventListener("click", async (e) => {
     if (a === "copiar") { await navigator.clipboard.writeText(b.dataset.texto); b.textContent = "Copiado"; setTimeout(() => { b.textContent = "Copiar"; }, 1600); return; }
     if (a === "rutina") { await api("/api/rutina", { rutina: document.getElementById("rutina").value }); return cargar(); }
     if (a === "ir-alta") { vista = "puesta"; abierto = "cliente"; pintar(); return; }
+    if (a === "probar-ejemplo") {
+      const ej = ejemplos();
+      clienteLote = (ej.find((c) => c.carpeta === "mala-pinta") || ej[0] || {}).carpeta || null;
+      vista = "puesta"; abierto = "lote"; pintar();
+      const d = app.querySelector('details[data-paso="lote"]');
+      if (d) d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      return;
+    }
   } catch (err) {
     const zona = b.closest("[data-cliente]") ? "cliente-" + b.closest("[data-cliente]").dataset.cliente : (b.closest("details.paso") || {}).dataset?.paso || "cliente";
     aviso(zona, err.message);

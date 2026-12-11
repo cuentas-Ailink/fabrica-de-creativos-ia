@@ -29,9 +29,9 @@ for ruta in ["CLAUDE.md", "README.md", "INSTALAR.md", "contrato-de-tarea.md", "D
              "herramientas/revisar_lote.py", "herramientas/kit.py", "herramientas/estado.py", "herramientas/recortar.py", "herramientas/banco.py",
              "herramientas/seguro.py", "herramientas/validar.py", "herramientas/noche.py", "herramientas/nuevo_cliente.py", "pruebas/prueba_varios_clientes.py",
              "instalar.sh", "herramientas/panel.py", "herramientas/conexiones.py", "herramientas/escribir_lote.py", "herramientas/meta.py",
-             "herramientas/navegador.py", "panel/index.html", "panel/panel.css", "panel/panel.js", "pruebas/prueba_panel.py",
+             "herramientas/navegador.py", "herramientas/video.py", "video/package.json", "video/package-lock.json", "video/src/Anuncio.tsx", "panel/index.html", "panel/panel.css", "panel/panel.js", "pruebas/prueba_panel.py",
              ".claude/skills/creativos-que-funcionan/references/fuentes.md", ".claude/skills/creativos-que-funcionan/references/metaforas-y-fotos.md"] + \
-            [f".claude/skills/{s}/SKILL.md" for s in ("empezar", "angulos-y-textos", "generar-lote", "revisar-lote", "adaptar-negocio",
+            [f".claude/skills/{s}/SKILL.md" for s in ("empezar", "angulos-y-textos", "generar-lote", "revisar-lote", "adaptar-negocio", "videos-9-16",
                                                        "diseno-grafico", "arquitectura-de-conversion", "ux-ui", "creativos-que-funcionan")] + \
             [f"plantillas/fuentes/{f}" for f in ("dmsans.woff2", "instrumentsans.woff2", "geist.woff2", "geistmono.woff2")]:
     (ok(f"Existe {ruta}") if os.path.exists(os.path.join(RAIZ, ruta)) else error(f"Falta {ruta}", "Vuelve a descargar la fábrica."))
@@ -277,6 +277,28 @@ if "--sin-prueba" not in sys.argv:
                 error(f"Panel: {l[9:]}", "Ejecuta python3 pruebas/prueba_panel.py para ver el detalle.")
         if "FALLO" not in r.stdout:
             error(f"La prueba del panel no ha terminado: {(r.stdout + r.stderr)[-300:]}", "Ejecuta python3 pruebas/prueba_panel.py.")
+
+# 9b. Vídeos 9:16: el videos.json de cada lote se revisa con las mismas reglas (precios, Meta, tono, IA marcada)
+sys.path.insert(0, os.path.join(RAIZ, "herramientas"))
+import video as videomod
+for vj in sorted(glob.glob(os.path.join(RAIZ, "clientes", "*", "lotes", "*", "videos.json"))):
+    cc = os.path.dirname(os.path.dirname(os.path.dirname(vj)))
+    nombre_v = os.path.relpath(vj, RAIZ)
+    try:
+        dv = json.load(open(vj, encoding="utf-8"))
+        nv = videomod.comprobar(dv.get("videos"), cc, kitmod.cargar(cc))
+        ev = [n for n in nv if n[1] == "error"]
+        (ok(f"Vídeos: {nombre_v} ({len(dv['videos'])} vídeos, {len(nv)} avisos)") if not ev
+         else error(f"Vídeos: {nombre_v}: {ev[0][0]} · {ev[0][2]}", "Ejecuta python3 herramientas/video.py <cliente> --comprobar."))
+    except Exception as e:
+        error(f"Vídeos: {nombre_v} no se puede leer ({e})", "Revisa ese videos.json.")
+vg = open(os.path.join(RAIZ, ".gitignore"), encoding="utf-8").read()
+(ok("Vídeos: lo que instala Remotion (video/node_modules) está fuera de git") if "video/node_modules/" in vg
+ else error("video/node_modules/ no está en .gitignore", "Añade la línea video/node_modules/ a .gitignore."))
+if shutil.which("node"):
+    ok("Vídeos: Node.js instalado (herramientas/video.py puede montar los vídeos)")
+else:
+    aviso("Vídeos: sin Node.js no se montan los vídeos 9:16 (nodejs.org/es/download). Lo demás funciona igual.")
 
 # 10. Tu clave y tu token: solo para tu usuario y nunca en git
 aj = os.path.join(RAIZ, "ajustes", "conexiones.json")

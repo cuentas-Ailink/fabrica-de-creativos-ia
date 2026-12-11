@@ -1,0 +1,244 @@
+{
+  "_nota": "Datos reales, apuntados a mano el 11-12-2026 de la Biblioteca de anuncios de Meta (pública, sin iniciar sesión). Mala Pinta es ficticia; los anunciantes son hamburgueserías reales con un tono parecido (canalla, con humor). Los ganchos se citan solo para ver el patrón: no se copian en los anuncios.",
+  "nota": "Anuncios reales de hamburgueserías de España con tono canalla, vistos en la Biblioteca de anuncios el 11-12-2026. Mala Pinta es un ejemplo ficticio.",
+  "fecha": "2026-12-11",
+  "fuente": "Biblioteca de anuncios de Meta, España, anuncios activos",
+  "busqueda": {
+    "pais": "España",
+    "palabras": [
+      "smash burger",
+      "burger valencia",
+      "goiko",
+      "vicio"
+    ],
+    "anunciantes": 9
+  },
+  "anuncios": [
+    {
+      "id": "A1",
+      "anunciante": "GOIKO",
+      "inicio": "2026-12-04",
+      "fin": null,
+      "formato": "video",
+      "versiones": 3,
+      "angulo": "comparativa",
+      "gancho": "«Aquí ya no manda un Excel, mandáis vosotros»",
+      "texto": "Vídeo de 6 s: la cadena se ríe de sí misma y presenta la carta nueva (carne, pan y carta cambiados).",
+      "cta": "",
+      "oferta": ""
+    },
+    {
+      "id": "A2",
+      "anunciante": "GOIKO",
+      "inicio": "2026-12-04",
+      "fin": null,
+      "formato": "video",
+      "versiones": 3,
+      "angulo": "urgencia",
+      "gancho": "«Si no vienes a probar la carta nueva… te pierdes uno de los comebacks más épicos»",
+      "texto": "Vídeo de 14 s de la carta nueva, con varias versiones por ciudad.",
+      "cta": "Reservar",
+      "oferta": ""
+    },
+    {
+      "id": "A3",
+      "anunciante": "GOIKO",
+      "inicio": "2026-03-16",
+      "fin": null,
+      "formato": "video",
+      "versiones": 1,
+      "angulo": "objecion",
+      "gancho": "«¿Estás ready para GOIKO 100% Gluten Free?»",
+      "texto": "Vídeo de 18 s de un local solo sin gluten (Madrid). Quita la objeción de quien no puede comer gluten.",
+      "cta": "Reservar",
+      "oferta": ""
+    },
+    {
+      "id": "A4",
+      "anunciante": "Delacalle Smash Burger",
+      "inicio": "2026-11-16",
+      "fin": null,
+      "formato": "imagen",
+      "versiones": 1,
+      "angulo": "prueba-social",
+      "gancho": "«Hemos pasado la lista de deudores»",
+      "texto": "Imagen tipo lista: si sale tu nombre, debes una smash a un amigo. Pide que la gente se etiquete.",
+      "cta": "Ver perfil de Instagram",
+      "oferta": ""
+    },
+    {
+      "id": "A5",
+      "anunciante": "Machaka Burger",
+      "inicio": "2026-11-13",
+      "fin": null,
+      "formato": "video",
+      "versiones": 1,
+      "angulo": "objecion",
+      "gancho": "«Tu dieta no tiene por qué enterarse»",
+      "texto": "Vídeo de 47 s de la burger montándose. Ojo: habla de la dieta de quien lo lee (regla de Meta de rasgos personales).",
+      "cta": "Ver perfil de Instagram",
+      "oferta": ""
+    },
+    {
+      "id": "A6",
+      "anunciante": "Somos Garage Burgers",
+      "inicio": "2026-10-21",
+      "fin": null,
+      "formato": "video",
+      "versiones": 3,
+      "angulo": "como-funciona",
+      "gancho": "«Un influencer nos quería cobrar 2.000 € por probar nuestras burgers…»",
+      "texto": "Vídeo de 28 s: como no pagan al influencer, las presentan ellos mismos una a una y preguntan cuál probarías.",
+      "cta": "Ver detalles",
+      "oferta": ""
+    },
+    {
+      "id": "A7",
+      "anunciante": "Somos Garage Burgers",
+      "inicio": "2026-10-21",
+      "fin": null,
+      "formato": "imagen",
+      "versiones": 1,
+      "angulo": "oferta",
+      "gancho": "«Simplemente, de campeonato.»",
+      "texto": "Foto de una burger con su nombre y los ingredientes (doble smash, doble queso, mermelada de bacon).",
+      "cta": "Ver detalles",
+      "oferta": ""
+    },
+    {
+      "id": "A8",
+      "anunciante": "Desbarío Smash Burger",
+      "inicio": "2026-07-13",
+      "fin": null,
+      "formato": "video",
+      "versiones": 1,
+      "angulo": "como-funciona",
+      "gancho": "«Tu smash favorita directa al sofá»",
+      "texto": "Vídeo de 14 s: se pide por Glovo de 20:00 a 23:30. Cierra con «Ensúciate y disfruta».",
+      "cta": "Más información",
+      "oferta": ""
+    },
+    {
+      "id": "A9",
+      "anunciante": "Temple Smash Burger",
+      "inicio": "2026-11-12",
+      "fin": null,
+      "formato": "imagen",
+      "versiones": 1,
+      "angulo": "oferta",
+      "gancho": "«¿Una burger por menos de 10 €? ¡Sí!»",
+      "texto": "Foto de la bacon cheeseburger nueva con sus ingredientes y el precio por debajo de 10 €.",
+      "cta": "",
+      "oferta": "Menos de 10 €"
+    },
+    {
+      "id": "A10",
+      "anunciante": "labocaaguavalladolid",
+      "inicio": "2026-11-03",
+      "fin": null,
+      "formato": "video",
+      "versiones": 1,
+      "angulo": "oferta",
+      "gancho": "«¿Quién ha dicho que darse un homenaje tiene que salir caro?»",
+      "texto": "Vídeo de 12 s: de lunes a jueves, burger promo por 10 € a elegir entre 14. Cierra con «cero excusas».",
+      "cta": "Ver perfil de Instagram",
+      "oferta": "Burger por 10 € de lunes a jueves"
+    },
+    {
+      "id": "A11",
+      "anunciante": "Atípicoavila",
+      "inicio": "2026-11-27",
+      "fin": null,
+      "formato": "imagen",
+      "versiones": 1,
+      "angulo": "prueba-social",
+      "gancho": "«No todas las hamburguesas merecen una foto. Esta sí.»",
+      "texto": "Foto cercana de una burger con carne madurada; texto corto con actitud.",
+      "cta": "Reservar",
+      "oferta": ""
+    },
+    {
+      "id": "A12",
+      "anunciante": "singular_smashburger",
+      "inicio": "2026-11-19",
+      "fin": null,
+      "formato": "video",
+      "versiones": 1,
+      "angulo": "urgencia",
+      "gancho": "«La burger de otoño os está flipando… y no nos extraña»",
+      "texto": "Vídeo de 16 s de la burger de temporada, disponible por tiempo limitado.",
+      "cta": "",
+      "oferta": "Tiempo limitado"
+    },
+    {
+      "id": "A13",
+      "anunciante": "Mi Barrio Hamburguesería Barcelona",
+      "inicio": "2026-03-21",
+      "fin": null,
+      "formato": "imagen",
+      "versiones": 1,
+      "angulo": "oferta",
+      "gancho": "«¿Te apetece una burger TOP hoy?»",
+      "texto": "Smash con carne argentina, dirección y «escríbenos y te reservamos mesa hoy». Tono neutro.",
+      "cta": "Ver perfil de Instagram",
+      "oferta": ""
+    },
+    {
+      "id": "A14",
+      "anunciante": "Glovo",
+      "inicio": "2026-11-17",
+      "fin": null,
+      "formato": "imagen",
+      "versiones": 6,
+      "angulo": "dolor",
+      "gancho": "«Hay decisiones difíciles. Esta no.»",
+      "texto": "Campaña de la plataforma con la palabra «VICIO» enorme: comer algo potente como decisión fácil.",
+      "cta": "Pedir ahora",
+      "oferta": ""
+    }
+  ],
+  "ideas": [
+    {
+      "angulo": "prueba-social",
+      "gancho": "«Etiqueta al que te debe una doble.» Que lo comparta la gente, no la marca.",
+      "porque": "Las marcas con más rollo no hablan de sí mismas: hacen que la gente se etiquete (A4, lista de deudores) o convierten el antojo en una decisión fácil (A14, 6 versiones). Mala Pinta no tenía ninguna pieza para compartir.",
+      "basado_en": [
+        "A4",
+        "A14"
+      ]
+    },
+    {
+      "angulo": "objecion",
+      "gancho": "«¿Fotos bonitas? No nos dio tiempo.» La marca se ríe de sí misma.",
+      "porque": "GOIKO se burla de su propio Excel (A1, 3 versiones a la semana de salir) y Garage Burgers se ríe de los influencers (A6, 3 versiones desde octubre). Reírse de uno mismo encaja con «tiene mala pinta, sabe a gloria».",
+      "basado_en": [
+        "A1",
+        "A6"
+      ]
+    },
+    {
+      "angulo": "oferta",
+      "gancho": "La smash simple, 8,50 €, dicha sin rodeos: «Tú verás».",
+      "porque": "De los que llevan más de 30 días activos, más de la mitad son de precio (A9, A10, A13) y los que aguantan dicen una cifra por debajo de 10 €. Mala Pinta tiene la simple a 8,50 €: mejor gancho que la doble a 10,90 €.",
+      "basado_en": [
+        "A9",
+        "A10",
+        "A13"
+      ]
+    },
+    {
+      "angulo": "testimonio",
+      "gancho": "Testimonio, antes y después del viernes y preguntas: lo que nadie hace.",
+      "porque": "Ningún competidor usa testimonio, antes-después ni preguntas frecuentes. Mala Pinta tiene reseñas con gracia («me comí dos»): ahí está su hueco, no en competir en vídeo.",
+      "basado_en": []
+    },
+    {
+      "angulo": "objecion",
+      "gancho": "No hacer: nada de «tu dieta», «tu barriga» ni de cuerpos.",
+      "porque": "A5 habla de la dieta de quien lo lee: Meta lo trata como rasgo personal y puede rechazarlo. El humor de Mala Pinta va contra sí misma, nunca contra quien lo lee.",
+      "basado_en": [
+        "A5"
+      ]
+    }
+  ]
+}

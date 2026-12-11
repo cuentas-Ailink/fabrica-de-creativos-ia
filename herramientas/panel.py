@@ -191,7 +191,9 @@ def info_cliente(carpeta):
                 api = {}
         lotes.append({"fecha": os.path.basename(d), "png": png, "errores": rv.get("errores"), "avisos": rv.get("avisos"),
                       "creativos": rv.get("creativos"), "galeria": f"/ver/clientes/{nombre}/lotes/{os.path.basename(d)}/galeria.html"
-                      if os.path.exists(os.path.join(d, "galeria.html")) else "", "coste": api.get("coste_aproximado")})
+                      if os.path.exists(os.path.join(d, "galeria.html")) else "", "coste": api.get("coste_aproximado"),
+                      "videos": f"/ver/clientes/{nombre}/lotes/{os.path.basename(d)}/video/videos.html"
+                      if os.path.exists(os.path.join(d, "video", "videos.html")) else ""})
     fotos = []
     if k:
         for i, f in k["fotos"].items():

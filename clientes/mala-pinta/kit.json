@@ -1,0 +1,118 @@
+{
+ "formato": "kit-de-marca/2",
+ "marca": {
+  "nombre": "Mala Pinta",
+  "nombre_corto": "Mala Pinta",
+  "usuario_instagram": "malapinta.ejemplo"
+ },
+ "colores": {
+  "fondo": "#F7EFE2",
+  "texto": "#17130F",
+  "primario": "#FFB21A",
+  "secundario": "#E8402A",
+  "acento": "#E8402A",
+  "superficie": "#EFE4D2",
+  "claro": "#FFFFFF"
+ },
+ "tipografia": {
+  "titulares": {
+   "familia": "Bungee"
+  },
+  "texto": {
+   "familia": "Archivo"
+  }
+ },
+ "estilo": {
+  "titulares": {
+   "peso": 400,
+   "interlineado": 0.95,
+   "espaciado_em": 0,
+   "mayusculas": true
+  },
+  "etiquetas": {
+   "peso": 800,
+   "espaciado_em": 0.04,
+   "mayusculas": true
+  },
+  "alineacion": "izquierda",
+  "esquinas": 0,
+  "boton": "bloque",
+  "grafismo": "ninguno",
+  "fotos": "a-sangre",
+  "filete": 0,
+  "fondo_destacado": "primario"
+ },
+ "logo": {
+  "archivo": "logo.svg",
+  "simbolo": "simbolo.svg"
+ },
+ "fotos": [
+  {
+   "id": "triple-manos",
+   "archivo": "fotos/triple-manos.jpg",
+   "foco": [
+    0.5,
+    0.45
+   ],
+   "alt": "Smash triple con queso sujetada con las dos manos"
+  },
+  {
+   "id": "doble-pepinillos",
+   "archivo": "fotos/doble-pepinillos.jpg",
+   "foco": [
+    0.5,
+    0.55
+   ],
+   "alt": "Doble smash con pepinillos sobre fondo oscuro"
+  },
+  {
+   "id": "bacon-queso",
+   "archivo": "fotos/bacon-queso.jpg",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "alt": "Hamburguesa con bacon y queso fundido sobre negro"
+  },
+  {
+   "id": "brioche-tabla",
+   "archivo": "fotos/brioche-tabla.jpg",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "alt": "Hamburguesa en pan brioche sobre tabla, con luz natural"
+  },
+  {
+   "id": "doble-salsa",
+   "archivo": "fotos/doble-salsa.jpg",
+   "foco": [
+    0.5,
+    0.5
+   ],
+   "alt": "Doble hamburguesa con salsa sobre fondo oscuro"
+  }
+ ],
+ "frases": {
+  "lema": "Tiene mala pinta. Sabe a gloria."
+ },
+ "tono": {
+  "trato": "tú",
+  "palabras_si": [
+   "smash",
+   "aplastada",
+   "plancha",
+   "cheddar",
+   "sin vergüenza",
+   "Ruzafa"
+  ],
+  "palabras_no": [
+   "gourmet",
+   "premium",
+   "experiencia",
+   "irresistible",
+   "exquisita",
+   "tu mejor versión"
+  ]
+ }
+}
