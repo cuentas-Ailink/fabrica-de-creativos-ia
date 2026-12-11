@@ -1,0 +1,555 @@
+{
+  "cliente": "mala-pinta",
+  "fecha": "2026-12-11",
+  "nombre": "Lote semana 50 · menú doble a 14,90 €",
+  "ejemplo": true,
+  "url": "https://malapinta.example/pedir",
+  "oferta": "Menú doble, 14,90 €: doble smash, patatas y bebida (precios de ejemplo)",
+  "creativos": [
+    {
+      "id": "C01",
+      "angulo": "dolor",
+      "plantilla": "foto-franja",
+      "fondo": "oscuro",
+      "foto": "triple-manos",
+      "formatos": [
+        "cuadrado",
+        "historia"
+      ],
+      "imagen": {
+        "antetitulo": "Ruzafa · Valencia",
+        "titular": "La de siempre ya no te dice *nada*.",
+        "subtitulo": "Aquí la carne se aplasta a mano.",
+        "cta": "Pide tu smash"
+      },
+      "anuncio": {
+        "titular": "Smash aplastada a mano",
+        "texto_principal": "La de siempre ya no te dice nada. Aquí la carne se aplasta a mano en la plancha, con cheddar fundido y pan de patata.",
+        "descripcion": "Ruzafa · Valencia",
+        "cta": "Pedir ahora"
+      },
+      "foco": [
+        0.5,
+        0.45
+      ]
+    },
+    {
+      "id": "C02",
+      "angulo": "dolor",
+      "plantilla": "tipografica",
+      "fondo": "primario",
+      "juego": "gigante",
+      "formatos": [
+        "vertical",
+        "historia"
+      ],
+      "imagen": {
+        "titular": "Pan blando. Carne triste. *Basta.*",
+        "subtitulo": "Smash aplastada a mano, al momento.",
+        "cta": "Pide tu smash"
+      },
+      "anuncio": {
+        "titular": "Basta de hamburguesas tristes",
+        "texto_principal": "Pan blando, carne triste. Aquí no: smash aplastada a mano en la plancha, cheddar fundido y pan de patata.",
+        "descripcion": "Para llevar o a domicilio",
+        "cta": "Pedir ahora"
+      }
+    },
+    {
+      "id": "C03",
+      "angulo": "oferta",
+      "plantilla": "precio",
+      "fondo": "oscuro",
+      "foto": "doble-salsa",
+      "formatos": [
+        "cuadrado",
+        "historia"
+      ],
+      "imagen": {
+        "antetitulo": "Menú doble",
+        "producto": "Doble smash, patatas y bebida",
+        "precio": "14,90",
+        "unidad": "€",
+        "detalle": "Dos carnes y doble cheddar",
+        "cta": "Pide el menú doble"
+      },
+      "anuncio": {
+        "titular": "Menú doble por 14,90 €",
+        "texto_principal": "Doble smash con dos carnes y doble cheddar, patatas y bebida. 14,90 €. Para comer aquí, para llevar o a domicilio.",
+        "descripcion": "Mala Pinta · Ruzafa",
+        "cta": "Pedir ahora"
+      }
+    },
+    {
+      "id": "C04",
+      "angulo": "oferta",
+      "plantilla": "beneficios",
+      "fondo": "claro",
+      "foto": "doble-pepinillos",
+      "formatos": [
+        "cuadrado",
+        "vertical"
+      ],
+      "imagen": {
+        "antetitulo": "Menú doble · 14,90 €",
+        "titular": "Lo que lleva, sin letra pequeña",
+        "puntos": [
+          "Dos carnes y doble cheddar",
+          "Patatas",
+          "Bebida"
+        ],
+        "cta": "Pide el menú doble"
+      },
+      "anuncio": {
+        "titular": "Doble, patatas y bebida",
+        "texto_principal": "El menú doble lleva dos carnes aplastadas a mano, doble cheddar, patatas y bebida. Todo por 14,90 €.",
+        "descripcion": "Menú doble, 14,90 €",
+        "cta": "Pedir ahora"
+      }
+    },
+    {
+      "id": "C05",
+      "angulo": "prueba-social",
+      "plantilla": "dato",
+      "fondo": "secundario",
+      "juego": "trama",
+      "formatos": [
+        "cuadrado",
+        "historia"
+      ],
+      "imagen": {
+        "antetitulo": "En Google",
+        "cifra": "4,8",
+        "de": "de 5",
+        "titular": "326 reseñas. Mala pinta, buena nota.",
+        "cta": "Pide tu smash"
+      },
+      "anuncio": {
+        "titular": "4,8 en Google",
+        "texto_principal": "326 reseñas y una media de 4,8. Tiene mala pinta, sabe a gloria: compruébalo tú.",
+        "descripcion": "Mala Pinta · Ruzafa",
+        "cta": "Pedir ahora"
+      },
+      "ejemplo": "La nota y las reseñas son de ejemplo: en un cliente real, las del día."
+    },
+    {
+      "id": "C06",
+      "angulo": "objecion",
+      "plantilla": "pregunta",
+      "fondo": "claro",
+      "formatos": [
+        "cuadrado",
+        "vertical"
+      ],
+      "imagen": {
+        "pregunta": "¿Fotos bonitas? No nos dio tiempo.",
+        "respuesta": "Estábamos aplastando carne.",
+        "cta": "Pide tu smash"
+      },
+      "anuncio": {
+        "titular": "¿Fotos bonitas? No nos dio tiempo",
+        "texto_principal": "Estábamos aplastando carne a mano en la plancha. Cheddar fundido, pan de patata y cero postureo.",
+        "descripcion": "Smash desde 8,50 €",
+        "cta": "Pedir ahora"
+      },
+      "competencia": [
+        "A1",
+        "A6"
+      ]
+    },
+    {
+      "id": "C07",
+      "angulo": "oferta",
+      "plantilla": "tipografica",
+      "fondo": "oscuro",
+      "formatos": [
+        "vertical",
+        "historia"
+      ],
+      "imagen": {
+        "titular": "La simple, *8,50 €*. Tú verás.",
+        "subtitulo": "Una carne, cheddar, cebolla y pepinillo.",
+        "cta": "Pide tu smash"
+      },
+      "anuncio": {
+        "titular": "La simple, 8,50 €",
+        "texto_principal": "Una carne aplastada a mano, cheddar, cebolla y pepinillo. 8,50 €. Tú verás.",
+        "descripcion": "Doble, 10,90 €",
+        "cta": "Pedir ahora"
+      },
+      "competencia": [
+        "A9",
+        "A10",
+        "A13"
+      ]
+    },
+    {
+      "id": "C08",
+      "angulo": "urgencia",
+      "plantilla": "horarios",
+      "fondo": "oscuro",
+      "formatos": [
+        "cuadrado",
+        "historia"
+      ],
+      "imagen": {
+        "titular": "Hasta las 00:00.",
+        "grupos": [
+          {
+            "dias": "Martes a domingo",
+            "hora": "13:00-16:00"
+          },
+          {
+            "dias": "Martes a domingo",
+            "hora": "20:00-00:00"
+          }
+        ],
+        "cta": "Pide antes del cierre"
+      },
+      "anuncio": {
+        "titular": "Hasta las 00:00",
+        "texto_principal": "De martes a domingo, de 13:00 a 16:00 y de 20:00 a 00:00. Pide tu smash antes de que apaguemos la plancha.",
+        "descripcion": "Lunes, cerrado",
+        "cta": "Pedir ahora"
+      },
+      "ejemplo": "Horario de ejemplo: en un cliente real, el suyo."
+    },
+    {
+      "id": "C09",
+      "angulo": "antes-despues",
+      "plantilla": "antes-despues",
+      "fondo": "claro",
+      "formatos": [
+        "cuadrado",
+        "vertical"
+      ],
+      "imagen": {
+        "antes": {
+          "etiqueta": "Antes",
+          "titulo": "El viernes de siempre",
+          "puntos": [
+            "Pan blando",
+            "Carne gris",
+            "Para olvidar"
+          ]
+        },
+        "despues": {
+          "etiqueta": "Ahora",
+          "titulo": "Viernes de Mala Pinta",
+          "puntos": [
+            "Aplastada a mano",
+            "Pan de patata",
+            "Para repetir"
+          ]
+        },
+        "cta": "Pide tu smash"
+      },
+      "anuncio": {
+        "titular": "Cambia el plan del viernes",
+        "texto_principal": "El viernes de siempre: pan blando y carne gris. El de Mala Pinta: smash aplastada a mano, cheddar y pan de patata.",
+        "descripcion": "Smash desde 8,50 €",
+        "cta": "Pedir ahora"
+      }
+    },
+    {
+      "id": "C10",
+      "angulo": "testimonio",
+      "plantilla": "testimonio",
+      "fondo": "oscuro",
+      "foto": "triple-manos",
+      "formatos": [
+        "cuadrado",
+        "historia"
+      ],
+      "imagen": {
+        "cita": "Tiene una pinta *horrible* y me comí dos.",
+        "nombre": "Marta G.",
+        "detalle": "De Ruzafa",
+        "cta": "Pide tu smash"
+      },
+      "anuncio": {
+        "titular": "«Me comí dos»",
+        "texto_principal": "«Tiene una pinta horrible y me comí dos. No digo más.» Marta, de Ruzafa. Ven a comprobarlo.",
+        "descripcion": "Mala Pinta · Ruzafa",
+        "cta": "Pedir ahora"
+      },
+      "foco": [
+        0.5,
+        0.45
+      ],
+      "ejemplo": "Testimonio de ejemplo: en un cliente real, una reseña real y con permiso."
+    },
+    {
+      "id": "C11",
+      "angulo": "comparativa",
+      "plantilla": "comparativa",
+      "fondo": "lino",
+      "formatos": [
+        "cuadrado",
+        "vertical"
+      ],
+      "imagen": {
+        "titular": "No todas son iguales",
+        "columnas": [
+          "Mala Pinta",
+          "La de siempre"
+        ],
+        "filas": [
+          [
+            "La carne",
+            "Aplastada a mano",
+            "Ya hecha"
+          ],
+          [
+            "El pan",
+            "De patata",
+            "El de bolsa"
+          ],
+          [
+            "El cheddar",
+            "Fundido en la plancha",
+            "En lámina fría"
+          ]
+        ],
+        "nota": "",
+        "cta": "Pide tu smash"
+      },
+      "anuncio": {
+        "titular": "No todas son iguales",
+        "texto_principal": "Carne aplastada a mano en la plancha, cheddar fundido y pan de patata. La diferencia se ve. Y se come.",
+        "descripcion": "Smash desde 8,50 €",
+        "cta": "Pedir ahora"
+      }
+    },
+    {
+      "id": "C12",
+      "angulo": "como-funciona",
+      "plantilla": "pasos",
+      "fondo": "claro",
+      "foto": "brioche-tabla",
+      "formatos": [
+        "cuadrado",
+        "vertical",
+        "historia"
+      ],
+      "imagen": {
+        "antetitulo": "Así se pide",
+        "titular": "Tres pasos y a morder",
+        "pasos": [
+          {
+            "titulo": "Elige",
+            "texto": "Simple, doble o triple."
+          },
+          {
+            "titulo": "Pide",
+            "texto": "Aquí, para llevar o a domicilio."
+          },
+          {
+            "titulo": "Muerde",
+            "texto": "Con las dos manos."
+          }
+        ],
+        "cta": "Pide tu smash"
+      },
+      "anuncio": {
+        "titular": "Así se pide tu smash",
+        "texto_principal": "Elige tu smash, pídela para comer aquí, para llevar o a domicilio, y muerde con las dos manos. Desde 8,50 €.",
+        "descripcion": "Smash desde 8,50 €",
+        "cta": "Pedir ahora"
+      }
+    },
+    {
+      "id": "C13",
+      "angulo": "faq",
+      "plantilla": "faq",
+      "fondo": "lino",
+      "foto": "doble-pepinillos",
+      "formatos": [
+        "vertical",
+        "historia"
+      ],
+      "imagen": {
+        "titular": "Lo que siempre nos preguntan",
+        "preguntas": [
+          {
+            "p": "¿Qué lleva la simple?",
+            "r": "Una carne, cheddar, cebolla y pepinillo."
+          },
+          {
+            "p": "¿Hay a domicilio?",
+            "r": "Sí. Y para llevar."
+          },
+          {
+            "p": "¿Y el menú doble?",
+            "r": "14,90 €, con patatas y bebida."
+          }
+        ],
+        "cta": "Pide el menú doble"
+      },
+      "anuncio": {
+        "titular": "Lo que siempre nos preguntan",
+        "texto_principal": "La simple lleva una carne, cheddar, cebolla y pepinillo. Hay a domicilio y para llevar. Menú doble, 14,90 €.",
+        "descripcion": "Menú doble, 14,90 €",
+        "cta": "Ver menú"
+      }
+    },
+    {
+      "id": "C14",
+      "angulo": "como-funciona",
+      "plantilla": "carrusel",
+      "formatos": [
+        "carrusel"
+      ],
+      "imagen": {
+        "laminas": [
+          {
+            "tipo": "portada",
+            "titular": "Smash, del uno al tres",
+            "subtitulo": "Elige cuántas carnes.",
+            "foto": "doble-salsa"
+          },
+          {
+            "tipo": "punto",
+            "numero": "1",
+            "titular": "Simple · 8,50 €",
+            "texto": "Una carne, cheddar, cebolla y pepinillo.",
+            "foto": "brioche-tabla"
+          },
+          {
+            "tipo": "punto",
+            "numero": "2",
+            "titular": "Doble · 10,90 €",
+            "texto": "Dos carnes y doble cheddar.",
+            "foto": "doble-pepinillos"
+          },
+          {
+            "tipo": "punto",
+            "numero": "3",
+            "titular": "Triple · 13,50 €",
+            "texto": "Tres carnes y triple cheddar.",
+            "foto": "triple-manos"
+          },
+          {
+            "tipo": "cierre",
+            "titular": "¿Cuántas carnes hoy?",
+            "texto": "Patatas, 3,50 €. Menú doble, 14,90 €.",
+            "cta": "Pide tu smash"
+          }
+        ]
+      },
+      "anuncio": {
+        "titular": "Simple, doble o triple",
+        "texto_principal": "Simple 8,50 €, doble 10,90 €, triple 13,50 €. Todas aplastadas a mano en la plancha, con cheddar y pan de patata.",
+        "descripcion": "Smash desde 8,50 €",
+        "cta": "Ver menú"
+      }
+    },
+    {
+      "id": "C15",
+      "angulo": "prueba-social",
+      "plantilla": "tipografica",
+      "fondo": "primario",
+      "juego": "firma",
+      "formatos": [
+        "vertical",
+        "historia"
+      ],
+      "imagen": {
+        "titular": "Etiqueta al que te debe una *doble*.",
+        "subtitulo": "Y que pague él.",
+        "cta": "Pide tu doble"
+      },
+      "anuncio": {
+        "titular": "¿Quién te debe una doble?",
+        "texto_principal": "Etiqueta al que te debe una doble smash. Y que pague él: 10,90 €, dos carnes y doble cheddar.",
+        "descripcion": "Mala Pinta · Ruzafa",
+        "cta": "Pedir ahora"
+      },
+      "competencia": [
+        "A4",
+        "A14"
+      ]
+    },
+    {
+      "id": "C16",
+      "angulo": "objecion",
+      "plantilla": "foto-panel",
+      "fondo": "secundario",
+      "foto": "doble-salsa",
+      "juego": "ventana",
+      "formatos": [
+        "cuadrado",
+        "historia"
+      ],
+      "imagen": {
+        "titular": "Tiene mala pinta. Sabe a *gloria*.",
+        "subtitulo": "Smash, cheddar y pan de patata.",
+        "cta": "Pide tu smash"
+      },
+      "anuncio": {
+        "titular": "Tiene mala pinta",
+        "texto_principal": "Tiene mala pinta, sabe a gloria. Smash aplastada a mano, cheddar fundido y pan de patata. Sin vergüenza.",
+        "descripcion": "Smash desde 8,50 €",
+        "cta": "Pedir ahora"
+      }
+    }
+  ],
+  "revision_claude": [
+    {
+      "id": "C03",
+      "campo": "formatos",
+      "antes": "cuadrado, vertical, historia",
+      "despues": "cuadrado, historia",
+      "motivo": "«14,90 €» en Bungee no cabe en vertical; el precio en vertical ya lo lleva C15."
+    },
+    {
+      "id": "C06",
+      "campo": "imagen.pregunta y respuesta",
+      "antes": "Esta aplasta la carne a mano, en la plancha. Y se nota.",
+      "despues": "«¿Otra smash más?» · «A mano, en la plancha. Y se nota.»",
+      "motivo": "«Hamburguesería» en Bungee no dejaba crecer la pregunta (protagonista a 90 px)."
+    },
+    {
+      "id": "C08",
+      "campo": "imagen",
+      "antes": "antetitulo + titular + nota (22 palabras)",
+      "despues": "solo titular y horario",
+      "motivo": "22 palabras ocupaban el 38 % de la imagen; el horario es el protagonista."
+    },
+    {
+      "id": "C06",
+      "campo": "imagen",
+      "antes": "{\"pregunta\": \"¿Otra smash *más*?\", \"respuesta\": \"A mano, en la plancha. Y se nota.\", \"cta\": \"Pide tu smash\"}",
+      "despues": "{\"pregunta\": \"¿Fotos bonitas? *No* nos dio tiempo.\", \"respuesta\": \"Estábamos aplastando carne.\", \"cta\": \"Pide tu smash\"}",
+      "motivo": "Idea de competencia (A1, A6): la marca se ríe de sí misma en vez de la pregunta genérica."
+    },
+    {
+      "id": "C07",
+      "campo": "imagen",
+      "antes": "{\"titular\": \"¿Cara? Doble smash, *10,90 €*.\", \"subtitulo\": \"Dos carnes y doble cheddar.\", \"cta\": \"Pide tu doble\"}",
+      "despues": "{\"titular\": \"La simple, *8,50 €*. Tú verás.\", \"subtitulo\": \"Una carne, cheddar, cebolla y pepinillo.\", \"cta\": \"Pide tu smash\"}",
+      "motivo": "Idea de competencia (A9, A10, A13): los anuncios de precio que aguantan dicen una cifra por debajo de 10 €; la simple a 8,50 € es mejor gancho que «¿Cara?»."
+    },
+    {
+      "id": "C15",
+      "campo": "imagen",
+      "antes": "{\"antetitulo\": \"Menú doble\", \"cifra\": \"14,90\", \"de\": \"€\", \"titular\": \"Doble smash, patatas y bebida.\", \"cta\": \"Pide el menú doble\"}",
+      "despues": "{\"titular\": \"Etiqueta al que te debe una *doble*.\", \"subtitulo\": \"Y que pague él.\", \"cta\": \"Pide tu doble\"}",
+      "motivo": "Idea de competencia (A4, A14): pieza para que la gente se etiquete; el precio del menú ya está en C03 y C04."
+    },
+    {
+      "id": "C06",
+      "campo": "imagen.pregunta",
+      "antes": "¿Fotos bonitas? *No* nos dio tiempo.",
+      "despues": "¿Fotos bonitas? No nos dio tiempo.",
+      "motivo": "La caja roja de «No» pisaba la línea de arriba."
+    },
+    {
+      "id": "C07",
+      "campo": "plantilla",
+      "antes": "foto-panel + bacon-queso",
+      "despues": "tipografica, fondo oscuro",
+      "motivo": "El panel tapaba casi toda la hamburguesa y la foto lleva bacon, que la simple no lleva."
+    }
+  ]
+}

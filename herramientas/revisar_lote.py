@@ -281,7 +281,10 @@ def revisar(carpeta_lote, usar_medidas=True, guardar=True):
         if c.get("caduca"):
             try:
                 d = datetime.date.fromisoformat(c["caduca"])
-                nivel = "error" if d < hoy else "aviso"
+                # En un cliente de ejemplo (ficticio, `<!-- Ejemplo` en cliente.md) los datos con fecha son de mentira:
+                # que caduquen con el calendario no debe bloquear la demo. En un cliente real, sí es un error.
+                ejemplo_cliente = cliente_txt.lstrip().startswith("<!-- Ejemplo")
+                nivel = "error" if d < hoy and not ejemplo_cliente else "aviso"
                 nota(cid, nivel, "caduca", f"Lleva datos con fecha (plazas, horarios). {'Ya caducó' if d < hoy else 'Caduca'} el {d.strftime('%d/%m/%Y')}: compruébalos el día que se publique.")
             except ValueError:
                 nota(cid, "aviso", "caduca", "La fecha de «caduca» no es AAAA-MM-DD.")

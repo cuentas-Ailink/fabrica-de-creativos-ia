@@ -1,0 +1,421 @@
+{
+ "lote": "2026-12-11",
+ "revisado": "2026-12-11T05:51:44",
+ "totales": {
+  "comprobaciones": 999,
+  "errores": 0,
+  "avisos": 16,
+  "creativos": 16
+ },
+ "por_creativo": {
+  "C01": [],
+  "C02": [],
+  "C03": [
+   {
+    "nivel": "aviso",
+    "campo": "precio",
+    "mensaje": "En cuadrado, «precio» se ha encogido al 59 %: quedaría mejor más corto."
+   },
+   {
+    "nivel": "aviso",
+    "campo": "precio",
+    "mensaje": "En historia, «precio» se ha encogido al 61 %: quedaría mejor más corto."
+   }
+  ],
+  "C04": [],
+  "C05": [
+   {
+    "nivel": "aviso",
+    "campo": "ejemplo",
+    "mensaje": "La nota y las reseñas son de ejemplo: en un cliente real, las del día."
+   },
+   {
+    "nivel": "aviso",
+    "campo": "logo",
+    "mensaje": "En cuadrado, el logo mide 133 × 68 px: casi no se ve (mínimo 140 × 40)."
+   }
+  ],
+  "C06": [
+   {
+    "nivel": "aviso",
+    "campo": "logo",
+    "mensaje": "En cuadrado, el logo mide 133 × 68 px: casi no se ve (mínimo 140 × 40)."
+   }
+  ],
+  "C07": [],
+  "C08": [
+   {
+    "nivel": "aviso",
+    "campo": "ejemplo",
+    "mensaje": "Horario de ejemplo: en un cliente real, el suyo."
+   },
+   {
+    "nivel": "aviso",
+    "campo": "logo",
+    "mensaje": "En cuadrado, el logo mide 133 × 68 px: casi no se ve (mínimo 140 × 40)."
+   },
+   {
+    "nivel": "aviso",
+    "campo": "jerarquia",
+    "mensaje": "En cuadrado, la letra más grande es solo 1.93 veces la siguiente: sin un protagonista claro (mejor 2 veces o más)."
+   },
+   {
+    "nivel": "aviso",
+    "campo": "jerarquia",
+    "mensaje": "En cuadrado, el protagonista sale a 139 px: sin foto, el texto es la imagen y tiene que verse desde lejos (acórtalo)."
+   },
+   {
+    "nivel": "aviso",
+    "campo": "jerarquia",
+    "mensaje": "En historia, la letra más grande es solo 1.62 veces la siguiente: sin un protagonista claro (mejor 2 veces o más)."
+   },
+   {
+    "nivel": "aviso",
+    "campo": "jerarquia",
+    "mensaje": "En historia, el protagonista sale a 136 px: sin foto, el texto es la imagen y tiene que verse desde lejos (acórtalo)."
+   }
+  ],
+  "C09": [
+   {
+    "nivel": "aviso",
+    "campo": "logo",
+    "mensaje": "En cuadrado, el logo mide 133 × 68 px: casi no se ve (mínimo 140 × 40)."
+   }
+  ],
+  "C10": [
+   {
+    "nivel": "aviso",
+    "campo": "ejemplo",
+    "mensaje": "Testimonio de ejemplo: en un cliente real, una reseña real y con permiso."
+   }
+  ],
+  "C11": [
+   {
+    "nivel": "aviso",
+    "campo": "logo",
+    "mensaje": "En cuadrado, el logo mide 133 × 68 px: casi no se ve (mínimo 140 × 40)."
+   }
+  ],
+  "C12": [],
+  "C13": [],
+  "C14": [],
+  "C15": [],
+  "C16": [
+   {
+    "nivel": "aviso",
+    "campo": "logo",
+    "mensaje": "En cuadrado, el logo mide 133 × 68 px: casi no se ve (mínimo 140 × 40)."
+   }
+  ]
+ },
+ "contraste": [
+  {
+   "tema": "claro",
+   "par": "Texto sobre el fondo",
+   "colores": [
+    "#17130F",
+    "#F7EFE2"
+   ],
+   "ratio": 16.19,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "claro",
+   "par": "Texto secundario sobre el fondo",
+   "colores": [
+    "#4D4842",
+    "#F7EFE2"
+   ],
+   "ratio": 7.93,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "claro",
+   "par": "Texto del botón sobre el botón",
+   "colores": [
+    "#FFFFFF",
+    "#17130F"
+   ],
+   "ratio": 18.48,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "claro",
+   "par": "Botón sobre el fondo",
+   "colores": [
+    "#17130F",
+    "#F7EFE2"
+   ],
+   "ratio": 16.19,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "claro",
+   "par": "Palabras marcadas sobre el fondo (letra grande)",
+   "colores": [
+    "#E8402A",
+    "#F7EFE2"
+   ],
+   "ratio": 3.54,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "lino",
+   "par": "Texto sobre el fondo",
+   "colores": [
+    "#17130F",
+    "#FFFFFF"
+   ],
+   "ratio": 18.48,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "lino",
+   "par": "Texto secundario sobre el fondo",
+   "colores": [
+    "#4F4C49",
+    "#FFFFFF"
+   ],
+   "ratio": 8.53,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "lino",
+   "par": "Texto del botón sobre el botón",
+   "colores": [
+    "#FFFFFF",
+    "#17130F"
+   ],
+   "ratio": 18.48,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "lino",
+   "par": "Botón sobre el fondo",
+   "colores": [
+    "#17130F",
+    "#FFFFFF"
+   ],
+   "ratio": 18.48,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "lino",
+   "par": "Palabras marcadas sobre el fondo (letra grande)",
+   "colores": [
+    "#E8402A",
+    "#FFFFFF"
+   ],
+   "ratio": 4.04,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "oscuro",
+   "par": "Texto sobre el fondo",
+   "colores": [
+    "#FFFFFF",
+    "#17130F"
+   ],
+   "ratio": 18.48,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "oscuro",
+   "par": "Texto secundario sobre el fondo",
+   "colores": [
+    "#D1D0CF",
+    "#17130F"
+   ],
+   "ratio": 12.0,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "oscuro",
+   "par": "Texto del botón sobre el botón",
+   "colores": [
+    "#17130F",
+    "#FFB21A"
+   ],
+   "ratio": 10.24,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "oscuro",
+   "par": "Botón sobre el fondo",
+   "colores": [
+    "#FFB21A",
+    "#17130F"
+   ],
+   "ratio": 10.24,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "oscuro",
+   "par": "Palabras marcadas sobre el fondo (letra grande)",
+   "colores": [
+    "#E8402A",
+    "#17130F"
+   ],
+   "ratio": 4.57,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "primario",
+   "par": "Texto sobre el fondo",
+   "colores": [
+    "#17130F",
+    "#FFB21A"
+   ],
+   "ratio": 10.24,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "primario",
+   "par": "Texto secundario sobre el fondo",
+   "colores": [
+    "#2E2310",
+    "#FFB21A"
+   ],
+   "ratio": 8.53,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "primario",
+   "par": "Texto del botón sobre el botón",
+   "colores": [
+    "#FFFFFF",
+    "#17130F"
+   ],
+   "ratio": 18.48,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "primario",
+   "par": "Botón sobre el fondo",
+   "colores": [
+    "#17130F",
+    "#FFB21A"
+   ],
+   "ratio": 10.24,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "primario",
+   "par": "Palabras marcadas sobre el fondo (letra grande)",
+   "colores": [
+    "#17130F",
+    "#FFB21A"
+   ],
+   "ratio": 10.24,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "secundario",
+   "par": "Texto sobre el fondo",
+   "colores": [
+    "#17130F",
+    "#E8402A"
+   ],
+   "ratio": 4.57,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "secundario",
+   "par": "Texto secundario sobre el fondo",
+   "colores": [
+    "#2C1812",
+    "#E8402A"
+   ],
+   "ratio": 4.17,
+   "minimo": 4.5,
+   "nivel": "aviso"
+  },
+  {
+   "tema": "secundario",
+   "par": "Texto del botón sobre el botón",
+   "colores": [
+    "#FFFFFF",
+    "#17130F"
+   ],
+   "ratio": 18.48,
+   "minimo": 4.5,
+   "nivel": "ok"
+  },
+  {
+   "tema": "secundario",
+   "par": "Botón sobre el fondo",
+   "colores": [
+    "#17130F",
+    "#E8402A"
+   ],
+   "ratio": 4.57,
+   "minimo": 3.0,
+   "nivel": "ok"
+  },
+  {
+   "tema": "secundario",
+   "par": "Palabras marcadas sobre el fondo (letra grande)",
+   "colores": [
+    "#FFFFFF",
+    "#E8402A"
+   ],
+   "ratio": 4.04,
+   "minimo": 3.0,
+   "nivel": "ok"
+  }
+ ],
+ "generales": [],
+ "cobertura": {
+  "angulos": [
+   "antes-despues",
+   "como-funciona",
+   "comparativa",
+   "dolor",
+   "faq",
+   "objecion",
+   "oferta",
+   "prueba-social",
+   "testimonio",
+   "urgencia"
+  ],
+  "formatos": {
+   "cuadrado": 11,
+   "historia": 11,
+   "vertical": 9,
+   "carrusel": 1
+  },
+  "lenguajes": [
+   "A",
+   "B",
+   "C"
+  ],
+  "juegos": {
+   "C02": "gigante",
+   "C05": "trama",
+   "C15": "firma",
+   "C16": "ventana"
+  }
+ },
+ "medido": true
+}
