@@ -1,6 +1,6 @@
 {
  "lote": "2026-12-11",
- "revisado": "2026-12-11T08:47:44",
+ "revisado": "2026-12-11T08:59:43",
  "totales": {
   "comprobaciones": 1001,
   "errores": 0,
@@ -14,12 +14,12 @@
    {
     "nivel": "aviso",
     "campo": "precio",
-    "mensaje": "En cuadrado, «precio» se ha encogido al 59 %: quedaría mejor más corto."
+    "mensaje": "En historia, «precio» se ha encogido al 61 %: quedaría mejor más corto."
    },
    {
     "nivel": "aviso",
     "campo": "precio",
-    "mensaje": "En historia, «precio» se ha encogido al 61 %: quedaría mejor más corto."
+    "mensaje": "En cuadrado, «precio» se ha encogido al 59 %: quedaría mejor más corto."
    }
   ],
   "C04": [],

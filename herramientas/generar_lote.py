@@ -260,8 +260,40 @@ def datos_galeria(carpeta_lote, demo=False, tiempos=None):
     datos = {"lote": lote, "kit": kit_js, "temas": seguro.leer_json(os.path.join(PLANT, "temas.json")),
              "fotos": fs, "focos": focos, "alts": alts, "recortes": recortes(lote, carpeta_cliente), "logo": k["logo"], "revision": rev,
              "csv": hacer_csv(lote, k), "tiempos": tiempos, "demo": demo, "mediciones": mediciones(carpeta_lote),
-             "inteligencia": inteligencia(carpeta_cliente)}
+             "inteligencia": inteligencia(carpeta_cliente), "videos": videos_del_lote(carpeta_lote)}
     return datos, k, lote
+
+
+def videos_del_lote(carpeta_lote):
+    """Los vídeos 9:16 montados para este lote (video.py), para la pestaña «Vídeos» de la galería. None si no hay."""
+    salida = os.path.join(carpeta_lote, "video")
+    csv_ruta = os.path.join(salida, "textos-de-los-videos.csv")
+    if not os.path.exists(csv_ruta):
+        return None
+    ideas = {}
+    pj = os.path.join(carpeta_lote, "videos.json")
+    if os.path.exists(pj):
+        try:
+            ideas = {v.get("id"): v for v in (seguro.leer_json(pj).get("videos") or []) if isinstance(v, dict)}
+        except (seguro.DatosRotos, AttributeError):
+            ideas = {}
+    raiz = os.path.relpath(salida, RAIZ).replace(os.sep, "/")
+    items = []
+    with open(csv_ruta, encoding="utf-8", newline="") as f:
+        for fila in csv.DictReader(f):
+            mp4 = fila.get("archivo") or ""
+            if not mp4 or not os.path.exists(os.path.join(salida, mp4)):
+                continue
+            portada = os.path.splitext(mp4)[0] + ".jpg"
+            v = ideas.get(fila.get("video"), {})
+            items.append({"id": fila.get("video"), "archivo": mp4, "portada": portada if os.path.exists(os.path.join(salida, portada)) else "",
+                          "angulo": fila.get("angulo", ""), "texto_principal": fila.get("texto_principal", ""), "titular": fila.get("titular", ""),
+                          "descripcion": fila.get("descripcion", ""), "cta": fila.get("cta", ""), "ia": fila.get("hecho_con_ia") == "sí",
+                          "referencia": fila.get("referencia", ""), "idea": v.get("idea", ""),
+                          "segundos": round(sum(e.get("dura", 0) for e in v.get("escenas") or []) + (v.get("cierre") or {}).get("dura", 0), 1) or None})
+    if not items:
+        return None
+    return {"desde_lote": "video/", "desde_raiz": raiz + "/", "pagina": "videos.html", "items": items}
 
 
 def inteligencia(carpeta_cliente):

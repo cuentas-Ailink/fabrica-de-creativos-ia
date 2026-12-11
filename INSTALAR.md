@@ -20,11 +20,14 @@ Deja abierta la ventana de la Terminal mientras usas el panel. Para cerrarlo, Ct
 
 El panel te enseña 6 pasos, cada uno dice si ya está hecho, y lo que falta lo instala él con un botón:
 
-1. **Tu ordenador.** Comprueba Python, el navegador que hace las piezas y las letras de cada marca. Si el Mac solo tiene Safari, «Instalar» baja una versión sin ventanas de Chrome dentro de la fábrica (unos 90 MB; no toca nada más). El recortador de fotos (para los anuncios de producto recortado) es opcional.
+1. **Tu ordenador.** Comprueba Python, el navegador que hace las piezas y las letras de cada marca. Si el Mac solo tiene Safari, «Instalar» baja una versión sin ventanas de Chrome dentro de la fábrica (unos 90 MB; no toca nada más). Para los vídeos de Reels hace falta Node.js (gratis, de [nodejs.org](https://nodejs.org/es/download)); con él, «Instalar» pone Remotion dentro de la fábrica. El recortador de fotos (para los anuncios de producto recortado) es opcional.
 2. **Claude.** Quién escribe los ángulos y los textos. Dos opciones:
    - **Con la app de Claude** (sin coste aparte de tu plan Pro o Max): le pides el lote en la app, en la carpeta de la fábrica.
    - **Con tu clave de Claude (API)**: pegas la clave en el panel y el lote se escribe con un botón, sin abrir la app. Se paga por uso en la cuenta de la clave: unos céntimos por lote, y el panel enseña lo que ha costado cada uno. La clave se crea en [platform.claude.com](https://platform.claude.com) → API Keys (empieza por «sk-ant-»); necesita saldo en Billing.
-3. **Tu primer cliente.** Un formulario: el negocio, sus precios, la oferta, sus colores (con la vista previa), sus letras, su logo y sus fotos (arrastrándolas). Vienen cuatro negocios de ejemplo para probar.
+3. **Tu primer cliente.** Tres formas de empezar:
+   - **Ya tiene su marca hecha:** subes su presentación, su manual o kit de marca, su carta, el logo y fotos (PDF, Word, PowerPoint, SVG, PNG o JPG). Con tu clave, Claude rellena la ficha y tú la revisas; con la app de Claude, se guardan en `entrada/` y se lo pides con una frase.
+   - **Rellenarlo a mano:** el negocio, sus precios, la oferta, sus colores (con la vista previa), sus letras, su logo y sus fotos (arrastrándolas).
+   - **Probar con un ejemplo:** negocios de ejemplo con sus anuncios y vídeos ya hechos.
 4. **El primer lote.** Escribe los textos, hace las piezas, las revisa y te abre la galería. No publica nada.
 5. **Meta Ads (opcional).** Pegas un token de Meta de solo lectura y la fábrica baja sola los resultados de cada anuncio, dice cuál funciona y propone qué pausar o variar. **Nunca cambia nada en Meta.** Cómo sacar el token:
    1. [Configuración del negocio](https://business.facebook.com/settings) → **Usuarios del sistema** → Añadir (rol: empleado).
@@ -32,6 +35,8 @@ El panel te enseña 6 pasos, cada uno dice si ya está hecho, y lo que falta lo 
    3. **Generar token**: elige tu app, caducidad «Nunca» y marca el permiso **ads_read**.
    4. Pégalo en el panel y elige la cuenta publicitaria de cada cliente.
 6. **Cada semana, sola.** El texto de la tarea programada para la app de Claude (por ejemplo, el domingo a las 23:00), listo para copiar.
+
+Cada paso acaba con «Siguiente». Al terminar, «Abrir la fábrica» te lleva a la galería: los anuncios, los vídeos (pestaña «Vídeos»), los textos para Meta y la revisión.
 
 ¿Lo dejas a medias? Abre «Abrir fábrica» otro día: sigue donde lo dejaste.
 

@@ -19,7 +19,7 @@ Qué comprueba:
     (sin repetir días si se bajan dos veces) y medir.py los lee. El token nunca sale del panel.
 Sale con 0 si todo va bien.
 """
-import base64, http.server, json, os, shutil, socket, struct, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request, zlib
+import base64, glob, http.client, http.server, json, os, shutil, socket, struct, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request, zlib
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAPIDA = "--rapida" in sys.argv
@@ -78,6 +78,22 @@ class ClaudeFalso(http.server.BaseHTTPRequestHandler):
             return self._json(401, {"type": "error", "error": {"type": "authentication_error", "message": "invalid x-api-key"}})
         if not cuerpo.get("stream"):
             return self._json(200, {"type": "message", "content": [{"type": "text", "text": "hola"}], "usage": {"input_tokens": 10, "output_tokens": 2}})
+        sistema = json.dumps(cuerpo.get("system", []), ensure_ascii=False)
+        if "sacas la ficha" in sistema:   # «Ya tiene su marca»: devuelve la ficha leída
+            Falsos.ficha_pedida = cuerpo
+            ficha = {"nombre": "Pizzería Forno", "perfil": "restaurante-cafeteria", "que_hace": "Pizza napolitana al horno de leña.",
+                     "precios": [{"que": "Margarita", "precio": "9,50", "condiciones": ""}], "colores": {"fondo": "#fff8ee", "texto": "#1A1A1A", "primario": "C8102E", "acento": "#zzz"},
+                     "letras": "archivo", "caracter": "cercano", "trato": "tu", "imagenes": [{"n": 1, "uso": "logo", "alt": "logo"}, {"n": 2, "uso": "foto", "alt": "una pizza"}],
+                     "faltan": ["dirección"], "notas": "Colores sacados del logo."}
+            texto = "```json\n" + json.dumps(ficha, ensure_ascii=False) + "\n```"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.end_headers()
+            for nombre, d in [("message_start", {"type": "message_start", "message": {"usage": {"input_tokens": 3000}}}),
+                              ("content_block_delta", {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": texto}}),
+                              ("message_delta", {"type": "message_delta", "delta": {"stop_reason": "end_turn"}, "usage": {"output_tokens": 400}})]:
+                self.wfile.write(f"event: {nombre}\ndata: {json.dumps(d, ensure_ascii=False)}\n\n".encode())
+            return
         # Primera vez: un lote con un precio inventado. Cuando le devuelven los errores: el lote bueno.
         lote = json.loads(json.dumps(Falsos.lote))
         if len(cuerpo.get("messages", [])) == 1:
@@ -265,6 +281,37 @@ def main():
         t = panel.esperar(r.get("tarea", "")) if cod == 200 else {"estado": "error", "lineas": []}
         comprobar(t["estado"] == "error" and not os.path.exists(os.path.join(copia, "clientes", "bar-la-prueba-2")),
                   "Cliente nuevo: el mismo nombre otra vez no pisa ni duplica")
+
+        # 3b. «Ya tiene su marca»: Claude lee sus archivos y devuelve la ficha para revisarla
+        archivos = [{"nombre": "presentacion.txt", "datos": "data:text/plain;base64," + base64.b64encode("Pizzería Forno. Margarita 9,50 €".encode()).decode()},
+                    {"nombre": "logo.png", "datos": logo}, {"nombre": "pizza.png", "datos": foto}]
+        cod, r = panel.json("/api/cliente/leer", {"archivos": [{"nombre": "carta.doc", "datos": logo}]})
+        comprobar(cod == 400 and "PDF" in r.get("error", ""), "Ya tiene su marca: un .doc antiguo se rechaza con una salida clara")
+        cod, r = panel.json("/api/cliente/leer", {"archivos": archivos})
+        t = panel.esperar(r.get("tarea", "")) if cod == 200 else {"estado": "error", "lineas": [str(r)], "resultado": {}}
+        f = t.get("resultado") or {}
+        usos = {i["nombre"]: i["uso"] for i in f.get("imagenes", [])}
+        comprobar(t["estado"] == "hecho" and f.get("nombre") == "Pizzería Forno" and f["colores"]["primario"] == "#C8102E" and f["colores"]["acento"] == ""
+                  and usos == {"logo.png": "logo", "pizza.png": "foto"} and f["precios"][0]["precio"] == "9,50",
+                  f"Ya tiene su marca: Claude rellena la ficha, logo y foto ({' / '.join(t['lineas'][-2:])})")
+        bloques = (getattr(Falsos, "ficha_pedida", {}) or {}).get("messages", [{}])[0].get("content", [])
+        comprobar(sum(1 for b in bloques if b.get("type") == "image") == 2 and any("9,50" in (b.get("text") or "") for b in bloques),
+                  "Ya tiene su marca: a Claude le llegan el texto y las dos imágenes")
+        cod, r = panel.json("/api/cliente/entrada", {"archivos": archivos})
+        ent = os.path.join(copia, r.get("carpeta", "nada"))
+        comprobar(cod == 200 and r.get("carpeta", "").startswith("entrada/") and sorted(os.listdir(ent)) == ["logo.png", "pizza.png", "presentacion.txt"],
+                  "Sin clave: los archivos se guardan en entrada/ para la app de Claude")
+
+        # 3c. Vídeos: el panel da los trozos que pide Safari (Range)
+        mp4 = sorted(glob.glob(os.path.join(copia, "clientes", "mala-pinta", "lotes", "*", "video", "V01.mp4")))
+        if mp4:
+            rel = os.path.relpath(mp4[-1], copia).replace(os.sep, "/")
+            c = http.client.HTTPConnection("127.0.0.1", p, timeout=10)
+            c.request("GET", "/ver/" + rel, headers={"Range": "bytes=0-99", "Host": f"127.0.0.1:{p}"})
+            rr = c.getresponse(); cuerpo_v = rr.read()
+            comprobar(rr.status == 206 and len(cuerpo_v) == 100 and rr.getheader("Content-Range", "").startswith("bytes 0-99/"), "Vídeos: el panel sirve trozos (Range) para que Safari los reproduzca")
+        _, est = panel.json("/api/estado")
+        comprobar("videos" in est["ordenador"], "Tu ordenador: dice si están Node.js y Remotion para los vídeos")
 
         # 4. Oferta
         cod, r = panel.json("/api/cliente/oferta", {"cliente": "bar-la-prueba", "oferta": "Menú del día a 12,90 € y vermut a 3 €."})

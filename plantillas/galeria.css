@@ -359,3 +359,17 @@ body.modo-solo #app,body.modo-solo .caja{display:none!important}
 .ideas li{background:var(--g-panel);border:1px solid var(--g-line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .ideas span{color:var(--g-mut);font-size:13px} .ideas small{color:var(--g-dim);font-family:var(--g-mono);font-size:11.5px}
 .huecos{margin:0 0 22px;padding-left:18px;color:var(--g-mut);line-height:1.6} .huecos b{color:var(--g-tx);font-weight:500}
+/* Vídeos 9:16 */
+.videos-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;align-items:start}
+.video-g{background:var(--g-panel);border:1px solid var(--g-line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.video-marco{aspect-ratio:9/16;background:#000}
+.video-marco video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.video-info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.video-info header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--g-mut)}
+.video-texto{margin:0;font-size:13.5px}
+.video-info p.mut{margin:0;font-size:12.5px}
+.video-info details summary{cursor:pointer;font-size:12.5px;color:var(--g-mut)}
+.video-info details p{margin:6px 0 0}
+.video-info .btn-mini{align-self:flex-start;text-decoration:none}
+#vid-pagina{text-decoration:none}
+body[data-vista="videos"] .lateral section:not(.bloque-lote):not(.clientes-demo){display:none}

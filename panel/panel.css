@@ -191,3 +191,24 @@ ol.pasos-mano b{color:var(--tinta);font-weight:500}
   .barra .derecha{display:none}
 }
 @media (prefers-reduced-motion:reduce){.progreso i{animation:none;width:100%;opacity:.35}}
+/* Paso 3: tres opciones para empezar */
+.opciones.tres{grid-template-columns:repeat(3,1fr)}
+.opciones.tres .opcion{flex-direction:column;gap:12px;padding:18px 18px 20px}
+@media (max-width:820px){.opciones.tres{grid-template-columns:1fr}.opciones.tres .opcion{flex-direction:row}}
+.zona-marca{margin:4px 0 18px}
+#soltar-marca small{font-size:12.5px}
+.archivos{list-style:none;margin:10px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.archivos li{display:flex;align-items:center;gap:8px;background:var(--blanco);border:1px solid var(--linea2);border-radius:999px;padding:5px 6px 5px 12px;font-size:13.5px}
+.archivos small{color:var(--sec)}
+.archivos button{border:0;background:var(--gris-bg);color:var(--sec);width:22px;height:22px;border-radius:50%;line-height:1}
+/* Siguiente y cierre */
+.pie-paso{display:flex;justify-content:flex-end;border-top:1px solid var(--linea);margin-top:22px;padding-top:16px}
+.final{margin-top:18px;background:var(--blanco);border:1px solid var(--linea);border-radius:var(--radio);padding:24px 26px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.final h2{margin:0 0 4px;font-size:21px;letter-spacing:-.01em}
+.final p.sec{margin:0;max-width:560px}
+.final .etiqueta{margin:0 0 4px;font-size:13px}
+.final.listo{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok)}
+.final.resalta{animation:resalta 1.4s ease}
+@keyframes resalta{0%{box-shadow:0 0 0 0 rgba(20,20,20,.25)}100%{box-shadow:0 0 0 14px rgba(20,20,20,0)}}
+@media (prefers-reduced-motion:reduce){.final.resalta{animation:none}}
+.opcion b{color:var(--tinta)}

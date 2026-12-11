@@ -351,6 +351,14 @@ def main():
     todos = datos["videos"]
     hacer_csv(todos, salida, datos.get("url", ""))
     hacer_pagina(datos, salida, carpeta_cliente, kit)
+    if os.path.exists(os.path.join(lote_dir, "galeria.html")) and os.path.exists(os.path.join(lote_dir, "lote.json")):
+        import generar_lote   # la galería del lote enseña los vídeos en su pestaña «Vídeos»
+        try:
+            generar_lote.montar_galeria(lote_dir, os.path.join(lote_dir, "galeria.html"),
+                                        tiempos=seguro.leer_json(os.path.join(lote_dir, "tiempos.json")) if os.path.exists(os.path.join(lote_dir, "tiempos.json")) else None)
+            print("  · La galería del lote ya enseña los vídeos (pestaña «Vídeos»).")
+        except (OSError, ValueError, seguro.DatosRotos) as e:
+            print(f"  · No he podido poner los vídeos en la galería ({e}): vuelve a generar el lote.")
     print(f"{len(videos)} vídeos en {os.path.relpath(salida, RAIZ)} ({time.time() - t0:.0f} s), {len(notas)} avisos para una persona.")
     return 0
 
